@@ -5,7 +5,8 @@ function padVivo(){let g=null;try{g=[...navigator.getGamepads()].find(p=>p&&p.co
  if(!g)return false;if(g.buttons.some(b=>b.pressed||b.value>.4)||[0,1,2,3].some(i=>Math.abs(g.axes[i]||0)>.16))padT=performance.now();return true}
 const padFresco=()=>performance.now()-padT<FRESCO;
 const scarta=e=>{e.preventDefault();e.stopImmediatePropagation()};
-function filtra(e){if(e._rip||e.pointerType&&e.pointerType!='mouse')return;
+function filtra(e){if(typeof mode=='undefined')return; // il gioco si sta ancora caricando
+ if(e._rip||e.pointerType&&e.pointerType!='mouse')return;
  const tasto=e.type.startsWith('key'),giuE=e.type.endsWith('down');
  if(e.type=='click'){if(e.detail&&padVivo()&&padFresco())scarta(e);return}
  if(e.type=='mousemove'||e.type=='wheel'){if(mode=='play'&&padVivo()&&padFresco())scarta(e);return}

@@ -18,8 +18,10 @@ ws.onmessage=m=>{const d=JSON.parse(m.data);if(d.id)attesa[d.id]?.(d);else if(d.
 const cmd=(method,params={})=>new Promise(r=>{attesa[++id]=r;ws.send(JSON.stringify({id,method,params}))});
 const ev=async expression=>{const r=(await cmd('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true})).result;if(r.exceptionDetails)fine(false,expression+': '+r.exceptionDetails.exception?.description);return r.result.value};
 await cmd('Runtime.enable');
+// tasti e mouse durante il caricamento non devono dare errori
+for(const type of['mouseMoved','mousePressed','mouseReleased'])await cmd('Input.dispatchMouseEvent',{type,x:5,y:5,button:type=='mouseMoved'?'none':'left',clickCount:1});
 for(let i=0;i<240&&!await ev(`typeof loop=='function'&&!document.getElementById('bNew').disabled`);i++)await sl(250);
-await ev(`OPT.q=0;applicaQ();$('bNew').click();document.querySelector('#pk [data-w=normanna]').click()`);await sl(5000);
+await ev(`OPT.q=0;applicaQ();$('bNew').click();document.querySelector('#pk [data-w=normanna]').click();if(mode=='intro')$('iSalta').click()`);await sl(5000);
 const s=await ev(`({modo:mode,vita:P.hp,nemici:E.length,audio:AC&&AC.state,tema:mus.m,tempo:S.time,salvato:!!lsGet()})`);console.log(s);
 const foto=(await cmd('Page.captureScreenshot',{format:'png'})).result?.data;if(foto&&process.env.FOTO)writeFileSync(process.env.FOTO,Buffer.from(foto,'base64'));
 if(errori.length)fine(false,errori.join('\n'));

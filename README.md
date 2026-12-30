@@ -1,6 +1,6 @@
 # Controra
 
-Gioco d'azione 3D in stile soulslike ambientato in una Puglia oscura, sotto un sole eclissato: un viaggio dal Gargano al Salento, da Peschici e il suo castello agli uliveti secchi, ai trulli, a una cattedrale senza tetto, fino a Otranto e a Leuca, dove finisce la terra.
+Gioco d'azione 3D in stile soulslike ambientato in una Puglia oscura, sotto un sole eclissato: un viaggio dal Gargano al Salento, da Peschici e il suo castello a Vieste e al Pizzomunno, agli uliveti secchi, ai trulli, a una cattedrale senza tetto, fino a Otranto e a Leuca, dove finisce la terra.
 
 Il combattimento ruota attorno alla parata perfetta: recupero della vita in guardia, barra di stordimento, colpi fatali, Arti dell'arma e filo della lama da affilare.
 
@@ -11,15 +11,15 @@ Le app sono nella pagina delle [release](https://github.com/vinci128/controra/re
 L'app è un AppImage: funziona offline, a schermo intero, con mouse e tastiera o gamepad.
 
 ```sh
-chmod +x Controra-1.2.0-x86_64.AppImage
-./Controra-1.2.0-x86_64.AppImage
+chmod +x Controra-1.3.0-x86_64.AppImage
+./Controra-1.3.0-x86_64.AppImage
 ```
 
 `F11` o `Alt+Invio` passa da schermo intero a finestra, `--finestra` la apre già in finestra.
 
 ## App per Windows
 
-`Controra-1.2.0-windows-x64.exe` è portabile: si avvia con un doppio clic, senza installazione. Non è firmato, quindi al primo avvio SmartScreen può avvisare: scegli "Ulteriori informazioni" e poi "Esegui comunque".
+`Controra-1.3.0-windows-x64.exe` è portabile: si avvia con un doppio clic, senza installazione. Non è firmato, quindi al primo avvio SmartScreen può avvisare: scegli "Ulteriori informazioni" e poi "Esegui comunque".
 
 ## Compilare le app
 
@@ -48,6 +48,8 @@ Apri `index.html`, oppure servi la cartella con `python3 -m http.server 8000` e 
 | Arte | F | Y |
 | Olio (cura) | R | X |
 | Affila | G | Su |
+| Usa oggetto | C | Giù |
+| Cambia oggetto | X | Croce sinistra |
 | Mira | Q | R3 |
 | Cambia bersaglio | Rotella, scatto del mouse o Tab | Levetta destra o croce destra |
 | Interagisci | E | A |
@@ -64,7 +66,9 @@ Tasti e pulsanti si cambiano in Comandi. Con un pad PlayStation i nomi si adatta
 - `peschici.js`: Peschici, con rilievo, percorso, case, castello e trabucco
 - `segrete.js`: segrete del castello, galleria della cavalcata e cripta
 - `salento.js`: Otranto, la cattedrale col mosaico, la costa e Leuca
+- `vieste.js`: Vieste, dal porto alla spiaggia del Pizzomunno
 - `actors.js`: modelli, pose, attacchi, armi, nemici
+- `mosse.js`: mosse dei nemici, scelta delle mosse, cerchi e anelli a terra
 - `dettagli.js`: superfici, erba, lanterne, bucato, rondini, ombre
 - `post.js`: occlusione ambientale, raggi, alone, colore, antialias
 - `menu.js`: opzioni, cambio tasti, navigazione con gamepad
@@ -72,6 +76,7 @@ Tasti e pulsanti si cambiano in Comandi. Con un pad PlayStation i nomi si adatta
 - `reliquie.js`: oggetti chiave, con storia ed effetti
 - `taccuino.js`: pagine sui luoghi e sulle leggende
 - `intro.js`: la trama raccontata all'inizio
+- `gente.js`: personaggi e dialoghi, oggetti d'uso, scene tra i luoghi, viaggio tra le focare
 - `game.js`: regole di combattimento, IA, audio, comandi, salvataggi
 - `desktop/`: finestra dell'app e icona
 - `prove/avvio.mjs`: prova d'avvio dell'app, usata da GitHub Actions
@@ -87,6 +92,9 @@ Peschici è ricomposta per il gioco a partire da fotografie, usate solo come rif
 - **Castello**: palazzo sullo sperone, Rocca Imperiale, Recinto Baronale con l'epigrafe del 1735, resto di torre semicircolare e granaio ipogeo ([Puglia Planet](https://www.pugliaplanet.com/2025/05/22/fortezza-di-puglia-il-castello-di-peschici/)). Granaio, cannoniere e prigioni nei sotterranei sono ricordati da [turismopeschici.it](https://www.turismopeschici.it/peschici-3/). La disposizione del cortile e delle segrete è immaginata.
 - **Kàlena**: Federico Barbarossa, in cammino verso la Grotta dell'Angelo, avrebbe sepolto nella cripta la figlia prediletta con un vitello d'oro per cuscino; da un'acquasantiera si sentirebbe la risacca (Teresa Maria Rauzino su [Meraviglia Italiana](https://www.meravigliaitaliana.it/meraviglie/abbazia-di-kalena/)). Nel passaggio verso il mare galopperebbe una cavalcata di demoni ([peschicidoc.it](https://www.peschicidoc.it/chiese/)). Altre versioni parlano dell'ammiraglio ottomano Barbarossa.
 
+- **Vieste**: cattedrale romanica, castello svevo sopra la spiaggia, punta San Francesco, faro sull'isolotto di Santa Eufemia, e la Chianca Amara, che ricorda gli abitanti uccisi nel 1554 ([Wikivoyage](https://it.wikivoyage.org/wiki/Vieste), [italia.it](https://www.italia.it/it/puglia/vieste), [Telepass](https://moveo.telepass.com/cosa-vedere-vieste/)). Le distanze sono accorciate.
+- **Pizzomunno**: monolite alto circa 25 metri. La leggenda racconta di un pescatore impietrito dal dolore dopo che le sirene, gelose, gli portarono via Cristalda ([italia.it](https://www.italia.it/it/puglia/vieste/pizzomunno), [SiViaggia](https://siviaggia.it/notizie/scoglio-vieste-leggenda-cristalda-e-pizzomunno/198589/)). Il ritorno ogni cento anni viene da [e-borghi](https://www.e-borghi.com/en/?p=231048).
+
 - **Trulli**: costruiti a secco, secondo la tradizione per poterli smontare in fretta e non pagare il tributo al Regno di Napoli ([italia.it](https://www.italia.it/it/puglia/cosa-fare/trulli-di-alberobello), [visititaly.eu](https://www.visititaly.eu/it/unesco/la-puglia-dei-trulli-alberobello-patrimonio-unesco-dal-1996)).
 - **Trabucchi**: piattaforme di legno ancorate alla roccia e manovrate da almeno quattro pescatori ([Wikipedia](https://en.wikipedia.org/wiki/Trabucco)).
 - **Cartapesta**: paglia, stracci, colla, gesso e ferro rovente; tra i primi maestri leccesi c'erano barbieri ([Google Arts & Culture](https://artsandculture.google.com/story/NAVhgJOARBgA8A?hl=it)).
@@ -96,7 +104,11 @@ Peschici è ricomposta per il gioco a partire da fotografie, usate solo come rif
 - **Leuca**: il santuario *de finibus terrae*, il tempio di Minerva, lo sbarco di san Pietro secondo la tradizione, e la leggenda di Leucasia, Melisso e Aristula, che ha varianti diverse ([italia.it](https://www.italia.it/it/puglia/cosa-fare/santa-maria-di-leuca), [Wikipedia](https://en.wikipedia.org/wiki/Santa_Maria_di_Leuca)).
 - **Scherma di Torrepaduli**: duello danzato nella notte di San Rocco, un tempo coi coltelli ([eventiesagre.it](https://www.eventiesagre.it/Eventi_Feste/1929_Danza+Delle+Spade+E+San+Rocco.html)).
 
-Sono invenzioni del gioco: la trama della campana e del batacchio, Leucasia che ferma il sole, le figure che scendono dal mosaico, gli oggetti chiave, l'uscita sul fondo della cattedrale di Otranto e la vicinanza tra Otranto e Leuca; tutto ciò che nel taccuino riguarda il sole nero, i morti che tornano, i gradini che cambiano numero e il tetto scomparso, la figlia come avversaria, le sue parole, la galleria che parte dalle segrete, passa sotto la cripta di Kàlena e arriva all'uliveto, l'acquasantiera nell'uliveto.
+Sono invenzioni del gioco: Pizzomunno come avversario, i marinai di pietra e le sirene in armi, Cristalda come sirena che si è liberata, Mena, Donato, il campanaro e Rocco; la trama della campana e del batacchio, Leucasia che ferma il sole, le figure che scendono dal mosaico, gli oggetti chiave, l'uscita sul fondo della cattedrale di Otranto e la vicinanza tra Otranto e Leuca; tutto ciò che nel taccuino riguarda il sole nero, i morti che tornano, i gradini che cambiano numero e il tetto scomparso, la figlia come avversaria, le sue parole, la galleria che parte dalle segrete, passa sotto la cripta di Kàlena e arriva all'uliveto, l'acquasantiera nell'uliveto.
+
+## Combattimento
+
+Le mosse dei nemici seguono indicazioni di game design pubblicate: cariche leggibili, pose simili con tempi diversi, una finestra per rispondere dopo ogni serie, attacchi di gruppo distanziati, scelta secondo distanza e comportamento di chi gioca ([Anatomy of an enemy attack in Dark Souls 3](https://www.gamedeveloper.com/game-platforms/anatomy-of-an-enemy-attack-in-dark-souls-3), [Enemy design and enemy AI for melee combat systems](https://gamedeveloper.com/design/enemy-design-and-enemy-ai-for-melee-combat-systems), [The impact of Dark Souls on boss design](https://gamedeveloper.com/design/the-impact-of-dark-souls-on-boss-design)).
 
 ## Musica
 

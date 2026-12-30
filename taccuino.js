@@ -1,6 +1,6 @@
 // Taccuino: pagine su luoghi e leggende. Si aggiungono passando vicino, si rileggono dalla pausa, dalla focara o col tasto dedicato
 const PAG=(()=>{
- const su=(L,m)=>L.map((l,i)=>m[i]?Object.assign(l,{id:m[i][0],a:m[i][1],n:m[i][2]}):l),P='Peschici',C='Castello e segrete',K='Kàlena',U='Uliveto e trulli',S='Cattedrale e scogliera',O='Otranto e Leuca';
+ const su=(L,m)=>L.map((l,i)=>m[i]?Object.assign(l,{id:m[i][0],a:m[i][1],n:m[i][2]}):l),P='Peschici',C='Castello e segrete',K='Kàlena',V='Vieste',U='Uliveto e trulli',S='Cattedrale e scogliera',O='Otranto e Leuca';
  const[elia,torre,cart,purg,epi,pozzo,acqua]=su(PES.leggi,[['elia',P,'Sant\'Elia'],['torre',P,'La Torre del Ponte'],null,['purgatorio',P,'Il Purgatorio'],['epigrafe',C,'L\'epigrafe del principe'],['pozzo',C,'Il granaio'],['acqua1',K,'L\'acquasantiera dell\'uliveto']]);
  const[muro,luce,inc,tomba,acqua2]=su(SEG.leggi,[['muro',C,'Le segrete'],['luce',C,'Il pozzo visto dal fondo'],['cavalcata',K,'La cavalcata'],['tomba',K,'La figlia del Barbarossa'],['acqua2',K,'L\'acquasantiera della cripta']]);
  const q=(id,a,n,x,z,t,m)=>({id,a,n,x,z,t,m});
@@ -9,6 +9,11 @@ const PAG=(()=>{
   q('baia',P,'La baia',41,-616,'Guarda le barche','Le barche sono in secca da quando il sole è nero. I pescatori sono tornati lo stesso, a piedi, dal fondo.'),
   q('marina',P,'Le scalette di Via Marina',-6,-540,'Guarda le scalette','Dal porto al borgo si sale di gradino in gradino, tra i muri a calce. Contali pure: in salita e in discesa non fanno mai lo stesso numero.'),
   purg,elia,torre,cart,epi,pozzo,muro,luce,inc,tomba,acqua2,acqua,
+  q('faro',V,'Il faro di Santa Eufemia',5.6,2020,'Guarda il faro','Sta su uno scoglio davanti al porto. La lanterna si accendeva al tramonto. Adesso resta accesa sempre, perché il tramonto non finisce di arrivare.'),
+  q('chianca',V,'La Chianca Amara',-3.2,2084.4,'Raccogliti in silenzio','Pietra amara. Ricorda gli abitanti di Vieste uccisi nel 1554, quando la città fu presa dal mare. Quanti fossero, le fonti non lo dicono allo stesso modo. Qui si abbassa la voce.'),
+  q('castello',V,'Il castello svevo',1.4,2140,'Guarda le mura','Federico II lo fece ricostruire nel Duecento, a strapiombo sulla spiaggia. Le sentinelle guardavano il largo. Nessuna, dicono, ha mai guardato in basso, dove un pescatore parlava con il mare.'),
+  q('catene',V,'Le sirene',21,2091.6,'Guarda le catene','Lo chiamavano ogni volta che usciva in barca, e gli promettevano di farlo re. Lui rispondeva sempre di no. Una notte salirono loro.'),
+  q('pizzomunno',V,'Il Pizzomunno',-3.9,2204.4,'Guarda lo scoglio','Un monolite bianco alto circa venticinque metri. Si racconta che sia un giovane pescatore impietrito dal dolore, e che una notte ogni cento anni torni uomo per riabbracciare Cristalda. Altri dicono che lei fosse una sirena.'),
   q('controra',U,'La controra',-4.5,3,'Ascolta il silenzio','L\'ora dopo pranzo, quando il caldo svuota le strade e si chiudono le imposte. Durava fino alle due. La campana non le ha più suonate.'),
   q('ulivi',U,'Gli ulivi secchi',3,24,'Tocca l\'ulivo','Si sono seccati in piedi, tutti la stessa notte. Le lacrime che raccogli sono l\'ultima linfa.'),
   q('trulli',U,'I trulli',-4.4,67.5,'Guarda il trullo','Pietra su pietra, senza malta. Si racconta che il conte li volesse così per buttarli giù in fretta all\'arrivo degli ispettori del re: niente case, niente tasse.'),

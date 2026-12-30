@@ -19,6 +19,7 @@ const POSE={
  groggy:{y:-.42,sp:.6,hd:.45,rx:-.3,ry:-.2,re:-.2,rw:1,lx:-.3,ly:.2,le:-.2,rl:.25,rk:1.55,ll:-1.15,lk:1.2},
  dead:{y:-.72,pit:-1.45,sp:-.05,hd:-.2,rx:-.5,ry:-1.2,re:-.2,lx:-.5,ly:1.2,le:-.2,rl:.1,rk:.2,ll:-.2,lk:.3},
  heal:{sp:-.15,hd:-.4,lx:-2.2,ly:-.35,le:-1.75},
+ usa:{sp:-.1,hd:-.3,lx:-2.1,ly:-.35,le:-1.9},
  grind:{y:-.15,sp:.25,hd:.35,rx:-.9,ry:.5,re:-.9,rw:1.1,lx:-1.1,ly:-.45,le:-.9},
  rest:{y:-.45,sp:.3,hd:.25,rx:-.6,ry:.1,re:-.7,rw:1.2,rl:.25,rk:1.55,ll:-1.15,lk:1.2}};
 // Costruisce i fotogrammi chiave dai tempi dei colpi: carica, trattieni, scatta
@@ -29,6 +30,7 @@ function sample(kf,t,out){let i=1;while(i<kf.length-1&&t>kf[i][0])i++;const a=kf
 
 const SKIN={player:{},contadino:{},fantoccio:{},bandista:{},cavaliere:{},tarantata:{}};
 function rig(type,scale=1){
+ const vero=type;if(type=='sirena'||type=='cristalda')type='leucasia';if(type=='pietra')type='pizzomunno';
  const root=new THREE.Group(),mat=new THREE.MeshLambertMaterial({vertexColors:true}),J={},g={};
  const j=(n,par,x,y,z)=>{const o=new THREE.Group();o.position.set(x,y,z);o.rotation.order='YXZ';(J[par]||root).add(o);J[n]=o;g[n]=new Geo()};
  j('spin','',0,.9,0);j('hips','spin',0,0,0);j('spine','hips',0,.08,0);j('head','spine',0,.56,0);
@@ -117,7 +119,16 @@ function rig(type,scale=1){
   g.head.add(sph(.145,10),H,[0,.18,-.025],[0,0,0],[1,1.1,1]).add(cyl(.12,.2,.75,9),H,[0,-.12,-.13],[.12,0,0],[1,1,.5]).add(box(.05,.4,.05),H,[-.12,.02,.07]).add(box(.05,.4,.05),H,[.12,.02,.07]);eyes(0xff2d1a,.15,.13,.045,.022);
   const q=new Geo();q.add(cyl(.02,.02,.2,6),0x3a2220,[0,0,0],[PI/2,0,0]).add(box(.03,.2,.03),0xe0b25c,[0,0,.12]);for(let i=0;i<9;i++)q.add(box(.016,.075-i*.004,.18),0xd9dde0,[0,.004*i*i,.22+i*.15],[-.055*i,0,0],[1,1,1],.02);weapon.add(q.mesh(mat));weapon.len=1.6;
   J.legs=[];for(let i=0;i<6;i++){const s=i%2?1:-1,o=new THREE.Group();o.rotation.order='YXZ';o.position.set(s*.08,.36,-.12);J.spine.add(o);const a=new Geo().add(cyl(.05,.035,1.1,6),0x2a1518,[0,.55,0]).add(sph(.07,6),0x7d1a17).mesh(mat),k=new THREE.Group();k.position.y=1.08;const b=new Geo().add(new THREE.ConeGeometry(.05,1.5,6),0x3a1a1c,[0,.72,0]).add(sph(.055,6),0x7d1a17).mesh(mat);k.add(b);o.add(a,k);o.k=k;o.s=s;o.i=i>>1;o.visible=false;J.legs.push(o)}}
+ // Pizzomunno e i marinai di pietra: calcare bianco a blocchi, rete addosso, un remo
+ if(type=='pizzomunno'){const C1=0xeee6d4,C2=0xd6c9ab,C3=0xbfae8c,RE=0x5f7480;limbs(C1,C2,C1,C2,C1,C3,1.32);g.head.add(cyl(.07,.09,.12,6),C2,[0,.02,0]).add(ico(.17),C1,[0,.17,0],[.3,.4,0],[.9,1.15,.95],.08).add(box(.24,.05,.08),C2,[0,.23,.12]);
+  for(let i=0;i<7;i++){const a=i*.9;g.head.add(ico(.08),C3,[Math.sin(a)*.12,.3,Math.cos(a)*.1-.04],[a,a,0])}for(let i=0;i<4;i++)g.head.add(ico(.055),C2,[(i-1.5)*.06,.03,.11],[i,0,i]);eyes(0x8fe6ff,.17,.15,.055,.022);
+  g.hips.add(ico(.25),C2,[0,0,0],[0,.5,0],[1,.7,.85]);for(const[x,y,z,r]of[[0,.12,0,.23],[.13,.32,.02,.22],[-.13,.32,.02,.22],[0,.42,-.06,.22],[.28,.5,0,.16],[-.28,.5,0,.16]])g.spine.add(ico(r),rnd()<.5?C1:C2,[x,y,z],[rnd()*3,rnd()*3,0],[1,1,.85],.08);
+  for(let i=0;i<5;i++)g.spine.add(box(.025,.62,.02),RE,[(i-2)*.09,.27,.22],[.05,0,.5]).add(box(.025,.62,.02),RE,[(i-2)*.09,.27,.225],[.05,0,-.5]);for(let i=0;i<6;i++)g.hips.add(ico(.05),0x6f8a6a,[rr(-.2,.2),rr(-.15,.1),rr(.1,.22)]);
+  const q=new Geo();q.add(cyl(.035,.04,2,7),0x7d6750,[0,0,.45],[PI/2,0,0]).add(box(.06,.34,.75),0x9c8262,[0,0,1.55]).add(box(.07,.38,.12),C2,[0,0,1.9]).add(cyl(.07,.07,.1,8),C3,[0,0,.75],[PI/2,0,0]);weapon.add(q.mesh(mat));weapon.len=1.9}
  for(const n in g)if(g[n].p.length)J[n].add(g[n].mesh(mat));
+ // le sirene con le catene hanno la figura di Leucasia, piu' scure; Cristalda e' a mani vuote
+ if(vero=='sirena'){mat.color.setHex(0x9fb8b4);weapon.clear();const q=new Geo();for(let i=0;i<13;i++)q.add(new THREE.TorusGeometry(.055,.017,4,7),0x8a8f90,[0,0,i*.105],[i%2?PI/2:0,PI/2,0]);q.add(new THREE.TorusGeometry(.13,.03,5,9,PI*1.3),0xb7bcbd,[0,0,1.45],[0,PI/2,0]).add(new THREE.ConeGeometry(.04,.16,5),0xb7bcbd,[0,.12,1.52]);weapon.add(q.mesh(mat));weapon.len=1.5}
+ if(vero=='cristalda'){weapon.clear();mat.color.setHex(0xfff0e6)}
  root.scale.setScalar(scale);scene.add(root);
  return{root,J,mat,weapon}}
 
@@ -197,4 +208,7 @@ const SPAWN=[['contadino',3,14,PI],['contadino',-5,25,0],['contadino',4,34,2.4],
  ['schermidore',1,1017,PI],['pescatore',3,1029,PI,1],['schermidore',-4.5,1046,2.6],['schermidore',4,1050,PI,1],['musiva',-3,1073,PI],['musiva',3,1080,PI],['elefante',-2.5,1090,PI],['musiva',3,1093,-2.6,1],
  ['schermidore',7,1118,PI],['pescatore',-4,1137,2.4,1],['bandista',0,1141,PI,1],['schermidore',8.5,1155,PI,1],['frate',5.5,1163,PI,1],['leucasia',0,1220,PI],
  ['cavaliere',0,150,PI],['tarantata',0,256,PI]];
-const ITEMS=[[-14,51,'oil'],[-6.5,102.5,'oil'],[12,20,'tears'],[-12,58.9+31,'tears'],[-8,223,'oil'],[5.8,188,'tears'],[49,-645.5,'tears'],[7.2,-549,'oil'],[-29.5,-484,'tears'],[-19.6,-504.2,'tears'],[28.6,-1139.4,'oil'],[25.2,-1158.4,'tears'],[-7.4,-1015,'tears']];
+const ITEMS=[[-14,51,'oil'],[-6.5,102.5,'oil'],[12,20,'tears'],[-12,58.9+31,'tears'],[-8,223,'oil'],[5.8,188,'tears'],[49,-645.5,'tears'],[7.2,-549,'oil'],[-29.5,-484,'tears'],[-19.6,-504.2,'tears'],[28.6,-1139.4,'oil'],[25.2,-1158.4,'tears'],[-7.4,-1015,'tears'],
+ [39,-624,'frisella'],[4,-526,'pepe'],[-17.6,-488,'frisella'],[-9.6,-446.8,'sale'],[19.2,-1134.4,'frisella'],[-3.6,-1013.2,'sale'],
+ [-2.6,2024.6,'tears'],[5.2,2053,'frisella'],[-7.6,2071,'pepe'],[25.8,2087,'oil'],[7.2,2092.4,'tears'],[-9,2141,'sale'],[1.4,2173,'frisella'],[-8.4,2190,'tears'],[-3.4,2207,'pepe'],
+ [13,30,'frisella'],[-12.6,40,'pepe'],[11,70,'frisella'],[-11.6,110,'sale'],[5.4,170,'frisella'],[-8.4,200,'pepe'],[1.6,1017,'frisella'],[-7,1050,'sale'],[6.6,1096,'pepe'],[10.4,1120,'tears'],[-6.4,1136,'frisella'],[10.6,1157,'oil'],[5.8,1174.6,'pepe']];
