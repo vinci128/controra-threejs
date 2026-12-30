@@ -17,7 +17,7 @@ const gB=new THREE.Group();scene.add(gB);
 const PES=(()=>{
  // Percorso: nodi [x,z,quota,raggio] e tratti [da,a,mezza larghezza,tipo]
  // Dal porto si sale per le scalette di Via Marina e si sbuca al Purgatorio: a destra Largo Chiesa Madre e la Torre del Ponte, a sinistra Via Castello
- const N=[[-64,-660,3.4,5.5],[-50,-640,1.7,4],[-37,-612,1.3,8],[-25,-577,1.3,8],[-10,-552,2,5],[6,-540,5.4,2.9],[-4,-524,8.2,3],[8,-510,11.2,3],[-2,-495,14,3],[8,-480.5,17,2.8],[24,-489,18,8.5],[19.3,-503.4,16.6,2.5],[18,-473,20,3],[6,-461,22,3],[8,-446,24.6,3],[1,-431,26.6,3.4],[0,-418,27,3.4,()=>gates.fog3],[0,-402,27,13.6]];
+ const N=[[-64,-660,3.4,5.5],[-50,-640,1.7,4],[-37,-612,1.3,8],[-25,-577,1.3,8],[-10,-552,2,5],[6,-540,5.4,2.9],[-4,-524,8.2,3],[8,-510,11.2,3],[-2,-495,14,3],[8,-480.5,17,2.8],[24,-489,18,8.5],[19.3,-503.4,16.6,2.5],[18,-473,20,3],[6,-461,22,3],[8,-446,24.6,3],[1,-431,26.6,5.2],[0,-418,27,3.4,()=>gates.fog3],[0,-402,27,13.6]];
  const T=[[0,1,3,'r'],[1,2,6.5,'s'],[2,3,8,'s'],[3,4,5,'s'],[4,5,2.2,'g'],[5,6,2.1,'g'],[6,7,2.1,'g'],[7,8,2.1,'g'],[8,9,2.1,'g'],[9,12,2.2,'g'],[12,10,2.7,'g'],[10,11,2.4,'g'],[12,13,2.6,'g'],[13,14,2.6,'g'],[14,15,2.7,'g'],[15,16,3.2,'g',()=>gates.fog3],[16,17,3.2,'g',()=>gates.fog3]];
  const{seg,via,dentro,quotaS}=rete(N,T);
  // Rilievo: piede e ciglio del versante ovest, falesie a est e a nord, riva
@@ -174,8 +174,9 @@ const PES=(()=>{
  for(let t=0,n=0;t<900&&n<95;t++){const x=rr(-70,105),z=rnd()<.62?rr(-738,-664):rr(-664,-560);if(z>-664&&x<34||via(x,z).d<4.5||base(x,z)<2.5||Math.hypot(x+28,z+704)<10||!lontane(x,z,2.4))continue;pino(x,z,rr(.9,1.6));n++}
  for(const[x,z,s]of[[-52,-653,1.1],[-42,-644,1.25],[15.2,-495.5,1.1],[-19.5,-596,1.15]])pino(x,z,s);
  for(let i=0;i<150;i++){const x=rr(-66,60),z=rr(-664,-430),v=via(x,z).d;if(v<.3||v>9||base(x,z)<1.6||!lontane(x,z,.4))continue;const y=terra(x,z);if(rnd()<.25)K(x,z).add(sph(.45,7),0x64805a,[x,y+.4,z],[.2,rnd()*3,.3],[.8,1.1,.25]).add(sph(.36,7),0x6d8a60,[x+.25,y+1,z],[0,rnd()*3,.4],[.8,1.1,.25]).add(sph(.1,5),0xc8412c,[x+.25,y+1.45,z]);else for(let k=0;k<5;k++)K(x,z).add(new THREE.ConeGeometry(.07,rr(.4,.9),3),[0x8c8a50,0xa89a5a,0x73793f][k%3],[x+rr(-.4,.4),y+.25,z+rr(-.4,.4)],[rr(-.4,.4),0,rr(-.4,.4)])}
- // focare
- for(const f of[{x:-64,z:-658,yaw:.62,n:'Trabucco di Monte Pucci'},{x:24,z:-486.5,n:'Largo Chiesa Madre'}]){f.y=quota(f.x,f.z);focare.push(f);const g=K(f.x,f.z);for(let i=0;i<16;i++){const a=i*.79,r=.5-(i>>3)*.16;g.add(cyl(.06,.09,1.1,5),0x4a332a,[f.x+Math.cos(a)*r,f.y+.38+(i>>3)*.3,f.z+Math.sin(a)*r],[Math.sin(a)*.55,0,Math.cos(a)*.55])}for(let i=0;i<9;i++){const a=i*.7;g.add(ico(.24),ROCK,[f.x+Math.cos(a)*.95,f.y+.1,f.z+Math.sin(a)*.95])}cc(-f.x,f.z,.75);
+ // focare: quella davanti al castello entra in elenco dopo le segrete
+ let recinto;
+ for(const f of[{x:-64,z:-658,yaw:.62,n:'Trabucco di Monte Pucci'},{x:24,z:-486.5,n:'Largo Chiesa Madre'},{x:-2.2,z:-432.2,n:'Recinto Baronale'}]){f.y=quota(f.x,f.z);if(f.z<-440)focare.push(f);else recinto=f;const g=K(f.x,f.z);for(let i=0;i<16;i++){const a=i*.79,r=.5-(i>>3)*.16;g.add(cyl(.06,.09,1.1,5),0x4a332a,[f.x+Math.cos(a)*r,f.y+.38+(i>>3)*.3,f.z+Math.sin(a)*r],[Math.sin(a)*.55,0,Math.cos(a)*.55])}for(let i=0;i<9;i++){const a=i*.7;g.add(ico(.24),ROCK,[f.x+Math.cos(a)*.95,f.y+.1,f.z+Math.sin(a)*.95])}cc(-f.x,f.z,.75);
   f.fl=[];for(let i=0;i<3;i++){const m=new THREE.Mesh(new THREE.ConeGeometry(.4-i*.1,1.5-i*.3,6),new THREE.MeshBasicMaterial({color:[0xd1431f,0xf08a33,0xffe0a0][i],transparent:true,opacity:.85,fog:false}));m.position.set(f.x,f.y+1-i*.08,f.z);gB.add(m);f.fl.push(m)}f.x*=-1;f.yaw=-(f.yaw||0)}
  {const x=15.7,z=-474.6,g=K(x,z);g.add(cyl(.06,.08,2.2,6),0x5b4030,[x,21,z]);for(const[h,e]of[[21.9,1],[21.5,-1]])g.add(box(1,.26,.06),0xe6d9bd,[x+e*.28,h,z],[0,e*.5+.5,0]).add(new THREE.ConeGeometry(.18,.25,3),0xe6d9bd,[x+e*.86,h,z-e*.1],[0,0,-e*PI/2])}
  for(const k in celle)gB.add(celle[k].mesh(mat));for(const k in celleC)gB.add(celleC[k].mesh(calce));
@@ -194,4 +195,4 @@ const PES=(()=>{
   [-7.6,-395.6,'Guarda nel pozzo','Il granaio scavato nella roccia. Dal fondo non sale odore di grano, ma di cavalli.'],
   [2.6,-8.4,'Ascolta l\'acquasantiera','Viene da Kàlena. Accosti l\'orecchio: dentro si sente la risacca.']].map(([x,z,t,m])=>({x:z<-200?-x:x,z,t,m}));
  gB.scale.x=-1;
- return{leggi,arco,quota:(x,z)=>quota(-x,z),dentro:(x,z)=>dentro(-x,z),ostacolo:(x,y,z)=>ostacolo(-x,y,z),terra:(x,z)=>terra(-x,z),via:(x,z)=>via(-x,z),cunicolo:[-Math.sin(1.9)*12.2,-402+Math.cos(1.9)*12.2]}})();
+ return{leggi,arco,recinto,quota:(x,z)=>quota(-x,z),dentro:(x,z)=>dentro(-x,z),ostacolo:(x,y,z)=>ostacolo(-x,y,z),terra:(x,z)=>terra(-x,z),via:(x,z)=>via(-x,z),cunicolo:[-Math.sin(1.9)*12.2,-402+Math.cos(1.9)*12.2]}})();

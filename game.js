@@ -1,7 +1,7 @@
 // Regole, comandi, IA, audio, interfaccia
 const lsGet=()=>{try{return JSON.parse(localStorage.getItem('controra1'))}catch(e){return null}};
 let S=null; // salvataggio
-const newSave=()=>({w:'normanna',lv:{v:0,r:0,f:0,t:0},tears:0,fire:4,seen:[false,false,false,false,true,false,false],boss:{},items:[],oil:3,deaths:0,time:0,ng:0,lost:null});
+const newSave=()=>({w:'normanna',lv:{v:0,r:0,f:0,t:0},tears:0,fire:4,seen:[false,false,false,false,true,false,false,false,false],boss:{},items:[],oil:3,deaths:0,time:0,ng:0,lost:null});
 const save=()=>{try{localStorage.setItem('controra1',JSON.stringify(S))}catch(e){}};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let mode='title',now=0,hitstop=0,slow=1,slowT=0,shake=0,cy=0,cp=.16,lock=null,boss=null,day=0;

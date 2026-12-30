@@ -11,15 +11,15 @@ Le app sono nella pagina delle [release](https://github.com/vinci128/controra/re
 L'app è un AppImage: funziona offline, a schermo intero, con mouse e tastiera o gamepad.
 
 ```sh
-chmod +x Controra-1.1.0-x86_64.AppImage
-./Controra-1.1.0-x86_64.AppImage
+chmod +x Controra-1.1.1-x86_64.AppImage
+./Controra-1.1.1-x86_64.AppImage
 ```
 
 `F11` o `Alt+Invio` passa da schermo intero a finestra, `--finestra` la apre già in finestra.
 
 ## App per Windows
 
-`Controra-1.1.0-windows-x64.exe` è portabile: si avvia con un doppio clic, senza installazione. Non è firmato, quindi al primo avvio SmartScreen può avvisare: scegli "Ulteriori informazioni" e poi "Esegui comunque".
+`Controra-1.1.1-windows-x64.exe` è portabile: si avvia con un doppio clic, senza installazione. Non è firmato, quindi al primo avvio SmartScreen può avvisare: scegli "Ulteriori informazioni" e poi "Esegui comunque".
 
 ## Compilare le app
 

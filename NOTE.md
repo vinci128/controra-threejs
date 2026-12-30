@@ -1,4 +1,6 @@
-Controra arriva a **Peschici**, e sotto il suo castello.
+**Novità della 1.1.1:** una focara davanti a ogni boss, sul sagrato prima del Cavaliere e nel Recinto Baronale prima della Figlia del Barbarossa. Alla scogliera c'era già.
+
+Il resto è quello della 1.1: Controra arriva a **Peschici**, e sotto il suo castello.
 
 **Novità**
 - **Peschici**, nuova zona iniziale: il trabucco di Monte Pucci, la baia, le scalette di Via Marina, la chiesa del Purgatorio, Sant'Elia, la Torre del Ponte e il castello sulla rupe.
@@ -13,7 +15,7 @@ Controra arriva a **Peschici**, e sotto il suo castello.
 
 **I salvataggi della 1.0 restano validi.** Se hai già una partita, a Peschici arrivi dal cunicolo all'inizio dell'uliveto.
 
-**Windows:** scarica `Controra-1.1.0-windows-x64.exe` e aprilo con un doppio clic, non si installa nulla. L'app non è firmata: se compare "PC protetto da Windows", scegli *Ulteriori informazioni* e poi *Esegui comunque*. Il primo avvio può richiedere qualche secondo.
+**Windows:** scarica `Controra-1.1.1-windows-x64.exe` e aprilo con un doppio clic, non si installa nulla. L'app non è firmata: se compare "PC protetto da Windows", scegli *Ulteriori informazioni* e poi *Esegui comunque*. Il primo avvio può richiedere qualche secondo.
 
 **Linux:** scarica l'AppImage, rendila eseguibile con `chmod +x` e avviala.
 

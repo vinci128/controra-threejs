@@ -54,3 +54,4 @@ const SEG=(()=>{
  const leggi=[[2.4,-1200.6,'Leggi sul muro','Granaio, cannoniere, prigione: la rocca teneva tutto qui sotto. Più giù, solo i monaci sapevano la strada.'],[21,-1163.4,'Guarda in alto','Il pozzo del cortile, visto dal fondo. Da qui passava il grano.'],
   [2.6,-1102,'Leggi l\'incisione','«Quando trema la terra, lascia la strada ai cavalli e cerca il muro.»'],[0,-1023.3,'Guarda la tomba','Qui il Barbarossa lasciò la figlia prediletta. Sul cuscino resta un\'impronta d\'oro: il vitello se l\'è portato lei.'],[5.4,-1014.4,'Ascolta l\'acquasantiera','La risacca è vicinissima. Il mare è appena dietro la pietra.']].map(([x,z,t,m])=>({x,z,t,m}));
  return{quota,dentro,ostacolo,via,leggi,Y,su:[0,-1201.6],giu:[0,-1011.6],gal:[-1101.5,-1031]}})();
+focare.push(focSagrato,PES.recinto);
