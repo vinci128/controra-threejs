@@ -1,27 +1,23 @@
-**Correzione importante:** nella 1.1.0 si restava bloccati nella nebbia entrando nell'arena della Figlia del Barbarossa. Ora si combatte. Se hai la 1.1.0, scarica questa: i salvataggi restano validi.
-
-**Novità della 1.1.2**
-- **Una focara davanti a ogni boss**: sul sagrato prima del Cavaliere e nel Recinto Baronale prima della Figlia del Barbarossa. Alla scogliera c'era già.
-- **Ampolle d'olio disegnate** sotto le barre: si vede quante sono piene, quante vuote e quanto manca a riempirne una.
-- **Focara più chiara**: quante lacrime hai, quante ne servono per il prossimo livello e quante ne mancano.
-- **Taccuino dei luoghi**: venti pagine su luoghi e leggende. Si aggiungono passando vicino ai fogli sospesi e si rileggono con `T` (View sul gamepad), dalla pausa o dalla focara. Ora ci sono anche uliveto, trulli, cattedrale e scogliera.
-
-Il resto è quello della 1.1: Controra arriva a **Peschici**, e sotto il suo castello.
+Controra diventa un viaggio **dal Gargano al Salento**.
 
 **Novità**
-- **Peschici**, nuova zona iniziale: il trabucco di Monte Pucci, la baia, le scalette di Via Marina, la chiesa del Purgatorio, Sant'Elia, la Torre del Ponte e il castello sulla rupe.
-- **Le segrete del castello**, nuovo livello: cannoniere, granaio, prigioni, la galleria dove galoppa la cavalcata di demoni e la cripta di Kàlena.
-- **La Figlia del Barbarossa**, nuovo boss dalla leggenda dell'abbazia di Kàlena, col suo tema musicale.
-- Tre nuovi nemici: Pescatore annegato, Galeotto, Frate di Kàlena.
+- **Nuova zona finale**: Otranto con la cattedrale del mosaico, la costa e Leuca. Ci si arriva dall'arco che si apre dopo la Tarantata.
+- **Nuovo boss finale**: Leucasia, la sirena bianca, col suo tema musicale.
+- **Introduzione** con la trama. Si può saltare, e rivedere dal titolo con *La storia*.
+- **Dodici oggetti chiave** con la loro storia: otto nelle colonne di luce azzurra, quattro battendo i boss. Quelli dei primi tre boss danno anche un piccolo vantaggio. Si rileggono nel taccuino.
+- **Tre nuovi nemici** e i **capi**: versioni rossastre e più grandi, con un attacco furioso in più e il triplo delle lacrime.
 
-**Combattimento**
-- **Cambio di bersaglio** con un nemico agganciato: rotella, scatto del mouse o Tab; levetta destra o croce destra sul gamepad.
-- **Schivata più pronta**: parte appena premi il tasto e può interrompere un colpo appena iniziato o appena finito. Tieni premuto per correre.
-- Il combattimento va uguale a qualsiasi frequenza dello schermo.
+**Livelli**
+- Andando verso sud i nemici sono più forti e danno più lacrime.
+- I livelli alti costano molto meno: arrivare al ventesimo costa 743 lacrime invece di 1182.
 
-**I salvataggi della 1.0 restano validi.** Se hai già una partita, a Peschici arrivi dal cunicolo all'inizio dell'uliveto.
+**Correzioni**
+- Le pagine da leggere sono libri aperti e l'olio è un'ampolla: non si confondono più.
+- Una sfera riflessa sulla Tarantata già morta non raddoppia più le lacrime.
 
-**Windows:** scarica `Controra-1.1.2-windows-x64.exe` e aprilo con un doppio clic, non si installa nulla. L'app non è firmata: se compare "PC protetto da Windows", scegli *Ulteriori informazioni* e poi *Esegui comunque*. Il primo avvio può richiedere qualche secondo.
+**I salvataggi restano validi.** Se avevi già finito il gioco, premi *Continua*: la strada per il Salento è aperta oltre l'arena della Tarantata, e gli oggetti dei boss già battuti sono nel taccuino.
+
+**Windows:** scarica `Controra-1.2.0-windows-x64.exe` e aprilo con un doppio clic, non si installa nulla. L'app non è firmata: se compare "PC protetto da Windows", scegli *Ulteriori informazioni* e poi *Esegui comunque*. Il primo avvio può richiedere qualche secondo.
 
 **Linux:** scarica l'AppImage, rendila eseguibile con `chmod +x` e avviala.
 

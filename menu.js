@@ -8,7 +8,7 @@ function schermo(id){scr=id;const r=id&&$(id);if(!r)return;r.scrollTop=0;if(dev=
 function apri(id){show(id);if(id=='how')disegnaTasti();if(id=='opt')disegnaOpt();if(id=='tac')disegnaTac()}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>apri(b.dataset.go));
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=chiudi);
-function indietro(){if(cap){cap=null;disegnaTasti();return}if(scr=='how'||scr=='opt'||scr=='pick'||scr=='tac')chiudi();else if(scr=='pz')resume();else if(scr=='fire')$('bLeave').click()}
+function indietro(){if(cap){cap=null;disegnaTasti();return}if(scr=='how'||scr=='opt'||scr=='pick'||scr=='tac')chiudi();else if(scr=='intro')chiudiIntro();else if(scr=='pz')resume();else if(scr=='fire')$('bLeave').click()}
 const voci=()=>scr&&$(scr)?[...$(scr).querySelectorAll('button,input')].filter(b=>!b.disabled&&b.offsetParent!==null):[];
 function naviga(d){document.body.classList.add('nav');const L=voci(),a=document.activeElement;if(!L.length)return;if(!L.includes(a)){L[0].focus();return}
  if(a.type=='range'&&(d=='sx'||d=='dx')){d=='dx'?a.stepUp():a.stepDown();a.dispatchEvent(new Event('input',{bubbles:true}));return}

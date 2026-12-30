@@ -49,7 +49,7 @@ const viva=[];
   viva.push(()=>{const t=skyU.t.value;B1.forEach((b,i)=>{const a=b.p+t*b.s,r=b.r*(1+.25*Math.sin(t*.4+b.p));Q.position.set(b.c[0]+Math.cos(a)*r,b.c[1]+b.h+Math.sin(t*.7+b.p*3)*1.6,b.c[2]+Math.sin(a)*r);Q.rotation.set(0,-a+(b.s>0?0:PI),b.s>0?-.5:.5);Q.scale.set(.72+.28*Math.sin(t*13+b.p*9),1,1).multiplyScalar(1.25);Q.updateMatrix();bm.setMatrixAt(i,Q.matrix)});bm.instanceMatrix.needsUpdate=true});
  }}
 // Ogni zona sta in un gruppo: si disegna solo quella in cui sei
-const gA=new THREE.Group();gA.add(...scene.children.filter(o=>!o.isLight&&o!==sky&&o!==gB&&o!==gC&&o!==sun.target));scene.add(gA);
+const gA=new THREE.Group();gA.add(...scene.children.filter(o=>!o.isLight&&o!==sky&&o!==gB&&o!==gC&&o!==gD&&o!==sun.target));scene.add(gA);
 // Ombre secondo la qualità
 function ombre(){const q=QL(),r=[17,19,25,30][q],n=[1024,2048,2048,4096][q],c=sun.shadow.camera;if(COARSE)return;Object.assign(c,{left:-r,right:r,top:r,bottom:-r});c.updateProjectionMatrix();if(sun.shadow.mapSize.x!=n){sun.shadow.mapSize.set(n,n);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}sun.shadow.normalBias=q>1?.03:.045;
  }

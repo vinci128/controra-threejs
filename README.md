@@ -1,6 +1,6 @@
 # Controra
 
-Gioco d'azione 3D in stile soulslike ambientato in una Puglia oscura: Peschici con la baia, le scalinate e il castello sulla rupe, uliveti secchi, trulli, una cattedrale romanica senza tetto e una scogliera col trabucco, sotto un sole eclissato.
+Gioco d'azione 3D in stile soulslike ambientato in una Puglia oscura, sotto un sole eclissato: un viaggio dal Gargano al Salento, da Peschici e il suo castello agli uliveti secchi, ai trulli, a una cattedrale senza tetto, fino a Otranto e a Leuca, dove finisce la terra.
 
 Il combattimento ruota attorno alla parata perfetta: recupero della vita in guardia, barra di stordimento, colpi fatali, Arti dell'arma e filo della lama da affilare.
 
@@ -11,15 +11,15 @@ Le app sono nella pagina delle [release](https://github.com/vinci128/controra/re
 L'app è un AppImage: funziona offline, a schermo intero, con mouse e tastiera o gamepad.
 
 ```sh
-chmod +x Controra-1.1.2-x86_64.AppImage
-./Controra-1.1.2-x86_64.AppImage
+chmod +x Controra-1.2.0-x86_64.AppImage
+./Controra-1.2.0-x86_64.AppImage
 ```
 
 `F11` o `Alt+Invio` passa da schermo intero a finestra, `--finestra` la apre già in finestra.
 
 ## App per Windows
 
-`Controra-1.1.2-windows-x64.exe` è portabile: si avvia con un doppio clic, senza installazione. Non è firmato, quindi al primo avvio SmartScreen può avvisare: scegli "Ulteriori informazioni" e poi "Esegui comunque".
+`Controra-1.2.0-windows-x64.exe` è portabile: si avvia con un doppio clic, senza installazione. Non è firmato, quindi al primo avvio SmartScreen può avvisare: scegli "Ulteriori informazioni" e poi "Esegui comunque".
 
 ## Compilare le app
 
@@ -63,11 +63,14 @@ Tasti e pulsanti si cambiano in Comandi. Con un pad PlayStation i nomi si adatta
 - `world.js`: cielo, mare, livello, collisioni
 - `peschici.js`: Peschici, con rilievo, percorso, case, castello e trabucco
 - `segrete.js`: segrete del castello, galleria della cavalcata e cripta
+- `salento.js`: Otranto, la cattedrale col mosaico, la costa e Leuca
 - `actors.js`: modelli, pose, attacchi, armi, nemici
 - `dettagli.js`: superfici, erba, lanterne, bucato, rondini, ombre
 - `post.js`: occlusione ambientale, raggi, alone, colore, antialias
 - `menu.js`: opzioni, cambio tasti, navigazione con gamepad
+- `reliquie.js`: oggetti chiave, con storia ed effetti
 - `taccuino.js`: pagine sui luoghi e sulle leggende
+- `intro.js`: la trama raccontata all'inizio
 - `game.js`: regole di combattimento, IA, audio, comandi, salvataggi
 - `desktop/`: finestra dell'app e icona
 - `prove/avvio.mjs`: prova d'avvio dell'app, usata da GitHub Actions
@@ -88,7 +91,11 @@ Peschici è ricomposta per il gioco a partire da fotografie, usate solo come rif
 - **Cartapesta**: paglia, stracci, colla, gesso e ferro rovente; tra i primi maestri leccesi c'erano barbieri ([Google Arts & Culture](https://artsandculture.google.com/story/NAVhgJOARBgA8A?hl=it)).
 - **Tarantismo**: musica, tamburello e nastri colorati nella cura delle tarantate ([italia.it](https://www.italia.it/it/puglia/lecce/galatina/cosa-fare/luoghi-taranta-galatina)).
 
-Sono invenzioni del gioco: tutto ciò che nel taccuino riguarda il sole nero, i morti che tornano, i gradini che cambiano numero e il tetto scomparso, la figlia come avversaria, le sue parole, la galleria che parte dalle segrete, passa sotto la cripta di Kàlena e arriva all'uliveto, l'acquasantiera nell'uliveto.
+- **Otranto**: il mosaico dell'albero della vita, retto da due elefanti e composto tra il 1163 e il 1165 dal monaco Pantaleone, con re Artù su un caprone; nella cattedrale riposano le ossa di circa ottocento otrantini uccisi nel 1480 ([Wikipedia](https://en.wikipedia.org/wiki/Otranto_Cathedral), [FAI](https://fondoambiente.it/luoghi/cattedrale-otranto), [Panorama](https://www.panorama.it/lifestyle/il-codice-da-vinci-della-puglia-lenigma-del-mosaico-medievale-dove-re-artu-incontra-mostri-e-miti-pagani)).
+- **Leuca**: il santuario *de finibus terrae*, il tempio di Minerva, lo sbarco di san Pietro secondo la tradizione, e la leggenda di Leucasia, Melisso e Aristula, che ha varianti diverse ([italia.it](https://www.italia.it/it/puglia/cosa-fare/santa-maria-di-leuca), [Wikipedia](https://en.wikipedia.org/wiki/Santa_Maria_di_Leuca)).
+- **Scherma di Torrepaduli**: duello danzato nella notte di San Rocco, un tempo coi coltelli ([eventiesagre.it](https://www.eventiesagre.it/Eventi_Feste/1929_Danza+Delle+Spade+E+San+Rocco.html)).
+
+Sono invenzioni del gioco: la trama della campana e del batacchio, Leucasia che ferma il sole, le figure che scendono dal mosaico, gli oggetti chiave, l'uscita sul fondo della cattedrale di Otranto e la vicinanza tra Otranto e Leuca; tutto ciò che nel taccuino riguarda il sole nero, i morti che tornano, i gradini che cambiano numero e il tetto scomparso, la figlia come avversaria, le sue parole, la galleria che parte dalle segrete, passa sotto la cripta di Kàlena e arriva all'uliveto, l'acquasantiera nell'uliveto.
 
 ## Musica
 

@@ -77,14 +77,15 @@ flat(-11,196.9,11,229,tex(soil,3,4),.01);flat(-4.5,226,4.5,236,tex(soil,1.2,1.4)
 
 // Collisioni
 const cols=[];const cc=(x,z,r)=>cols.push({x,z,r});
-const gates={fog1:true,door:false,fog2:true,fog3:true};
+const gates={fog1:true,door:false,fog2:true,fog3:true,fog4:true};
 const R=(x0,x1,z0,z1,on)=>({x0,x1,z0,z1,on}),C=(x,z,r)=>({x,z,r});
 const walks=[R(-16,16,-10,54),R(-3,3,53,59),R(-13,13,58,118),R(-3.2,3.2,117,127,()=>gates.fog1),C(0,142,18),R(-2.4,2.4,157,166,()=>gates.door),R(-6.6,6.6,165,189.5),R(-2.6,2.6,188,197),R(-9.5,9.5,196,227),R(-3.4,3.4,226,235,()=>gates.fog2),C(0,250,18)];
 // La zona di Peschici (z<-200) ha terreno e percorsi suoi, vedi peschici.js; il resto del mondo e' a quota 0
 const inP=z=>z<-200&&z>-800;
 const inS=z=>z<-800;
-const quota=(x,z)=>inP(z)?PES.quota(x,z):inS(z)?SEG.quota(x,z):0;
-const inWalk=(x,z)=>inP(z)?PES.dentro(x,z):inS(z)?SEG.dentro(x,z):walks.some(w=>(!w.on||w.on())&&(w.r?(x-w.x)**2+(z-w.z)**2<w.r*w.r:x>w.x0&&x<w.x1&&z>w.z0&&z<w.z1));
+const inO=z=>z>400; // Salento, vedi salento.js
+const quota=(x,z)=>inP(z)?PES.quota(x,z):inS(z)?SEG.quota(x,z):inO(z)?SAL.quota(x,z):0;
+const inWalk=(x,z)=>inP(z)?PES.dentro(x,z):inS(z)?SEG.dentro(x,z):inO(z)?SAL.dentro(x,z):walks.some(w=>(!w.on||w.on())&&(w.r?(x-w.x)**2+(z-w.z)**2<w.r*w.r:x>w.x0&&x<w.x1&&z>w.z0&&z<w.z1));
 function moveBody(p,dx,dz,rad){
  const st=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.3));dx/=st;dz/=st;
  for(let i=0;i<st;i++){
