@@ -18,13 +18,15 @@ class Geo{
  mesh(mat,sh=true){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(this.p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(this.c,3));g.computeVertexNormals();
   const m=new THREE.Mesh(g,mat);m.castShadow=m.receiveShadow=sh;return m}}
 
+// Colori e luci come sono scritti, senza conversioni; LUX riporta le intensita' alle unita' di Three.js attuale
+THREE.ColorManagement.enabled=false;const LUX=PI;
 const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(58,1,.1,900);
 const renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
+renderer.outputColorSpace=THREE.LinearSRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
 const FOG0=new THREE.Color(0x8f5a52),FOG1=new THREE.Color(0xbfdcea);
 scene.fog=new THREE.FogExp2(FOG0.getHex(),.0125);
-const hemi=new THREE.HemisphereLight(0x9aa3cc,0xa85a3a,.8);scene.add(hemi);
-const sun=new THREE.DirectionalLight(0xffe9d0,.85);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+const hemi=new THREE.HemisphereLight(0x9aa3cc,0xa85a3a,.8*LUX);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffe9d0,.85*LUX);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
 Object.assign(sun.shadow.camera,{left:-17,right:17,top:17,bottom:-17,near:1,far:90});sun.shadow.bias=-.0015;sun.shadow.normalBias=.04;
 scene.add(sun,sun.target);
 const SM=new THREE.MeshLambertMaterial({vertexColors:true});
@@ -75,10 +77,14 @@ flat(-11,196.9,11,229,tex(soil,3,4),.01);flat(-4.5,226,4.5,236,tex(soil,1.2,1.4)
 
 // Collisioni
 const cols=[];const cc=(x,z,r)=>cols.push({x,z,r});
-const gates={fog1:true,door:false,fog2:true};
+const gates={fog1:true,door:false,fog2:true,fog3:true};
 const R=(x0,x1,z0,z1,on)=>({x0,x1,z0,z1,on}),C=(x,z,r)=>({x,z,r});
 const walks=[R(-16,16,-10,54),R(-3,3,53,59),R(-13,13,58,118),R(-3.2,3.2,117,127,()=>gates.fog1),C(0,142,18),R(-2.4,2.4,157,166,()=>gates.door),R(-6.6,6.6,165,189.5),R(-2.6,2.6,188,197),R(-9.5,9.5,196,227),R(-3.4,3.4,226,235,()=>gates.fog2),C(0,250,18)];
-const inWalk=(x,z)=>walks.some(w=>(!w.on||w.on())&&(w.r?(x-w.x)**2+(z-w.z)**2<w.r*w.r:x>w.x0&&x<w.x1&&z>w.z0&&z<w.z1));
+// La zona di Peschici (z<-200) ha terreno e percorsi suoi, vedi peschici.js; il resto del mondo e' a quota 0
+const inP=z=>z<-200&&z>-800;
+const inS=z=>z<-800;
+const quota=(x,z)=>inP(z)?PES.quota(x,z):inS(z)?SEG.quota(x,z):0;
+const inWalk=(x,z)=>inP(z)?PES.dentro(x,z):inS(z)?SEG.dentro(x,z):walks.some(w=>(!w.on||w.on())&&(w.r?(x-w.x)**2+(z-w.z)**2<w.r*w.r:x>w.x0&&x<w.x1&&z>w.z0&&z<w.z1));
 function moveBody(p,dx,dz,rad){
  const st=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.3));dx/=st;dz/=st;
  for(let i=0;i<st;i++){
@@ -178,11 +184,12 @@ for(const[a,w]of[[1.05,8],[-1.05,8],[2.2,7],[-2.2,7],[0,9]])luminaria(Math.sin(a
  for(let i=0;i<=8;i++){ln.push(33+i,-3,255,35+i,-3,269,33,-3,255+i*1.7,43,-3,255+i*1.7)}
  const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(ln,3));scene.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x4a3a36})))}
 // Focare: fascine di tralci
-for(const f of focare){const g=G(f.z);for(let i=0;i<16;i++){const a=i*.79,r=.5-(i>>3)*.16;g.add(cyl(.06,.09,1.1,5),0x4a332a,[f.x+Math.cos(a)*r,.38+(i>>3)*.3,f.z+Math.sin(a)*r],[Math.sin(a)*.55,0,-Math.cos(a)*-.55])}for(let i=0;i<9;i++){const a=i*.7;g.add(ico(.24),ROCK,[f.x+Math.cos(a)*.95,.1,f.z+Math.sin(a)*.95])}cc(f.x,f.z,.75);
+for(const f of focare){f.y=0;const g=G(f.z);for(let i=0;i<16;i++){const a=i*.79,r=.5-(i>>3)*.16;g.add(cyl(.06,.09,1.1,5),0x4a332a,[f.x+Math.cos(a)*r,.38+(i>>3)*.3,f.z+Math.sin(a)*r],[Math.sin(a)*.55,0,-Math.cos(a)*-.55])}for(let i=0;i<9;i++){const a=i*.7;g.add(ico(.24),ROCK,[f.x+Math.cos(a)*.95,.1,f.z+Math.sin(a)*.95])}cc(f.x,f.z,.75);
  f.fl=[];for(let i=0;i<3;i++){const m=new THREE.Mesh(new THREE.ConeGeometry(.4-i*.1,1.5-i*.3,6),new THREE.MeshBasicMaterial({color:[0xd1431f,0xf08a33,0xffe0a0][i],transparent:true,opacity:.85,fog:false}));m.position.set(f.x,1+i*-.08,f.z);scene.add(m);f.fl.push(m)}}
 for(const k in chunks)scene.add(chunks[k].mesh(SM));
 const lumM=[0,1].map(i=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(lum[i],3));g.setAttribute('color',new THREE.Float32BufferAttribute(lumC[i],3));const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),q=x.createRadialGradient(16,16,0,16,16,16);q.addColorStop(0,'#fff');q.addColorStop(.35,'#ffffffcc');q.addColorStop(1,'#fff0');x.fillStyle=q;x.fillRect(0,0,32,32);
  const m=new THREE.PointsMaterial({size:.42,map:new THREE.CanvasTexture(c),vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false});const p=new THREE.Points(g,m);scene.add(p);if(i)m.color.setScalar(.22);return m});
-const fireL=new THREE.PointLight(0xff8a3c,1.1,13);scene.add(fireL);
+const fireL=new THREE.PointLight(0xff8a3c,1.8*LUX,13,1);scene.add(fireL);
+const lume=new THREE.PointLight(0xffb27a,0,12,1.1);scene.add(lume); // accompagna il brigante nelle segrete
 // Nebbie dei boss
 const fogs=[[0,122.5,6.6],[0,230.5,7]].map(([x,z,w])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,5),new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{t:skyU.t,o:{value:1}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec2 u;uniform float t,o;float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}void main(){float a=n(u*vec2(4,6)+vec2(0,-t*.5))*.6+n(u*vec2(9,12)+vec2(t*.2,-t))*.4;gl_FragColor=vec4(vec3(1.,.95,.88),o*(.35+a*.6)*smoothstep(1.,.6,u.y)*smoothstep(0.,.08,u.x)*smoothstep(1.,.92,u.x));}`}));m.position.set(x,2.5,z);scene.add(m);return m});

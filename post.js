@@ -1,6 +1,5 @@
 // Post-produzione: occlusione ambientale, raggi dell'eclissi, alone, colore, antialias
 const Post=(()=>{
- const gl2=renderer.capabilities.isWebGL2;if(!gl2)return null;
  const cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1),sc=new THREE.Scene(),quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2));quad.frustumCulled=false;sc.add(quad);
  const V='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
  const mat=(f,un)=>new THREE.ShaderMaterial({vertexShader:V,fragmentShader:'varying vec2 u;\n'+f,uniforms:un,depthTest:false,depthWrite:false});

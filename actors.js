@@ -55,6 +55,26 @@ function rig(type,scale=1){
   for(let i=0;i<4;i++)g.spine.add(ico(.05),0x8d9a80,[rr(-.25,.25),rr(.6,.8),-.25]);
   g.head.add(cyl(.29,.33,.03,14),0xc9a85e,[0,.22,0],[.12,0,.08],[1,1,1],.14).add(cyl(.1,.15,.13,10),0xc9a85e,[0,.28,0],[.12,0,.08]);eyes(0xffc07a);
   const q=new Geo();q.add(cyl(.022,.022,.5,6),0x4a3428,[0,0,.12],[PI/2,0,0]).add(new THREE.TorusGeometry(.3,.022,4,12,PI*1.05),0x9a9088,[0,.02,.62],[0,PI/2,PI*.9],[1,1,1.8]);weapon.add(q.mesh(mat));weapon.len=.95}
+ if(type=='pescatore'){const W=0x7a5644,S=0xe4dccb,B1=0x2f5f8f;limbs(S,W,W,0x3d4a5c,W,W,.95);head(W);
+  g.hips.add(cyl(.16,.18,.22,8),0x3d4a5c).add(cyl(.185,.185,.1,10),0xb3261e,[0,.1,0],[0,0,0],[1,1,.8]);g.spine.add(cyl(.205,.155,.48,10),S,[0,.27,0],[0,0,0],[1,1,.67]);for(let i=0;i<4;i++)g.spine.add(cyl(.2-i*.008,.196-i*.008,.045,10),B1,[0,.43-i*.1,0],[0,0,0],[1.02,1,.7]);
+  g.head.add(sph(.135,9),0xb3261e,[0,.2,-.01],[0,0,0],[1,.8,1]).add(new THREE.ConeGeometry(.09,.26,7),0xb3261e,[-.09,.28,-.06],[-.5,0,1.1]).add(box(.15,.1,.06),0xcfc6b8,[0,.06,.1]);eyes(0x8fe0ff);for(let i=0;i<5;i++)g.spine.add(ico(.045),0x6f8a6a,[rr(-.24,.24),rr(.3,.52),rr(-.2,-.12)]);
+  const q=new Geo();q.add(cyl(.022,.022,1.7,6),0x7d6750,[0,0,.35],[PI/2,0,0]).add(box(.26,.03,.03),0x8f8a86,[0,0,1.2]);for(const e of[-1,0,1])q.add(new THREE.ConeGeometry(.022,.34,4),0xb9b4ae,[e*.115,0,1.37],[PI/2,0,0]);weapon.add(q.mesh(mat));weapon.len=1.5}
+ // La figlia del Barbarossa: sudario chiaro, manto da viaggio, e in mano il vitello d'oro che le fece da cuscino
+ if(type=='galeotto'){const W=0xb9ab95,S=0x7c7264,M=0x4a4541;limbs(S,W,W,S,W,W,.95);head(W);
+  g.hips.add(cyl(.17,.2,.24,8),S).add(cyl(.2,.27,.3,8,true),0x6b6256,[0,-.18,0]);g.spine.add(cyl(.2,.15,.48,9),S,[0,.27,0],[0,0,0],[1,1,.67]);for(let i=0;i<4;i++)g.spine.add(box(.3-i*.03,.03,.03),W,[0,.42-i*.08,.14]);
+  g.head.add(cyl(.15,.15,.1,8),M,[0,-.03,0]).add(box(.24,.24,.05),M,[0,.12,.13]).add(box(.18,.03,.06),0x120d12,[0,.15,.14]);for(let i=0;i<3;i++)g.head.add(box(.02,.12,.06),0x120d12,[(i-1)*.05,.05,.14]);eyes(0xffb050,.15,.05,.05,.02);
+  const q=new Geo();q.add(cyl(.03,.03,.5,6),0x5b4030,[0,0,.1],[PI/2,0,0]);for(let i=0;i<6;i++)q.add(new THREE.TorusGeometry(.055,.016,4,7),M,[0,0,.42+i*.1],[i%2?PI/2:0,PI/2,0]);q.add(ico(.2),0x3a3d40,[0,0,1.18]);for(let i=0;i<6;i++){const a=i*PI/3;q.add(new THREE.ConeGeometry(.04,.12,4),0x55595d,[Math.cos(a)*.2,Math.sin(a)*.2,1.18],[0,0,a-PI/2])}weapon.add(q.mesh(mat));weapon.len=1.4}
+ if(type=='frate'){const W=0xcfc6b4,S=0x4a3526,S2=0x3a281c;limbs(S,S,W,S2,S2,W,.95);head(W);
+  g.hips.add(cyl(.17,.4,.88,11,true),S,[0,-.4,0],[0,0,0],[1,1,.9],.08).add(cyl(.185,.185,.05,10),0xd8ccb0,[0,.05,0]).add(box(.03,.5,.03),0xd8ccb0,[.12,-.2,.27],[-.2,0,0]);g.spine.add(cyl(.21,.16,.5,10),S,[0,.27,0],[0,0,0],[1,1,.75]).add(cyl(.12,.3,.16,10),S2,[0,.48,0],[0,0,0],[1,1,.85]);
+  g.head.add(sph(.21,9),S2,[0,.14,-.05],[0,0,0],[1,1.12,1.05]).add(new THREE.ConeGeometry(.12,.3,7),S2,[0,.28,-.2],[-1.1,0,0]).add(sph(.15,8),0x0c080d,[0,.11,.06]);eyes(0x8fe6ff,.13,.19,.05,.022);
+  const q=new Geo();q.add(cyl(.028,.034,1.7,7),0x5b4030,[0,0,.35],[PI/2,0,0]).add(cyl(.1,.05,.1,8),0xc4a45a,[0,0,1.22],[PI/2,0,0]).add(cyl(.05,.05,.26,7),0xe9dfc6,[0,0,1.38],[PI/2,0,0]).add(new THREE.ConeGeometry(.04,.16,5),0xa8ecff,[0,0,1.58],[PI/2,0,0]);weapon.add(q.mesh(mat));weapon.len=1.5}
+ if(type=='dama'){const K1=0xd9d6cf,A=0xe6ddca,A2=0xc9bda6,M=0x7a1a28,M2=0x5a1220,GO=0xe0a83a,RO=0xa83e1c;limbs(A,K1,K1,A2,K1,A2,.95);head(K1);
+  g.hips.add(cyl(.16,.5,.86,14,true),A,[0,-.4,0],[0,0,0],[1,1,1],.07).add(cyl(.48,.53,.1,14,true),GO,[0,-.8,0]).add(cyl(.17,.17,.07,12),GO,[0,.05,0]).add(box(.09,.7,.03),GO,[0,-.34,.36],[-.38,0,0]);for(let i=0;i<7;i++){const a=PI+(i-3)*.36;g.hips.add(box(.24,.95,.04),i%2?M:M2,[Math.sin(a)*.42,-.38,Math.cos(a)*.42],[.3,a,0,'YXZ'],[1,1,1],.05)}
+  g.spine.add(cyl(.19,.145,.48,10),A,[0,.27,0],[0,0,0],[1,1,.7]).add(cyl(.15,.29,.13,10),M,[0,.49,0],[0,0,0],[1,1,.78]).add(box(.5,.62,.05),M,[0,.2,-.19],[.08,0,0]).add(sph(.045,7),GO,[0,.47,.19]);for(let i=0;i<4;i++)g.spine.add(box(.34,.035,.02),A2,[0,.14+i*.08,.135-i*-.006],[0,0,i%2?.3:-.3]);
+  g.head.add(sph(.145,10),RO,[0,.18,-.03],[0,0,0],[1,1.1,1]).add(cyl(.12,.24,.95,9),RO,[0,-.22,-.14],[.14,0,0],[1,1,.45],.14).add(cyl(.17,.34,1.05,10,true),0xf1ece0,[0,-.24,-.2],[.16,0,0],[1,1,.35],.04).add(cyl(.15,.135,.08,10,true),GO,[0,.29,0]);for(let i=0;i<8;i++){const a=i*PI/4;g.head.add(new THREE.ConeGeometry(.03,.13,4),GO,[Math.sin(a)*.145,.38,Math.cos(a)*.145])}eyes(0x7fe8ff,.15,.13,.045,.022);
+  const q=new Geo(),V=(w,h,l,x,y,z,r=[0,0,0],c=GO)=>q.add(box(w,h,l),c,[x,y,z],r,[1,1,1],.04);q.add(cyl(.03,.035,1.9,7),0x5b4030,[0,0,.45],[PI/2,0,0]).add(sph(.06,7),GO,[0,0,-.5]).add(cyl(.09,.05,.12,8),GO,[0,0,1.38],[PI/2,0,0]);
+  V(.3,.72,.05,0,0,1.4);V(.24,.56,.27,0,-.02,1.78);for(const e of[-1,1])for(const f of[-1,1])V(.08,.09,.26,e*.075,f*.2-.02,1.53);V(.17,.2,.3,0,.27,1.95,[-.5,0,0]);V(.17,.27,.17,0,.42,2.08,[-.3,0,0]);V(.11,.1,.11,0,.56,2.03,[-.3,0,0],0xb87f22);for(const e of[-1,1]){V(.13,.05,.06,e*.14,.33,2.13);q.add(new THREE.ConeGeometry(.028,.17,5),0xf7e7b0,[e*.08,.36,2.24],[PI/2,0,-e*.3])}V(.03,.03,.32,0,-.33,1.72,[.15,0,0]);
+  weapon.add(q.mesh(mat));weapon.len=2}
  if(type=='fantoccio'){const W=0xe9dcc8,BL=0x54708a,GO=0xc99a45;limbs(BL,W,W,BL,BL,W,.95);head(W);
   g.hips.add(cyl(.17,.36,.82,12,true),BL,[0,-.36,0],[0,0,0],[1,1,.85],.1).add(cyl(.18,.18,.06,12),GO,[0,.05,0]);
   g.spine.add(cyl(.2,.16,.48,10),W,[0,.27,0],[0,0,0],[1,1,.68]).add(box(.34,.1,.26),GO,[0,.48,0]).add(box(.012,.4,.02),0x4a2f2a,[.06,.25,.14],[0,0,.3]).add(box(.012,.25,.02),0x4a2f2a,[-.04,.32,.14],[0,0,-.6]);
@@ -88,7 +108,7 @@ const WEAPONS={
  normanna:{n:'Spada normanna',d:'Equilibrata. Arte Maestrale: affondo in corsa e colpo a salire.',dmg:18,sp:1,reach:2.6,stag:1,len:1.25},
  saracena:{n:'Scimitarra saracena',d:'Veloce, corta. Arte Pizzica: danza di cinque giri di lama.',dmg:14,sp:1.22,reach:2.45,stag:.8,len:1.1},
  murgia:{n:'Spadone della Murgia',d:'Lento, spezza la guardia. Arte Spaccapietre: schianto che fa tremare il suolo.',dmg:28,sp:.79,reach:3.1,stag:1.45,len:1.65}};
-function setBlade(a,id){const w=a.weapon,q=new Geo(),S=0xcfd6da;w.clear();const m=a.bladeMat||(a.bladeMat=new THREE.MeshLambertMaterial({vertexColors:true}));
+function setBlade(a,id){a.weapon.children.forEach(m=>m.geometry.dispose());const w=a.weapon,q=new Geo(),S=0xcfd6da;w.clear();const m=a.bladeMat||(a.bladeMat=new THREE.MeshLambertMaterial({vertexColors:true}));
  if(id=='normanna')q.add(cyl(.02,.02,.2,6),0x3a2220,[0,0,0],[PI/2,0,0]).add(sph(.035,6),0xe0b25c,[0,0,-.12]).add(box(.035,.27,.04),0xe0b25c,[0,0,.11]).add(box(.022,.075,.95),S,[0,0,.6],[0,0,0],[1,1,1],.02).add(new THREE.ConeGeometry(.038,.2,4),S,[0,0,1.17],[PI/2,0,0],[.35,1,1.3]).add(box(.028,.02,.8),0x8d979c,[0,0,.55]);
  if(id=='saracena'){q.add(cyl(.02,.02,.17,6),0x3a2220,[0,0,0],[PI/2,0,0]).add(box(.03,.17,.03),0xe0b25c,[0,0,.1]);for(let i=0;i<8;i++)q.add(box(.018,.085+(i>4?(i-4)*.012:0),.15),S,[0,.006*i*i,.17+i*.125],[-.09*i,0,0],[1,1,1],.02)}
  if(id=='murgia')q.add(cyl(.026,.026,.38,6),0x3a2220,[0,0,-.03],[PI/2,0,0]).add(sph(.05,6),0x9a8f86,[0,0,-.24]).add(box(.05,.4,.06),0x9a8f86,[0,0,.18]).add(box(.034,.19,1.25),0xb8bcbd,[0,0,.83],[0,0,0],[1,1,1],.05).add(new THREE.ConeGeometry(.095,.24,4),0xb8bcbd,[0,0,1.57],[PI/2,0,0],[.25,1,1.4]).add(box(.04,.05,1.1),0x7f8688,[0,0,.75]);
@@ -108,6 +128,19 @@ const ET={
   mk({min:0,max:3.6,hits:[{t:.72,k:'thrust',adv:.7}],dur:1.4}),mk({min:0,max:3.4,hits:[{t:.7,k:'thrust',adv:.5},{t:1.35,k:'horiz',adv:.4,arc:1.5}],dur:2.1}),mk({min:2,max:6,fury:1,hits:[{t:1.15,k:'thrust',adv:3.8,m:1.7}],dur:2.1})]},
  bandista:{n:'Bandista della grancassa',hp:200,dmg:26,scale:1.28,reach:2.8,spd:2.1,stag:130,tears:95,cd:[.9,1.8],pref:2.5,heavy:1,atk:[
   mk({min:0,max:3.2,hits:[{t:1.02,k:'over',adv:.8,m:1.2}],dur:1.9}),mk({min:0,max:3,hits:[{t:.88,k:'horiz',adv:.5,arc:1.6},{t:1.62,k:'hback',adv:.6,arc:1.6}],dur:2.4}),mk({min:0,max:5,fury:1,hits:[{t:1.4,k:'leap',adv:3.2,m:1.6,arc:4,aoe:1}],dur:2.5})]},
+ pescatore:{n:'Pescatore annegato',hp:52,dmg:13,scale:1,reach:2.7,spd:2.7,stag:50,tears:24,cd:[1,2],pref:2.6,atk:[
+  mk({min:0,max:3.1,hits:[{t:.78,k:'thrust',adv:.7}],dur:1.5}),mk({min:0,max:3,hits:[{t:.7,k:'thrust',adv:.5},{t:1.3,k:'horiz',adv:.5,arc:1.4}],dur:2}),mk({min:3,max:6,hits:[{t:1.05,k:'thrust',adv:3.4,m:1.2}],dur:1.9})]},
+ galeotto:{n:'Galeotto',hp:78,dmg:18,scale:1.06,reach:2.6,spd:2.3,stag:70,tears:34,cd:[.9,1.8],pref:2.4,atk:[
+  mk({min:0,max:3,hits:[{t:.95,k:'horiz',adv:.8,arc:1.6}],dur:1.7}),mk({min:0,max:3,hits:[{t:.85,k:'diag',adv:.6},{t:1.65,k:'over',adv:.8,m:1.3}],dur:2.5}),mk({min:3,max:5.5,hits:[{t:1.15,k:'over',adv:3,m:1.3}],dur:2.1})]},
+ frate:{n:'Frate di Kàlena',hp:55,dmg:15,scale:1.04,reach:2.6,spd:2.2,stag:50,tears:38,cd:[1.3,2.4],pref:7,atk:[
+  mk({min:4,max:15,hits:[{t:1,k:'cast',proj:1}],dur:1.8}),mk({min:0,max:3.1,hits:[{t:.8,k:'thrust',adv:.7}],dur:1.6}),mk({min:0,max:3.4,hits:[{t:.85,k:'horiz',adv:.4,arc:1.6}],dur:1.7})]},
+ dama:{n:'La Figlia del Barbarossa',boss:1,hp:560,dmg:21,scale:1.45,reach:3.7,spd:2.8,stag:250,tears:520,cd:[.6,1.3],pref:3.2,heavy:1,atk:[
+  mk({min:0,max:4.2,hits:[{t:.86,k:'horiz',adv:1,arc:1.6},{t:1.6,k:'hback',adv:.9,arc:1.6}],dur:2.5}),
+  mk({min:0,max:4,hits:[{t:.8,k:'diag',adv:1},{t:1.7,k:'over',adv:1.2,m:1.3}],dur:2.7}),
+  mk({min:4,max:11,hits:[{t:1.05,k:'thrust',adv:6.5,m:1.1}],dur:2}),
+  mk({min:0,max:8,fury:1,hits:[{t:1.45,k:'leap',adv:5,m:1.5,aoe:1,arc:4}],dur:2.7}),
+  mk({min:0,max:24,p2:1,hits:[{t:.9,k:'cast',cav:1}],dur:2.4}),mk({min:4,max:20,p2:1,hits:[{t:.8,k:'cast',proj:1},{t:1.3,k:'cast',proj:1}],dur:2.1}),
+  mk({min:0,max:4.4,p2:1,hits:[{t:.85,k:'spin',arc:4,adv:1.2},{t:1.4,k:'spin',arc:4,adv:1.2},{t:2.2,k:'over',adv:1.4,m:1.3}],dur:3.1})]},
  cavaliere:{n:'Il Cavaliere del Rosone',boss:1,hp:800,dmg:26,scale:1.62,reach:4.1,spd:2.7,stag:300,tears:800,cd:[.4,1],pref:3.6,heavy:1,atk:[
   mk({min:0,max:4.6,hits:[{t:.82,k:'diag',adv:1.2},{t:1.5,k:'hback',adv:1,arc:1.6}],dur:2.3}),
   mk({min:0,max:4.4,hits:[{t:.74,k:'diag',adv:1},{t:1.26,k:'rise',adv:1},{t:2.2,k:'over',adv:1.4,m:1.35}],dur:3.1}),
@@ -125,5 +158,8 @@ const ET={
 const SPAWN=[['contadino',3,14,PI],['contadino',-5,25,0],['contadino',4,34,2.4],['fantoccio',0,46,PI],['contadino',11,43,PI],
  ['contadino',4,76,PI],['fantoccio',-6,86,2],['contadino',5,92,PI],['bandista',-3,97,PI],['fantoccio',5,108,PI],['contadino',-4,114,0],
  ['contadino',-4,203,PI],['fantoccio',4,209,PI],['bandista',-4,215,PI],
+ ['pescatore',40,-617,2.6],['pescatore',30,-598,-3],['contadino',33,-588,-2.4],['pescatore',22,-571,2.4],['fantoccio',11,-552,2.2],['pescatore',-5.6,-539.6,2.4],['contadino',3.6,-524.4,-2.4],['pescatore',4.6,-522.8,-2.6],['fantoccio',-8.2,-509.8,2.4],['pescatore',2.2,-495.2,-2.4],['bandista',-19.6,-501.6,.2],
+ ['contadino',-18,-472.5,-2.7],['pescatore',-7,-461.5,-2.2],['contadino',-5,-459.7,-2.2],['fantoccio',-7.8,-446,2.9],['dama',0,-400,PI],
+ ['galeotto',5,-1166.5,2.6],['galeotto',22,-1157,2.4],['galeotto',17.6,-1159,2.2],['galeotto',20.4,-1144,PI],['galeotto',19.4,-1130,PI],['galeotto',28.2,-1137.4,-1.6],['frate',19.5,-1114,PI],['frate',-4.6,-1026,PI],['frate',4.6,-1026,PI],['frate',2.6,-1014,PI],
  ['cavaliere',0,150,PI],['tarantata',0,256,PI]];
-const ITEMS=[[-14,51,'oil'],[-6.5,102.5,'oil'],[12,20,'tears'],[-12,58.9+31,'tears'],[-8,223,'oil'],[5.8,188,'tears']];
+const ITEMS=[[-14,51,'oil'],[-6.5,102.5,'oil'],[12,20,'tears'],[-12,58.9+31,'tears'],[-8,223,'oil'],[5.8,188,'tears'],[49,-645.5,'tears'],[7.2,-549,'oil'],[-29.5,-484,'tears'],[-19.6,-504.2,'tears'],[28.6,-1139.4,'oil'],[25.2,-1158.4,'tears'],[-7.4,-1015,'tears']];

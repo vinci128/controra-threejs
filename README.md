@@ -1,6 +1,6 @@
 # Controra
 
-Gioco d'azione 3D in stile soulslike ambientato in una Puglia oscura: uliveti secchi, trulli, una cattedrale romanica senza tetto e una scogliera col trabucco, sotto un sole eclissato.
+Gioco d'azione 3D in stile soulslike ambientato in una Puglia oscura: Peschici con la baia, le scalinate e il castello sulla rupe, uliveti secchi, trulli, una cattedrale romanica senza tetto e una scogliera col trabucco, sotto un sole eclissato.
 
 Il combattimento ruota attorno alla parata perfetta: recupero della vita in guardia, barra di stordimento, colpi fatali, Arti dell'arma e filo della lama da affilare.
 
@@ -11,15 +11,15 @@ Le app sono nella pagina delle [release](https://github.com/vinci128/controra/re
 L'app è un AppImage: funziona offline, a schermo intero, con mouse e tastiera o gamepad.
 
 ```sh
-chmod +x Controra-1.0.0-x86_64.AppImage
-./Controra-1.0.0-x86_64.AppImage
+chmod +x Controra-1.1.0-x86_64.AppImage
+./Controra-1.1.0-x86_64.AppImage
 ```
 
 `F11` o `Alt+Invio` passa da schermo intero a finestra, `--finestra` la apre già in finestra.
 
 ## App per Windows
 
-`Controra-1.0.0-windows-x64.exe` è portabile: si avvia con un doppio clic, senza installazione. Non è firmato, quindi al primo avvio SmartScreen può avvisare: scegli "Ulteriori informazioni" e poi "Esegui comunque".
+`Controra-1.1.0-windows-x64.exe` è portabile: si avvia con un doppio clic, senza installazione. Non è firmato, quindi al primo avvio SmartScreen può avvisare: scegli "Ulteriori informazioni" e poi "Esegui comunque".
 
 ## Compilare le app
 
@@ -49,6 +49,7 @@ Apri `index.html`, oppure servi la cartella con `python3 -m http.server 8000` e 
 | Olio (cura) | R | X |
 | Affila | G | Su |
 | Mira | Q | R3 |
+| Cambia bersaglio | Rotella, scatto del mouse o Tab | Levetta destra o croce destra |
 | Interagisci | E | A |
 | Pausa | Esc | Start |
 
@@ -59,6 +60,8 @@ Tasti e pulsanti si cambiano in Comandi. Con un pad PlayStation i nomi si adatta
 - `index.html`: pagina, interfaccia e stili
 - `opzioni.js`: opzioni salvate e tasti predefiniti
 - `world.js`: cielo, mare, livello, collisioni
+- `peschici.js`: Peschici, con rilievo, percorso, case, castello e trabucco
+- `segrete.js`: segrete del castello, galleria della cavalcata e cripta
 - `actors.js`: modelli, pose, attacchi, armi, nemici
 - `dettagli.js`: superfici, erba, lanterne, bucato, rondini, ombre
 - `post.js`: occlusione ambientale, raggi, alone, colore, antialias
@@ -66,9 +69,19 @@ Tasti e pulsanti si cambiano in Comandi. Con un pad PlayStation i nomi si adatta
 - `game.js`: regole di combattimento, IA, audio, comandi, salvataggi
 - `desktop/`: finestra dell'app e icona
 - `prove/avvio.mjs`: prova d'avvio dell'app, usata da GitHub Actions
-- `vendor/`: Three.js r128 e font
+- `vendor/`: Three.js r188 (si rigenera con `node strumenti/three.mjs`) e font
 
 I progressi sono salvati nel `localStorage`; nelle app stanno in `~/.config/Controra` (Linux) o `%APPDATA%\Controra` (Windows).
+
+## Luoghi
+
+Peschici è ricomposta per il gioco a partire da fotografie, usate solo come riferimento. Distanze e posizioni sono accorciate, l'ordine dei luoghi segue la mappa di © OpenStreetMap: dal porto si sale per le scalette di Via Marina, poi chiesa del Purgatorio, Largo Chiesa Madre e Torre del Ponte da una parte, Via Castello e Recinto Baronale dall'altra. Dove sbucano le scalette è semplificato.
+
+- **Sant'Elia**: facciata grezza con due rosoni e campanile rimasto incompiuto ([peschici.com](https://www.peschici.com/peschici-centro-storico/peschici-storia-e-monumenti-chiese/)). La leggenda delle cavallette è raccontata da [turismopeschici.it](https://www.turismopeschici.it/peschici-3/) e [StatoQuotidiano](https://www.statoquotidiano.it/18/07/2010/le-origini-arcaiche-del-culto-di-santelia-a-peschici/31917/).
+- **Castello**: palazzo sullo sperone, Rocca Imperiale, Recinto Baronale con l'epigrafe del 1735, resto di torre semicircolare e granaio ipogeo ([Puglia Planet](https://www.pugliaplanet.com/2025/05/22/fortezza-di-puglia-il-castello-di-peschici/)). Granaio, cannoniere e prigioni nei sotterranei sono ricordati da [turismopeschici.it](https://www.turismopeschici.it/peschici-3/). La disposizione del cortile e delle segrete è immaginata.
+- **Kàlena**: Federico Barbarossa, in cammino verso la Grotta dell'Angelo, avrebbe sepolto nella cripta la figlia prediletta con un vitello d'oro per cuscino; da un'acquasantiera si sentirebbe la risacca (Teresa Maria Rauzino su [Meraviglia Italiana](https://www.meravigliaitaliana.it/meraviglie/abbazia-di-kalena/)). Nel passaggio verso il mare galopperebbe una cavalcata di demoni ([peschicidoc.it](https://www.peschicidoc.it/chiese/)). Altre versioni parlano dell'ammiraglio ottomano Barbarossa.
+
+Sono invenzioni del gioco: la figlia come avversaria, le sue parole, la galleria che parte dalle segrete, passa sotto la cripta di Kàlena e arriva all'uliveto, l'acquasantiera nell'uliveto.
 
 ## Musica
 

@@ -23,7 +23,7 @@ await ev(`OPT.q=0;applicaQ();$('bNew').click();document.querySelector('#pk [data
 const s=await ev(`({modo:mode,vita:P.hp,nemici:E.length,audio:AC&&AC.state,tema:mus.m,tempo:S.time,salvato:!!lsGet()})`);console.log(s);
 const foto=(await cmd('Page.captureScreenshot',{format:'png'})).result?.data;if(foto&&process.env.FOTO)writeFileSync(process.env.FOTO,Buffer.from(foto,'base64'));
 if(errori.length)fine(false,errori.join('\n'));
-if(s.modo!='play'||s.vita!=100||s.nemici!=16||!(s.tempo>0)||!s.salvato)fine(false,'stato inatteso');
+if(s.modo!='play'||s.vita!=100||!(s.nemici>16)||!(s.tempo>0)||!s.salvato)fine(false,'stato inatteso');
 cmd('Runtime.evaluate',{expression:`document.querySelector('[data-esci]').click()`});
 for(let i=0;i<80&&uscito===null;i++)await sl(250);
 fine(uscito===0,'uscita con codice '+uscito);
