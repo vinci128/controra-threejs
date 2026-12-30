@@ -1,6 +1,7 @@
 // Dettagli visivi per PC: superfici, erba, papaveri, bucato, lanterne, rondini
 const NOISE=`float cH(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
-float cN(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(cH(i),cH(i+vec3(1,0,0)),f.x),mix(cH(i+vec3(0,1,0)),cH(i+vec3(1,1,0)),f.x),f.y),mix(mix(cH(i+vec3(0,0,1)),cH(i+vec3(1,0,1)),f.x),mix(cH(i+vec3(0,1,1)),cH(i+vec3(1,1,1)),f.x),f.y),f.z);}`;
+float cN(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(cH(i),cH(i+vec3(1,0,0)),f.x),mix(cH(i+vec3(0,1,0)),cH(i+vec3(1,1,0)),f.x),f.y),mix(mix(cH(i+vec3(0,0,1)),cH(i+vec3(1,0,1)),f.x),mix(cH(i+vec3(0,1,1)),cH(i+vec3(1,1,1)),f.x),f.y),f.z);}
+`;
 const viva=[];
 {const pc=!COARSE&&QL()>0;
  const surf=(m,dirt)=>{m.onBeforeCompile=s=>{s.vertexShader='varying vec3 vWp;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;');
@@ -49,4 +50,4 @@ const viva=[];
  }}
 // Ombre secondo la qualità
 function ombre(){const q=QL(),r=[17,19,25,30][q],n=[1024,2048,2048,4096][q],c=sun.shadow.camera;if(COARSE)return;Object.assign(c,{left:-r,right:r,top:r,bottom:-r});c.updateProjectionMatrix();if(sun.shadow.mapSize.x!=n){sun.shadow.mapSize.set(n,n);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}sun.shadow.normalBias=q>1?.03:.045;
- const t=q>1?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;if(renderer.shadowMap.type!=t){renderer.shadowMap.type=t;scene.traverse(o=>o.material&&(o.material.needsUpdate=true))}}
+ }

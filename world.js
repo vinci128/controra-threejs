@@ -18,13 +18,15 @@ class Geo{
  mesh(mat,sh=true){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(this.p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(this.c,3));g.computeVertexNormals();
   const m=new THREE.Mesh(g,mat);m.castShadow=m.receiveShadow=sh;return m}}
 
+// Colori e luci come sono scritti, senza conversioni; LUX riporta le intensita' alle unita' di Three.js attuale
+THREE.ColorManagement.enabled=false;const LUX=PI;
 const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(58,1,.1,900);
 const renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
+renderer.outputColorSpace=THREE.LinearSRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
 const FOG0=new THREE.Color(0x8f5a52),FOG1=new THREE.Color(0xbfdcea);
 scene.fog=new THREE.FogExp2(FOG0.getHex(),.0125);
-const hemi=new THREE.HemisphereLight(0x9aa3cc,0xa85a3a,.8);scene.add(hemi);
-const sun=new THREE.DirectionalLight(0xffe9d0,.85);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+const hemi=new THREE.HemisphereLight(0x9aa3cc,0xa85a3a,.8*LUX);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffe9d0,.85*LUX);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
 Object.assign(sun.shadow.camera,{left:-17,right:17,top:17,bottom:-17,near:1,far:90});sun.shadow.bias=-.0015;sun.shadow.normalBias=.04;
 scene.add(sun,sun.target);
 const SM=new THREE.MeshLambertMaterial({vertexColors:true});
@@ -183,6 +185,6 @@ for(const f of focare){const g=G(f.z);for(let i=0;i<16;i++){const a=i*.79,r=.5-(
 for(const k in chunks)scene.add(chunks[k].mesh(SM));
 const lumM=[0,1].map(i=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(lum[i],3));g.setAttribute('color',new THREE.Float32BufferAttribute(lumC[i],3));const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),q=x.createRadialGradient(16,16,0,16,16,16);q.addColorStop(0,'#fff');q.addColorStop(.35,'#ffffffcc');q.addColorStop(1,'#fff0');x.fillStyle=q;x.fillRect(0,0,32,32);
  const m=new THREE.PointsMaterial({size:.42,map:new THREE.CanvasTexture(c),vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false});const p=new THREE.Points(g,m);scene.add(p);if(i)m.color.setScalar(.22);return m});
-const fireL=new THREE.PointLight(0xff8a3c,1.1,13);scene.add(fireL);
+const fireL=new THREE.PointLight(0xff8a3c,1.8*LUX,13,1);scene.add(fireL);
 // Nebbie dei boss
 const fogs=[[0,122.5,6.6],[0,230.5,7]].map(([x,z,w])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,5),new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{t:skyU.t,o:{value:1}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec2 u;uniform float t,o;float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}void main(){float a=n(u*vec2(4,6)+vec2(0,-t*.5))*.6+n(u*vec2(9,12)+vec2(t*.2,-t))*.4;gl_FragColor=vec4(vec3(1.,.95,.88),o*(.35+a*.6)*smoothstep(1.,.6,u.y)*smoothstep(0.,.08,u.x)*smoothstep(1.,.92,u.x));}`}));m.position.set(x,2.5,z);scene.add(m);return m});
