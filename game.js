@@ -1,7 +1,7 @@
 // Regole, comandi, IA, audio, interfaccia
 const lsGet=()=>{try{return JSON.parse(localStorage.getItem('controra1'))}catch(e){return null}};
 let S=null; // salvataggio
-const newSave=()=>({w:'normanna',lv:{v:0,r:0,f:0,t:0},tears:0,fire:4,seen:[false,false,false,false,true,false,false],boss:{},items:[],oil:3,deaths:0,time:0,ng:0,lost:null});
+const newSave=()=>({w:'normanna',lv:{v:0,r:0,f:0,t:0},tears:0,fire:4,seen:[false,false,false,false,true,false,false,false,false],boss:{},items:[],oil:3,deaths:0,time:0,ng:0,lost:null,letti:[]});
 const save=()=>{try{localStorage.setItem('controra1',JSON.stringify(S))}catch(e){}};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let mode='title',now=0,hitstop=0,slow=1,slowT=0,shake=0,cy=0,cp=.16,lock=null,boss=null,day=0;
@@ -129,7 +129,7 @@ const isT=()=>document.body.classList.contains('touch');
 
 // ---------- giocatore ----------
 const I={x:0,y:0,run:0,guard:false,heavy:false,buf:null,bt:0,gT:-9,lastG:-9};
-function press(b){if(b=='guard'){if(!I.guard){I.gT=now;I.guard=true}return}if(b=='heavy')I.heavy=true;if(b=='lock'){toggleLock();return}if(b=='cambia'){cambia(0);return}if(b=='act'){interact();return}I.buf=b;I.bt=now}
+function press(b){if(b=='guard'){if(!I.guard){I.gT=now;I.guard=true}return}if(b=='heavy')I.heavy=true;if(b=='lock'){toggleLock();return}if(b=='cambia'){cambia(0);return}if(b=='act'){interact();return}if(b=='diario'){apriTac();return}I.buf=b;I.bt=now}
 function release(b){if(b=='guard'){I.guard=false;I.lastG=now}if(b=='heavy')I.heavy=false}
 const VARCO={cavaliere:['fog1',0],tarantata:['fog2',1],dama:['fog3',2]};
 const near=(r,f)=>{let b=null,bd=r;for(const e of E){if(e.st=='dead')continue;const d=dist(P,e)-e.scale*.3;if(d<bd&&(!f||f(e,d))){b=e;bd=d}}return b};
@@ -261,13 +261,13 @@ const updLost=()=>{lost.visible=!!(S&&S.lost);if(S&&S.lost)lost.position.set(S.l
 let actNow=null;const D2=(x,z)=>Math.hypot(P.p.x-x,P.p.z-z);
 const TIPS=[[-662,()=>isT()?'Levetta per muoverti, trascina a destra per guardare. Colpo e Forte per attaccare.':`${lab('light')}: Colpo. ${lab('heavy')}: Forte, tieni premuto per caricarlo. ${lab('dodge')}: Schiva.`],[-647,()=>isT()?'Premi Guardia un attimo prima del colpo nemico: è la parata perfetta.':`Premi ${lab('guard')} un attimo prima del colpo nemico: è la parata perfetta.`],[-622,()=>'Se pari in ritardo perdi vita chiara: colpisci subito per riprenderla.'],[-604,()=>(isT()?'Mira':lab('lock'))+` blocca lo sguardo sul nemico, ${isT()?'uno scatto col dito':dev=='pad'?'la levetta destra':'la rotella o uno scatto del mouse'} passa a un altro. Da dietro, Colpo è fatale su chi non ti ha visto.`]];let tipI=0;
 function world(){let a=null;if(P.st!='dead'&&P.st!='rest'){
-  if(!boss)for(const l of inS(P.p.z)?SEG.leggi:PES.leggi)if(D2(l.x,l.z)<1.9)a={t:l.t,f:()=>msg(l.m,8)};
+  if(!boss){let m=2.6;for(const l of PAG){const d=D2(l.x,l.z);if(d<6)aggiungi(l);if(d<m){m=d;a={t:l.t,f:()=>msg(l.m,10)}}}}
   focare.forEach((f,i)=>{if(D2(f.x,f.z)<2.3&&!boss)a={t:S.seen[i]?'Riposa alla focara':'Accendi la focara',f:()=>rest(i)}});
   if(!boss)for(const c of CUNICOLI)if(D2(c.x,c.z)<2.4&&(!c.boss||S.boss[c.boss]))a={t:c.t,f:()=>viaggia(c)};
   for(const q of items)if(q.m.visible&&D2(q.x,q.z)<1.7)a={t:q.k=='oil'?'Prendi l\'ampolla':'Raccogli le lacrime',f:()=>{S.items.push(q.i);q.m.visible=false;sfx('pick');if(q.k=='oil'){S.oil++;P.oil++;msg('Un\'ampolla d\'olio in più.')}else{S.tears+=220;msg('220 lacrime d\'ulivo.')}save()}};
   if(S.lost&&D2(S.lost.x,S.lost.z)<1.6){S.tears+=S.lost.n;msg('Hai ripreso '+S.lost.n+' lacrime.');S.lost=null;updLost();sfx('pick')}
   if(tipI<TIPS.length&&inP(P.p.z)&&P.p.z>TIPS[tipI][0])msg(TIPS[tipI++][1](),5.5);
-  if(!boss){if(!S.boss.cavaliere&&P.p.z>127.4&&P.p.z<160)startBoss('cavaliere');if(!S.boss.tarantata&&P.p.z>235.6)startBoss('tarantata');if(!S.boss.dama&&inP(P.p.z)&&P.p.z>-415.5)startBoss('dama')}}
+  if(!boss){if(!S.boss.cavaliere&&P.p.z>127.4&&P.p.z<160)startBoss('cavaliere');if(!S.boss.tarantata&&P.p.z>235.6)startBoss('tarantata');if(!S.boss.dama&&inP(P.p.z)&&Math.hypot(P.p.x,P.p.z+402)<12.6)startBoss('dama')}}
  actNow=a;const b=$('act');b.hidden=!a;if(a)b.textContent=a.t+(isT()?'':` (${lab('act')})`)}
 // Il cunicolo unisce il castello di Peschici e l'uliveto; finche' la Dama e' viva, dall'uliveto si esce al trabucco
 const CUNICOLI=[{x:PES.cunicolo[0],z:PES.cunicolo[1],boss:'dama',t:'Scendi nelle segrete',a:()=>[SEG.su[0],SEG.su[1]+1.6,0,'Segrete del castello']},
@@ -284,7 +284,8 @@ function startBoss(t){boss=E.find(e=>e.type==t);if(!boss)return;gates[VARCO[t][0
 function rest(i){S.seen[i]=true;S.fire=i;P.set('rest');lock=null;refill();spawn();save();sfx('heal');mode='fire';drawFire();show('fire');liberaMouse()}
 const LV={v:['Vita','Più salute'],r:['Fiato','Più stamina'],f:['Forza','Più danno'],t:['Mestiere','Recuperi più vita in guardia, parata perfetta più ampia']};
 function weaponBtns(el,cb){el.innerHTML=Object.entries(WEAPONS).map(([k,w])=>`<button data-w="${k}" class="${S&&S.w==k?'sel':''}"><b>${w.n}</b><span>${w.d}</span></button>`).join('');el.onclick=e=>{const b=e.target.closest('[data-w]');if(b)cb(b.dataset.w)}}
-function drawFire(){const c=cost();$('fi').textContent=`${focare[S.fire].n}. Hai ${S.tears} lacrime d'ulivo, un livello ne costa ${c}.`;$('lv').innerHTML=Object.entries(LV).map(([k,[n,d]])=>`<button data-k="${k}" ${S.tears<c?'disabled':''}><b>${n} ${S.lv[k]+1}</b><span>${d}</span></button>`).join('');weaponBtns($('wp'),w=>{S.w=w;refill();save();drawFire()})}
+function drawFire(){const c=cost();$('fi').textContent=focare[S.fire].n+'. Livello '+(total()+1)+'.';let n=0,sp=0;for(;;){const k=Math.round(70*1.17**(total()+n));if(sp+k>S.tears)break;sp+=k;n++}
+ $('lac').innerHTML=`<p><span>Le tue lacrime: <b>${S.tears}</b></span><span>Prossimo livello: <b>${c}</b></span></p><div class="bar"><i style="width:${Math.min(100,S.tears/c*100)}%"></i></div><span class="m">${n?`Bastano per ${n==1?'un livello':n+' livelli'}: scegli cosa migliorare.`:`Te ne mancano ${c-S.tears}: si raccolgono sconfiggendo i nemici.`}</span>`;$('lv').innerHTML=Object.entries(LV).map(([k,[n,d]])=>`<button data-k="${k}" ${S.tears<c?'disabled':''}><b>${n} ${S.lv[k]+1}</b><i>${c} lacrime</i><span>${d}</span></button>`).join('');weaponBtns($('wp'),w=>{S.w=w;refill();save();drawFire()})}
 $('lv').onclick=e=>{const b=e.target.closest('[data-k]'),c=cost();if(b&&S.tears>=c){S.tears-=c;S.lv[b.dataset.k]++;refill();save();sfx('pick');drawFire()}};
 function ending(att=3500){show('');mode='end';$('hud').hidden=true;$('pad').style.display='none';const m=S.time/60|0;$('ei').textContent=`La campana batte due rintocchi e il sole torna. Ci hai messo ${m} minuti e sei caduto ${S.deaths} ${S.deaths==1?'volta':'volte'}.`;setTimeout(()=>{show('end')},att)}
 // Partita già finita: si riparte dalla schermata finale, da cui si può ricominciare
@@ -295,8 +296,12 @@ let msgT=0,banT=0;function msg(t,s=3){$('msg').textContent=t;$('msg').style.opac
 function banner(t,s=2.6){$('ban').firstElementChild.textContent=t;$('ban').style.opacity=1;banT=s}
 const pv=new V3(),fabs=[...document.querySelectorAll('#fab b')],txt=(el,s)=>{if(el.textContent!==s)el.textContent=s};
 function proj(o,h){pv.set(o.p.x,o.p.y+h*o.scale,o.p.z).project(camera);return pv.z<1}
+// Ampolle disegnate: piene, vuote, e quella che si riempie colpendo
+let ampK='';function ampolle(){const n=Math.max(S.oil,P.oil),q=P.oil<1?Math.round(P.oilC/5)*5:0,k=n+'|'+P.oil+'|'+q;if(k==ampK)return;ampK=k;const el=$('amp');el.setAttribute('aria-label',`Olio: ${P.oil} ampolle su ${n}`);
+ const F='M7.5 7V9.5C4 11 2 14 2 17.5 2 22 5.5 25 10 25S18 22 18 17.5C18 14 16 11 12.5 9.5V7Z';
+ el.innerHTML=Array.from({length:n},(_,i)=>{const v=i<P.oil?100:i==0?q:0;return`<svg viewBox="0 0 20 27" class="${v?'':'vuota'}"><path class="v" d="${F}"/>${v?`<path class="o" d="M10 11.6C6 12.4 3.6 14.8 3.6 17.6 3.6 21 6.3 23.4 10 23.4S16.4 21 16.4 17.6C16.4 14.8 14 12.4 10 11.6Z" style="clip-path:inset(${100-v}% 0 0 0)"/>`:''}<path class="t" d="M7 2.5H13V7H7Z"/></svg>`}).join('')+`<b>${P.oil}</b>`}
 function hud(dt){const M=mx.hp();$('hpF').style.width=P.hp/M*100+'%';$('hpG').style.width=(P.hp+P.reg)/M*100+'%';$('stF').style.width=Math.max(0,P.stm)/mx.st()*100+'%';$('tl').firstElementChild.style.width=Math.min(100,62+S.lv.v*4)+'%';
- fabs.forEach((b,i)=>{const v=clamp(P.fab-i*100,0,100);b.firstElementChild.style.width=v+'%';b.className=v>=100?'f':''});txt($('oil'),'Olio '+P.oil+(P.oil<1?` (${P.oilC|0}%)`:''));txt($('dur'),'Filo '+(P.dur|0)+'%');$('dur').style.color=P.dur<25?'#ff9a80':'';txt($('tears'),S.tears+' lacrime');
+ fabs.forEach((b,i)=>{const v=clamp(P.fab-i*100,0,100);b.firstElementChild.style.width=v+'%';b.className=v>=100?'f':''});ampolle();pagine(dt);txt($('dur'),'Filo '+(P.dur|0)+'%');$('dur').style.color=P.dur<25?'#ff9a80':'';txt($('tears'),S.tears+' lacrime');
  document.querySelector('.b[data-b=art]').classList.toggle('ok',P.fab>=100);
  if(boss){const b=$('boss').children;b[1].firstElementChild.style.width=Math.max(0,boss.hp/boss.max*100)+'%';b[1].classList.toggle('rdy',boss.rdy>0);b[2].firstElementChild.style.width=boss.sg/boss.d.stag*100+'%'}
  for(const e of E){const on=!e.d.boss&&e.st!='dead'&&(e.show>0||lock==e)&&proj(e,2.15);if(on){if(!e.el){e.el=document.createElement('div');e.el.className='eb';e.el.innerHTML='<span></span><div class="bar"><i></i></div>';$('ebs').append(e.el)}e.el.hidden=false;e.el.style.transform=`translate(${(pv.x+1)/2*innerWidth}px,${(1-pv.y)/2*innerHeight-26}px)`;e.el.lastChild.firstChild.style.width=e.hp/e.max*100+'%';e.el.lastChild.classList.toggle('rdy',e.rdy>0);txt(e.el.firstChild,e.show>0&&e.num?''+Math.round(e.num):'')}else if(e.el)e.el.hidden=true;if(e.show<=0)e.num=0}
@@ -374,10 +379,10 @@ function begin(){day=0;audio();P.fab=100;show(null);mode='play';prendiMouse();re
 function pause(){if(mode!='play')return;mode='pause';clearI();save();show('pz');liberaMouse()}
 function resume(){if(mode!='pause')return;mode='play';show(null);audio();prendiMouse()}
 $('bNew').onclick=()=>{audio();show('pick');weaponBtns($('pk'),w=>{S=newSave();S.w=w;tipI=0;begin();save()})};
-$('bCont').onclick=()=>{S=lsGet();while(S.seen.length<focare.length)S.seen.push(false);if(S.boss.tarantata)return riprendiFine();tipI=S.fire==4?0:9;begin()};
+$('bCont').onclick=()=>{S=lsGet();while(S.seen.length<focare.length)S.seen.push(false);vecchioTac();if(S.boss.tarantata)return riprendiFine();tipI=S.fire==4?0:9;begin()};
 $('bHow').onclick=()=>apri('how');$('bRes').onclick=resume;$('bTit').onclick=()=>{save();location.reload()};$('pause').onclick=pause;$('act').onclick=interact;
 $('bLeave').onclick=()=>{audio();prendiMouse();mode='play';show(null);P.set('move');clearI()};
-$('bNG').onclick=()=>{const o=S;S=Object.assign(newSave(),{w:o.w,lv:o.lv,oil:Math.max(3,o.oil-1),ng:o.ng+1,tears:o.tears,tipR:1,tipG:1,tipF:1});tipI=9;begin();save()};
+$('bNG').onclick=()=>{const o=S;S=Object.assign(newSave(),{w:o.w,lv:o.lv,oil:Math.max(3,o.oil-1),ng:o.ng+1,tears:o.tears,letti:o.letti,tipR:1,tipG:1,tipF:1});tipI=9;begin();save()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();if(AC)AC.suspend()}});
 
 // ---------- ciclo ----------

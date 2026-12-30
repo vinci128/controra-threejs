@@ -1,4 +1,12 @@
-Controra arriva a **Peschici**, e sotto il suo castello.
+**Correzione importante:** nella 1.1.0 si restava bloccati nella nebbia entrando nell'arena della Figlia del Barbarossa. Ora si combatte. Se hai la 1.1.0, scarica questa: i salvataggi restano validi.
+
+**Novità della 1.1.2**
+- **Una focara davanti a ogni boss**: sul sagrato prima del Cavaliere e nel Recinto Baronale prima della Figlia del Barbarossa. Alla scogliera c'era già.
+- **Ampolle d'olio disegnate** sotto le barre: si vede quante sono piene, quante vuote e quanto manca a riempirne una.
+- **Focara più chiara**: quante lacrime hai, quante ne servono per il prossimo livello e quante ne mancano.
+- **Taccuino dei luoghi**: venti pagine su luoghi e leggende. Si aggiungono passando vicino ai fogli sospesi e si rileggono con `T` (View sul gamepad), dalla pausa o dalla focara. Ora ci sono anche uliveto, trulli, cattedrale e scogliera.
+
+Il resto è quello della 1.1: Controra arriva a **Peschici**, e sotto il suo castello.
 
 **Novità**
 - **Peschici**, nuova zona iniziale: il trabucco di Monte Pucci, la baia, le scalette di Via Marina, la chiesa del Purgatorio, Sant'Elia, la Torre del Ponte e il castello sulla rupe.
@@ -13,7 +21,7 @@ Controra arriva a **Peschici**, e sotto il suo castello.
 
 **I salvataggi della 1.0 restano validi.** Se hai già una partita, a Peschici arrivi dal cunicolo all'inizio dell'uliveto.
 
-**Windows:** scarica `Controra-1.1.0-windows-x64.exe` e aprilo con un doppio clic, non si installa nulla. L'app non è firmata: se compare "PC protetto da Windows", scegli *Ulteriori informazioni* e poi *Esegui comunque*. Il primo avvio può richiedere qualche secondo.
+**Windows:** scarica `Controra-1.1.2-windows-x64.exe` e aprilo con un doppio clic, non si installa nulla. L'app non è firmata: se compare "PC protetto da Windows", scegli *Ulteriori informazioni* e poi *Esegui comunque*. Il primo avvio può richiedere qualche secondo.
 
 **Linux:** scarica l'AppImage, rendila eseguibile con `chmod +x` e avviala.
 

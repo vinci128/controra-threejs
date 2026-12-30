@@ -156,7 +156,7 @@ const ET={
   mk({min:0,max:7,p2:1,fury:1,legs:1,hits:[{t:1.25,k:'leap',adv:4,m:1.6,arc:4,aoe:1}],dur:2.3}),
   mk({min:0,max:4.2,p2:1,legs:1,hits:[{t:.6,k:'horiz',adv:.7},{t:.96,k:'hback',adv:.7},{t:1.32,k:'horiz',adv:.7},{t:1.68,k:'hback',adv:.7},{t:2.4,k:'spin',arc:4,adv:1.2,m:1.2},{t:2.76,k:'spin',arc:4,adv:1.2,m:1.2}],dur:3.6})]}};
 const SPAWN=[['contadino',3,14,PI],['contadino',-5,25,0],['contadino',4,34,2.4],['fantoccio',0,46,PI],['contadino',11,43,PI],
- ['contadino',4,76,PI],['fantoccio',-6,86,2],['contadino',5,92,PI],['bandista',-3,97,PI],['fantoccio',5,108,PI],['contadino',-4,114,0],
+ ['contadino',4,76,PI],['fantoccio',-6,86,2],['contadino',5,92,PI],['bandista',-3,97,PI],['fantoccio',5,103,PI],['contadino',-6,107,PI],
  ['contadino',-4,203,PI],['fantoccio',4,209,PI],['bandista',-4,215,PI],
  ['pescatore',40,-617,2.6],['pescatore',30,-598,-3],['contadino',33,-588,-2.4],['pescatore',22,-571,2.4],['fantoccio',11,-552,2.2],['pescatore',-5.6,-539.6,2.4],['contadino',3.6,-524.4,-2.4],['pescatore',4.6,-522.8,-2.6],['fantoccio',-8.2,-509.8,2.4],['pescatore',2.2,-495.2,-2.4],['bandista',-19.6,-501.6,.2],
  ['contadino',-18,-472.5,-2.7],['pescatore',-7,-461.5,-2.2],['contadino',-5,-459.7,-2.2],['fantoccio',-7.8,-446,2.9],['dama',0,-400,PI],

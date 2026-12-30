@@ -11,15 +11,15 @@ Le app sono nella pagina delle [release](https://github.com/vinci128/controra/re
 L'app è un AppImage: funziona offline, a schermo intero, con mouse e tastiera o gamepad.
 
 ```sh
-chmod +x Controra-1.1.0-x86_64.AppImage
-./Controra-1.1.0-x86_64.AppImage
+chmod +x Controra-1.1.2-x86_64.AppImage
+./Controra-1.1.2-x86_64.AppImage
 ```
 
 `F11` o `Alt+Invio` passa da schermo intero a finestra, `--finestra` la apre già in finestra.
 
 ## App per Windows
 
-`Controra-1.1.0-windows-x64.exe` è portabile: si avvia con un doppio clic, senza installazione. Non è firmato, quindi al primo avvio SmartScreen può avvisare: scegli "Ulteriori informazioni" e poi "Esegui comunque".
+`Controra-1.1.2-windows-x64.exe` è portabile: si avvia con un doppio clic, senza installazione. Non è firmato, quindi al primo avvio SmartScreen può avvisare: scegli "Ulteriori informazioni" e poi "Esegui comunque".
 
 ## Compilare le app
 
@@ -51,6 +51,7 @@ Apri `index.html`, oppure servi la cartella con `python3 -m http.server 8000` e 
 | Mira | Q | R3 |
 | Cambia bersaglio | Rotella, scatto del mouse o Tab | Levetta destra o croce destra |
 | Interagisci | E | A |
+| Taccuino | T | View |
 | Pausa | Esc | Start |
 
 Tasti e pulsanti si cambiano in Comandi. Con un pad PlayStation i nomi si adattano da soli.
@@ -66,6 +67,7 @@ Tasti e pulsanti si cambiano in Comandi. Con un pad PlayStation i nomi si adatta
 - `dettagli.js`: superfici, erba, lanterne, bucato, rondini, ombre
 - `post.js`: occlusione ambientale, raggi, alone, colore, antialias
 - `menu.js`: opzioni, cambio tasti, navigazione con gamepad
+- `taccuino.js`: pagine sui luoghi e sulle leggende
 - `game.js`: regole di combattimento, IA, audio, comandi, salvataggi
 - `desktop/`: finestra dell'app e icona
 - `prove/avvio.mjs`: prova d'avvio dell'app, usata da GitHub Actions
@@ -81,7 +83,12 @@ Peschici è ricomposta per il gioco a partire da fotografie, usate solo come rif
 - **Castello**: palazzo sullo sperone, Rocca Imperiale, Recinto Baronale con l'epigrafe del 1735, resto di torre semicircolare e granaio ipogeo ([Puglia Planet](https://www.pugliaplanet.com/2025/05/22/fortezza-di-puglia-il-castello-di-peschici/)). Granaio, cannoniere e prigioni nei sotterranei sono ricordati da [turismopeschici.it](https://www.turismopeschici.it/peschici-3/). La disposizione del cortile e delle segrete è immaginata.
 - **Kàlena**: Federico Barbarossa, in cammino verso la Grotta dell'Angelo, avrebbe sepolto nella cripta la figlia prediletta con un vitello d'oro per cuscino; da un'acquasantiera si sentirebbe la risacca (Teresa Maria Rauzino su [Meraviglia Italiana](https://www.meravigliaitaliana.it/meraviglie/abbazia-di-kalena/)). Nel passaggio verso il mare galopperebbe una cavalcata di demoni ([peschicidoc.it](https://www.peschicidoc.it/chiese/)). Altre versioni parlano dell'ammiraglio ottomano Barbarossa.
 
-Sono invenzioni del gioco: la figlia come avversaria, le sue parole, la galleria che parte dalle segrete, passa sotto la cripta di Kàlena e arriva all'uliveto, l'acquasantiera nell'uliveto.
+- **Trulli**: costruiti a secco, secondo la tradizione per poterli smontare in fretta e non pagare il tributo al Regno di Napoli ([italia.it](https://www.italia.it/it/puglia/cosa-fare/trulli-di-alberobello), [visititaly.eu](https://www.visititaly.eu/it/unesco/la-puglia-dei-trulli-alberobello-patrimonio-unesco-dal-1996)).
+- **Trabucchi**: piattaforme di legno ancorate alla roccia e manovrate da almeno quattro pescatori ([Wikipedia](https://en.wikipedia.org/wiki/Trabucco)).
+- **Cartapesta**: paglia, stracci, colla, gesso e ferro rovente; tra i primi maestri leccesi c'erano barbieri ([Google Arts & Culture](https://artsandculture.google.com/story/NAVhgJOARBgA8A?hl=it)).
+- **Tarantismo**: musica, tamburello e nastri colorati nella cura delle tarantate ([italia.it](https://www.italia.it/it/puglia/lecce/galatina/cosa-fare/luoghi-taranta-galatina)).
+
+Sono invenzioni del gioco: tutto ciò che nel taccuino riguarda il sole nero, i morti che tornano, i gradini che cambiano numero e il tetto scomparso, la figlia come avversaria, le sue parole, la galleria che parte dalle segrete, passa sotto la cripta di Kàlena e arriva all'uliveto, l'acquasantiera nell'uliveto.
 
 ## Musica
 

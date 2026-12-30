@@ -2,12 +2,13 @@
 const APP=window.controraApp;let cap=null,scr='title';
 document.querySelectorAll('[data-esci]').forEach(b=>{b.hidden=!APP;b.onclick=()=>{if(S)save();APP.esci()}});
 if(!COARSE)document.querySelectorAll('.soloT').forEach(e=>e.hidden=true);
-const base=()=>mode=='title'?'title':'pz';
+const base=()=>mode=='title'?'title':mode=='fire'?'fire':'pz';
+function chiudi(){const g=tacG;tacG=false;if(g&&scr=='tac')resume();else show(base())}
 function schermo(id){scr=id;const r=id&&$(id);if(!r)return;r.scrollTop=0;if(dev=='pad'||document.body.classList.contains('nav')){const f=[...r.querySelectorAll('button')].find(b=>!b.hidden&&!b.disabled&&(id!='title'||b.id=='bCont'||$('bCont').hidden));f&&f.focus({preventScroll:true})}}
-function apri(id){show(id);if(id=='how')disegnaTasti();if(id=='opt')disegnaOpt()}
+function apri(id){show(id);if(id=='how')disegnaTasti();if(id=='opt')disegnaOpt();if(id=='tac')disegnaTac()}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>apri(b.dataset.go));
-document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>show(base()));
-function indietro(){if(cap){cap=null;disegnaTasti();return}if(scr=='how'||scr=='opt'||scr=='pick')show(base());else if(scr=='pz')resume();else if(scr=='fire')$('bLeave').click()}
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=chiudi);
+function indietro(){if(cap){cap=null;disegnaTasti();return}if(scr=='how'||scr=='opt'||scr=='pick'||scr=='tac')chiudi();else if(scr=='pz')resume();else if(scr=='fire')$('bLeave').click()}
 const voci=()=>scr&&$(scr)?[...$(scr).querySelectorAll('button,input')].filter(b=>!b.disabled&&b.offsetParent!==null):[];
 function naviga(d){document.body.classList.add('nav');const L=voci(),a=document.activeElement;if(!L.length)return;if(!L.includes(a)){L[0].focus();return}
  if(a.type=='range'&&(d=='sx'||d=='dx')){d=='dx'?a.stepUp():a.stepDown();a.dispatchEvent(new Event('input',{bubbles:true}));return}
@@ -16,7 +17,7 @@ function naviga(d){document.body.classList.add('nav');const L=voci(),a=document.
  if(b){b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'})}}
 function conferma(){const a=document.activeElement;if(voci().includes(a)){const id=a.id,k=a.dataset.k||a.dataset.w||a.dataset.v,p=a.closest('[id],[data-o]');a.click();
   if(!a.isConnected&&!cap){const n=voci().find(e=>id&&e.id==id||k&&(e.dataset.k||e.dataset.w||e.dataset.v)==k&&(!p||!p.isConnected||p.contains(e)))||voci()[0];n&&n.focus()}}else naviga('giu')}
-function menuKey(e){const D={ArrowUp:'su',ArrowDown:'giu',ArrowLeft:'sx',ArrowRight:'dx'}[e.code];if(D){e.preventDefault();dev='kb';naviga(D)}else if(e.code=='Escape'&&!e.repeat){e.preventDefault();indietro()}else if(e.code=='Tab')document.body.classList.add('nav')}
+function menuKey(e){const D={ArrowUp:'su',ArrowDown:'giu',ArrowLeft:'sx',ArrowRight:'dx'}[e.code];if(scr=='tac'&&!e.repeat&&e.code==KB().diario){e.preventDefault();chiudi()}else if(D){e.preventDefault();dev='kb';naviga(D)}else if(e.code=='Escape'&&!e.repeat){e.preventDefault();indietro()}else if(e.code=='Tab')document.body.classList.add('nav')}
 addEventListener('pointermove',e=>{if(e.pointerType=='mouse'&&Math.abs(e.movementX)+Math.abs(e.movementY)>2)document.body.classList.remove('nav')});
 // tasti
 function disegnaTasti(){const k=KB(),p=PAD(),q=(a,d,t)=>`<button data-k="${a}|${d}" class="${cap&&cap.a==a&&cap.d==d?'cap':''}" aria-label="${t}">${cap&&cap.a==a&&cap.d==d?'Premi…':t}</button>`;
