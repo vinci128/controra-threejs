@@ -1,6 +1,6 @@
 # Controra
 
-Gioco d'azione 3D in stile soulslike ambientato in una Puglia oscura: uliveti secchi, trulli, una cattedrale romanica senza tetto e una scogliera col trabucco, sotto un sole eclissato.
+Gioco d'azione 3D in stile soulslike ambientato in una Puglia oscura: Peschici con la baia, le scalinate e il castello sulla rupe, uliveti secchi, trulli, una cattedrale romanica senza tetto e una scogliera col trabucco, sotto un sole eclissato.
 
 Il combattimento ruota attorno alla parata perfetta: recupero della vita in guardia, barra di stordimento, colpi fatali, Arti dell'arma e filo della lama da affilare.
 
@@ -11,15 +11,15 @@ Le app sono nella pagina delle [release](https://github.com/vinci128/controra/re
 L'app è un AppImage: funziona offline, a schermo intero, con mouse e tastiera o gamepad.
 
 ```sh
-chmod +x Controra-1.0.0-x86_64.AppImage
-./Controra-1.0.0-x86_64.AppImage
+chmod +x Controra-1.1.0-x86_64.AppImage
+./Controra-1.1.0-x86_64.AppImage
 ```
 
 `F11` o `Alt+Invio` passa da schermo intero a finestra, `--finestra` la apre già in finestra.
 
 ## App per Windows
 
-`Controra-1.0.0-windows-x64.exe` è portabile: si avvia con un doppio clic, senza installazione. Non è firmato, quindi al primo avvio SmartScreen può avvisare: scegli "Ulteriori informazioni" e poi "Esegui comunque".
+`Controra-1.1.0-windows-x64.exe` è portabile: si avvia con un doppio clic, senza installazione. Non è firmato, quindi al primo avvio SmartScreen può avvisare: scegli "Ulteriori informazioni" e poi "Esegui comunque".
 
 ## Compilare le app
 
@@ -59,6 +59,7 @@ Tasti e pulsanti si cambiano in Comandi. Con un pad PlayStation i nomi si adatta
 - `index.html`: pagina, interfaccia e stili
 - `opzioni.js`: opzioni salvate e tasti predefiniti
 - `world.js`: cielo, mare, livello, collisioni
+- `peschici.js`: Peschici, con rilievo, percorso, case, castello e trabucco
 - `actors.js`: modelli, pose, attacchi, armi, nemici
 - `dettagli.js`: superfici, erba, lanterne, bucato, rondini, ombre
 - `post.js`: occlusione ambientale, raggi, alone, colore, antialias
@@ -66,9 +67,13 @@ Tasti e pulsanti si cambiano in Comandi. Con un pad PlayStation i nomi si adatta
 - `game.js`: regole di combattimento, IA, audio, comandi, salvataggi
 - `desktop/`: finestra dell'app e icona
 - `prove/avvio.mjs`: prova d'avvio dell'app, usata da GitHub Actions
-- `vendor/`: Three.js r128 e font
+- `vendor/`: Three.js r188 (si rigenera con `node strumenti/three.mjs`) e font
 
 I progressi sono salvati nel `localStorage`; nelle app stanno in `~/.config/Controra` (Linux) o `%APPDATA%\Controra` (Windows).
+
+## Luoghi
+
+Peschici è ricomposta per il gioco a partire da foto di Wikimedia Commons, usate solo come riferimento. Distanze e posizioni sono accorciate. Il cunicolo riprende le voci su un passaggio segreto dell'[abbazia di Kàlena](https://www.italyformovies.com/location/detail/17467/abbey-of-calena) e sulla figlia del Barbarossa sepolta con un tesoro; la Dama e il collegamento con l'uliveto sono invenzioni.
 
 ## Musica
 

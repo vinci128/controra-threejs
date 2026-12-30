@@ -77,10 +77,13 @@ flat(-11,196.9,11,229,tex(soil,3,4),.01);flat(-4.5,226,4.5,236,tex(soil,1.2,1.4)
 
 // Collisioni
 const cols=[];const cc=(x,z,r)=>cols.push({x,z,r});
-const gates={fog1:true,door:false,fog2:true};
+const gates={fog1:true,door:false,fog2:true,fog3:true};
 const R=(x0,x1,z0,z1,on)=>({x0,x1,z0,z1,on}),C=(x,z,r)=>({x,z,r});
 const walks=[R(-16,16,-10,54),R(-3,3,53,59),R(-13,13,58,118),R(-3.2,3.2,117,127,()=>gates.fog1),C(0,142,18),R(-2.4,2.4,157,166,()=>gates.door),R(-6.6,6.6,165,189.5),R(-2.6,2.6,188,197),R(-9.5,9.5,196,227),R(-3.4,3.4,226,235,()=>gates.fog2),C(0,250,18)];
-const inWalk=(x,z)=>walks.some(w=>(!w.on||w.on())&&(w.r?(x-w.x)**2+(z-w.z)**2<w.r*w.r:x>w.x0&&x<w.x1&&z>w.z0&&z<w.z1));
+// La zona di Peschici (z<-200) ha terreno e percorsi suoi, vedi peschici.js; il resto del mondo e' a quota 0
+const inP=z=>z<-200;
+const quota=(x,z)=>inP(z)?PES.quota(x,z):0;
+const inWalk=(x,z)=>inP(z)?PES.dentro(x,z):walks.some(w=>(!w.on||w.on())&&(w.r?(x-w.x)**2+(z-w.z)**2<w.r*w.r:x>w.x0&&x<w.x1&&z>w.z0&&z<w.z1));
 function moveBody(p,dx,dz,rad){
  const st=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.3));dx/=st;dz/=st;
  for(let i=0;i<st;i++){
@@ -180,7 +183,7 @@ for(const[a,w]of[[1.05,8],[-1.05,8],[2.2,7],[-2.2,7],[0,9]])luminaria(Math.sin(a
  for(let i=0;i<=8;i++){ln.push(33+i,-3,255,35+i,-3,269,33,-3,255+i*1.7,43,-3,255+i*1.7)}
  const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(ln,3));scene.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x4a3a36})))}
 // Focare: fascine di tralci
-for(const f of focare){const g=G(f.z);for(let i=0;i<16;i++){const a=i*.79,r=.5-(i>>3)*.16;g.add(cyl(.06,.09,1.1,5),0x4a332a,[f.x+Math.cos(a)*r,.38+(i>>3)*.3,f.z+Math.sin(a)*r],[Math.sin(a)*.55,0,-Math.cos(a)*-.55])}for(let i=0;i<9;i++){const a=i*.7;g.add(ico(.24),ROCK,[f.x+Math.cos(a)*.95,.1,f.z+Math.sin(a)*.95])}cc(f.x,f.z,.75);
+for(const f of focare){f.y=0;const g=G(f.z);for(let i=0;i<16;i++){const a=i*.79,r=.5-(i>>3)*.16;g.add(cyl(.06,.09,1.1,5),0x4a332a,[f.x+Math.cos(a)*r,.38+(i>>3)*.3,f.z+Math.sin(a)*r],[Math.sin(a)*.55,0,-Math.cos(a)*-.55])}for(let i=0;i<9;i++){const a=i*.7;g.add(ico(.24),ROCK,[f.x+Math.cos(a)*.95,.1,f.z+Math.sin(a)*.95])}cc(f.x,f.z,.75);
  f.fl=[];for(let i=0;i<3;i++){const m=new THREE.Mesh(new THREE.ConeGeometry(.4-i*.1,1.5-i*.3,6),new THREE.MeshBasicMaterial({color:[0xd1431f,0xf08a33,0xffe0a0][i],transparent:true,opacity:.85,fog:false}));m.position.set(f.x,1+i*-.08,f.z);scene.add(m);f.fl.push(m)}}
 for(const k in chunks)scene.add(chunks[k].mesh(SM));
 const lumM=[0,1].map(i=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(lum[i],3));g.setAttribute('color',new THREE.Float32BufferAttribute(lumC[i],3));const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),q=x.createRadialGradient(16,16,0,16,16,16);q.addColorStop(0,'#fff');q.addColorStop(.35,'#ffffffcc');q.addColorStop(1,'#fff0');x.fillStyle=q;x.fillRect(0,0,32,32);
