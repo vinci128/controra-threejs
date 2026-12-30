@@ -31,15 +31,31 @@ const SFX={
  step(){nz(AC.currentTime,.05,.05,rr(500,900),1)}};
 const RUM={perfect:[90,.9,.5],hit:[55,.15,.4],block:[90,.4,.3],hurt:[220,.8,.8],stag:[260,1,.7],boom:[320,1,.4],fury:[180,0,.35],charge:[60,0,.5]};
 const sfx=(n,...a)=>{if(RUM[n])rumble(...RUM[n]);if(AC&&AC.state=='running')SFX[n](...a)};
-// Pizzica in 6/8: melodia originale in la minore
-const MEL=[69,0,72,71,0,69,68,0,71,69,0,0,76,0,74,72,0,71,72,71,69,68,0,0,69,72,76,77,0,76,74,0,72,71,0,0,72,71,69,68,69,71,69,0,0,69,0,0],BAS=[45,45,40,45,45,45,40,40,45,41,43,40,41,40,45,45],hz=m=>440*2**((m-69)/12);
-function music(){if(!AC||AC.state!='running')return;const m=mus.on;cic.gain.setTargetAtTime(m?.006:mode=='end'?.09:.05,AC.currentTime,.6);if(!m){mus.next=0;return}
- const st=m==1?.2:m==2?.152:.135;if(!mus.next||mus.next<AC.currentTime-.3){mus.next=AC.currentTime+.05;mus.i=0}
- while(mus.next<AC.currentTime+.2){const t=mus.next,i=mus.i++,a=i%3;
+// Temi da Athanasius Kircher, Magnes sive De arte magnetica (Roma 1641): le musiche suonate in Puglia contro il morso
+// della tarantola. Portati dal tempo binario alle terzine della pizzica: 3 passi per battito, un basso per battito
+const Z=n=>Array(n).fill(0),hz=m=>440*2**((m-69)/12),
+ ANT1=[64,0,0,0,0,64,62,0,0,67,0,65,64,0,60,65,0,64,62,0,0,59,0,64,65,0,62,57,0,60,59,0,57,56,0,59,57,...Z(11)], // Antidotum Tarantulae, prima parte
+ ANT2=[69,0,0,62,0,69,67,0,0,69,0,67,65,0,62,67,0,65,64,0,0,55,0,64,65,0,64,62,0,60,59,0,0,56,0,0,57,...Z(11)], // seconda parte
+ PRIMO=[57,0,0,0,64,65,67,69,67,62,67,65,64,0,0,0,62,60,62,0,60,59,57,56], // Primus modus: "si replica piu volte"
+ BA1=[48,48,43,43,48,48,43,43,38,38,40,40,45,45,45,45],BA2=[41,41,40,40,38,38,48,48,38,38,40,40,45,45,45,45],BP=[45,48,48,43,48,41,38,40],
+ TEMI={1:[[...ANT1,...ANT2,...Z(48)],[...BA1,...BA2,...BA1]],
+  2:[[...PRIMO,...PRIMO,...ANT1,...PRIMO,...PRIMO,...ANT2].map(n=>n&&n+12),[...BP,...BP,...BA1,...BP,...BP,...BA2]]};TEMI[3]=TEMI[2];
+// Esplorazione: l'Antidotum lento come una ninna nanna, in quattro sezioni (intro, prima parte, seconda parte, respiro)
+const GIRO=[[45,41,38,40,45,41,40,40],[48,43,48,43,38,40,45,45],[41,40,38,48,38,40,45,45],[45,41,38,40,45,41,40,40]];
+function esplora(t,i,st){const z=(i/48|0)%4,a=i%6,r=GIRO[z][(i/6|0)%8],arp=[12,0,19,0,24,r==45||r==38?15:16][a];
+ if(!a){tn(t,st*7,.13,hz(r),'triangle',0,.5);tn(t,st*7,.06,hz(r+7),'sine',0,.7)}
+ if(arp)tn(t,1.1,a?.052:.07,hz(r+arp),'triangle');
+ const n=z==1||z==2?(z==1?ANT1:ANT2)[i%48]+12:0;if(n>12){tn(t,1.9,.15,hz(n),'triangle',0,.012);tn(t,.5,.036,hz(n+12),'sine');tn(t+st*1.5,1.3,.04,hz(n),'triangle',0,.02)}
+ if(z&&(a==0||a==4))nz(t,.09,a?.012:.022,6500,1.2,'highpass')}
+function music(){if(!AC||AC.state!='running')return;const m=mus.on||(!boss&&mode!='title'?4:0);cic.gain.setTargetAtTime(mus.on?.006:mode=='end'?.04:.018,AC.currentTime,.6);if(!m){mus.next=0;return}
+ if(mus.m!=m){mus.m=m;mus.next=0}
+ const st=m==4?.3:m==1?.2:m==2?.152:.135;if(!mus.next||mus.next<AC.currentTime-.3){mus.next=AC.currentTime+.05;mus.i=0}
+ while(mus.next<AC.currentTime+.2){const t=mus.next,i=mus.i++,a=i%3;if(m==4){esplora(t,i,st);mus.next+=st;continue}
   if(m>1){nz(t,a?.05:.1,a?.05:.13,7500,1.5,'highpass');if(a!=1)tn(t,.13,a?.12:.3,a?190:125,'sine',a?140:70)}
   else{if(i%6==0)tn(t,.5,.42,68,'sine',36);if(i%6==4)tn(t,.2,.16,120,'sine',60);if(i%24==0)[220,440,527].forEach(f=>tn(t,2.6,.07,f))}
-  if(!a){const b=hz(BAS[(i/3|0)%16]-(m==1?12:0));tn(t,st*2.8,.15,b,'triangle');if(m==1)tn(t,st*3,.05,b*1.5,'sawtooth')}
-  const n=MEL[i%48];if(n&&(m>1||i%96<48)){const k=m==1?-12:0,L=st*(MEL[(i+1)%48]?1:2)*1.05;tn(t,L,.05,hz(n+k),'sawtooth',0,.02);tn(t,L,.05,hz(n+k)*1.007,'square',0,.02);if(m==3)tn(t,L,.03,hz(n+7),'sawtooth',0,.02)}
+  const[M,BS]=TEMI[m],q=i%M.length;if(!a){const b=hz(BS[q/3]-(m==1?12:0));tn(t,st*2.8,.15,b,'triangle');if(m==1)tn(t,st*3,.05,b*1.5,'sawtooth')}
+  const n=M[q];if(n){let l=1;while(l<6&&!M[(q+l)%M.length])l++;const L=st*l*1.05;tn(t,L,.05,hz(n),'sawtooth',0,.02);tn(t,L,.05,hz(n)*1.007,'square',0,.02);
+   if(m==3){tn(t,L,.022,hz(n+12),'sawtooth',0,.02);if(l>2)for(let k=1;k<l*2;k++)tn(t+k*st/2,st*.45,.022,hz(n+12),'sawtooth')}} // tremolo acuto, come il violino delle tarantate
   mus.next+=st}}
 
 // ---------- particelle e scie ----------
@@ -235,7 +251,9 @@ const LV={v:['Vita','Più salute'],r:['Fiato','Più stamina'],f:['Forza','Più d
 function weaponBtns(el,cb){el.innerHTML=Object.entries(WEAPONS).map(([k,w])=>`<button data-w="${k}" class="${S&&S.w==k?'sel':''}"><b>${w.n}</b><span>${w.d}</span></button>`).join('');el.onclick=e=>{const b=e.target.closest('[data-w]');if(b)cb(b.dataset.w)}}
 function drawFire(){const c=cost();$('fi').textContent=`${focare[S.fire].n}. Hai ${S.tears} lacrime d'ulivo, un livello ne costa ${c}.`;$('lv').innerHTML=Object.entries(LV).map(([k,[n,d]])=>`<button data-k="${k}" ${S.tears<c?'disabled':''}><b>${n} ${S.lv[k]+1}</b><span>${d}</span></button>`).join('');weaponBtns($('wp'),w=>{S.w=w;refill();save();drawFire()})}
 $('lv').onclick=e=>{const b=e.target.closest('[data-k]'),c=cost();if(b&&S.tears>=c){S.tears-=c;S.lv[b.dataset.k]++;refill();save();sfx('pick');drawFire()}};
-function ending(){show('');mode='end';$('hud').hidden=true;$('pad').style.display='none';const m=S.time/60|0;$('ei').textContent=`La campana batte due rintocchi e il sole torna. Ci hai messo ${m} minuti e sei caduto ${S.deaths} ${S.deaths==1?'volta':'volte'}.`;setTimeout(()=>{show('end')},3500)}
+function ending(att=3500){show('');mode='end';$('hud').hidden=true;$('pad').style.display='none';const m=S.time/60|0;$('ei').textContent=`La campana batte due rintocchi e il sole torna. Ci hai messo ${m} minuti e sei caduto ${S.deaths} ${S.deaths==1?'volta':'volte'}.`;setTimeout(()=>{show('end')},att)}
+// Partita già finita: si riparte dalla schermata finale, da cui si può ricominciare
+function riprendiFine(){audio();spawn();updLost();lumM[1].color.setScalar(1);place(0,250,0);refill();camera.position.set(0,4.2,238);ending(0)}
 
 // ---------- interfaccia ----------
 let msgT=0,banT=0;function msg(t,s=3){$('msg').textContent=t;$('msg').style.opacity=1;msgT=s}
@@ -320,9 +338,9 @@ function begin(){day=0;audio();P.fab=100;show(null);mode='play';prendiMouse();re
 function pause(){if(mode!='play')return;mode='pause';clearI();save();show('pz');liberaMouse()}
 function resume(){if(mode!='pause')return;mode='play';show(null);audio();prendiMouse()}
 $('bNew').onclick=()=>{audio();show('pick');weaponBtns($('pk'),w=>{S=newSave();S.w=w;tipI=0;begin();save()})};
-$('bCont').onclick=()=>{S=lsGet();tipI=S.seen[1]?9:0;begin()};
+$('bCont').onclick=()=>{S=lsGet();if(S.boss.tarantata)return riprendiFine();tipI=S.seen[1]?9:0;begin()};
 $('bHow').onclick=()=>apri('how');$('bRes').onclick=resume;$('bTit').onclick=()=>{save();location.reload()};$('pause').onclick=pause;$('act').onclick=interact;
-$('bLeave').onclick=()=>{prendiMouse();mode='play';show(null);P.set('move');clearI()};
+$('bLeave').onclick=()=>{audio();prendiMouse();mode='play';show(null);P.set('move');clearI()};
 $('bNG').onclick=()=>{const o=S;S=Object.assign(newSave(),{w:o.w,lv:o.lv,oil:Math.max(3,o.oil-1),ng:o.ng+1,tears:o.tears,tipR:1,tipG:1,tipF:1});tipI=9;begin();save()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();if(AC)AC.suspend()}});
 

@@ -4,6 +4,8 @@ Gioco d'azione 3D in stile soulslike ambientato in una Puglia oscura: uliveti se
 
 Il combattimento ruota attorno alla parata perfetta: recupero della vita in guardia, barra di stordimento, colpi fatali, Arti dell'arma e filo della lama da affilare.
 
+Le app sono nella pagina delle [release](https://github.com/vinci128/controra/releases/latest).
+
 ## App per Linux
 
 L'app è un AppImage: funziona offline, a schermo intero, con mouse e tastiera o gamepad.
@@ -17,7 +19,7 @@ chmod +x Controra-1.0.0-x86_64.AppImage
 
 ## App per Windows
 
-`Controra-1.0.0-windows-x64.exe` è portabile: si avvia con un doppio clic, senza installazione. Non è firmato, quindi al primo avvio SmartScreen può avvisare.
+`Controra-1.0.0-windows-x64.exe` è portabile: si avvia con un doppio clic, senza installazione. Non è firmato, quindi al primo avvio SmartScreen può avvisare: scegli "Ulteriori informazioni" e poi "Esegui comunque".
 
 ## Compilare le app
 
@@ -63,9 +65,14 @@ Tasti e pulsanti si cambiano in Comandi. Con un pad PlayStation i nomi si adatta
 - `menu.js`: opzioni, cambio tasti, navigazione con gamepad
 - `game.js`: regole di combattimento, IA, audio, comandi, salvataggi
 - `desktop/`: finestra dell'app e icona
+- `prove/avvio.mjs`: prova d'avvio dell'app, usata da GitHub Actions
 - `vendor/`: Three.js r128 e font
 
 I progressi sono salvati nel `localStorage`; nelle app stanno in `~/.config/Controra` (Linux) o `%APPDATA%\Controra` (Windows).
+
+## Musica
+
+I temi rielaborano musiche del tarantismo pugliese stampate da Athanasius Kircher in *Magnes sive De arte magnetica* (Roma, 1641), di pubblico dominio: l'*Antidotum Tarantulae* e la tarantella *Primus modus*. Le note sono state lette dalle [intavolature di Arto Wikla](https://cs.helsinki.fi/u/wikla/mus/Tarantella). Terzine e "botta" del tamburello e il tremolo acuto seguono la descrizione delle pizziche salentine in Maurizio Agamennone, [*Musiche tradizionali del Salento*](https://flore.unifi.it/bitstream/2158/692726/1/Aga%2c%20Musiche%20tradizionali%20del%20Salento.pdf). Arrangiamento e suoni sono generati dal gioco, senza registrazioni.
 
 ## Licenza
 
