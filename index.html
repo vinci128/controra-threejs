@@ -35,13 +35,17 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #fab b{width:34px;height:8px;background:rgba(15,8,14,.75);border:1px solid rgba(243,233,216,.4);transform:skewX(-20deg);overflow:hidden}
 #fab i{display:block;height:100%;background:#7fc4d6;width:0}
 #fab b.f i{background:#c9f3ff}
+#amp{display:flex;flex-wrap:wrap;gap:3px;margin:5px 0 4px;align-items:center}
+#amp svg{width:20px;height:27px;filter:drop-shadow(0 1px 2px #000)}#amp .v{fill:rgba(15,8,14,.7);stroke:#f3e9d8;stroke-width:1.5;stroke-linejoin:round}#amp .o{fill:#e9c94a}#amp .t{fill:#a9713c}
+#amp .vuota{opacity:.55}#amp b{font-size:18px;margin-left:4px;text-shadow:0 1px 3px #000}
+#pag{pointer-events:auto;position:absolute;right:12px;top:64px;max-width:min(60vw,340px);background:rgba(20,10,18,.85);border:1px solid var(--gold);border-radius:4px;padding:8px 14px;min-height:44px;text-align:right}
 #sub{display:flex;gap:12px;font-size:14px;text-shadow:0 1px 3px #000;flex-wrap:wrap}
 #tr{position:absolute;right:12px;top:10px;display:flex;gap:10px;align-items:center;text-shadow:0 1px 3px #000}
 #tears{font-size:20px;font-weight:700}
 #tr button{pointer-events:auto;background:rgba(20,10,18,.6);border:1px solid rgba(243,233,216,.4);height:44px;padding:0 12px;border-radius:4px;font-size:14px}
 #boss{position:absolute;left:50%;transform:translateX(-50%);bottom:34px;width:min(74vw,640px)}
 #boss .gt{font-size:25px;text-shadow:0 2px 6px #000;margin-bottom:4px}
-.touch #boss{bottom:auto;top:104px;width:min(86vw,560px)}.touch #boss .gt{font-size:20px}
+.touch #boss{bottom:auto;top:122px;width:min(86vw,560px)}.touch #boss .gt{font-size:20px}
 #bsG{height:5px;border-top:0;width:60%}#bsG i{background:#e8dcb8}
 #boss i.h{background:linear-gradient(#c23126,#7d140f)}
 .rdy{animation:rd .35s infinite alternate}@keyframes rd{from{box-shadow:0 0 0 1px #fff}to{box-shadow:0 0 14px 4px #fff}}
@@ -78,8 +82,9 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <button class="b" data-b="light">Colpo</button><button class="b" data-b="heavy">Forte</button><button class="b" data-b="guard">Guardia</button><button class="b" data-b="dodge">Schiva</button><button class="b" data-b="art">Arte</button><button class="b" data-b="heal">Olio</button><button class="b" data-b="grind">Affila</button><button class="b" data-b="lock">Mira</button></div>
 <div id="hud" hidden>
  <div id="tl"><div class="bar"><i id="hpG"></i><i id="hpF"></i></div><div class="bar st"><i id="stF"></i></div><div id="fab"><b><i></i></b><b><i></i></b><b><i></i></b></div>
- <div id="sub"><span id="oil"></span><span id="dur"></span></div></div>
+ <div id="amp" role="img"></div><div id="sub"><span id="dur"></span></div></div>
  <div id="tr"><span id="tears">0</span><button id="pause">Pausa</button></div>
+ <button id="pag" hidden></button>
  <div id="boss" hidden><div class="gt"></div><div class="bar"><i class="h"></i></div><div class="bar" id="bsG"><i></i></div></div>
  <div id="ebs"></div><div id="lk" hidden></div>
  <div id="msg"></div><button id="act" hidden></button><div id="ban"><div class="gt"></div></div>
@@ -101,12 +106,15 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .st4 button{display:grid;grid-template-columns:1fr auto;text-align:left;gap:0 10px;background:#33202a;border:1px solid #6b4a4c;border-radius:3px;padding:10px 14px;min-height:58px}
 .st4 button b{font-size:18px}.st4 button span{font-size:15px;grid-column:1/-1;color:#d9c8b8}
 .st4 button.sel{background:var(--earth);border-color:var(--gold)}.st4 button:disabled{opacity:.45}
+.st4 button i{font-style:normal;font-weight:700;color:var(--gold);align-self:center}.st4 button:disabled i{color:#ff9a80}
+#lac{background:#33202a;border:1px solid #6b4a4c;border-radius:3px;padding:12px 16px;margin-bottom:8px}#lac p{display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;margin:0 0 8px;font-size:18px}#lac p b{font-size:22px;color:var(--gold)}#lac .bar{height:11px;margin:0 0 8px}#lac .bar i{background:linear-gradient(#bfe9f5,#6fb3c6)}#lac span.m{font-size:16px}
+#tl2 h3 small{font-weight:500;color:#c9b6a6;margin-left:8px}#tl2 button{display:block;width:100%;text-align:left;background:#33202a;border:1px solid #6b4a4c;border-radius:3px;padding:12px 16px;margin-bottom:8px;touch-action:pan-y;cursor:default}#tl2 button.nuova{border-color:var(--gold)}#tl2 b{display:block;font-size:19px;color:var(--gold)}#tl2 span{font-size:17px}
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 auto 14px}dt{font-weight:700;color:var(--gold)}dd{margin:0}
 label{display:flex;gap:14px;align-items:center;margin:10px auto}input[type=range]{flex:1;min-height:44px;accent-color:var(--red);touch-action:pan-y}
 </style>
 <div class="scr" id="title"><h1>Controra</h1><p>In Puglia la campana ha suonato l'una e non ha più suonato le due. Il sole è nero, gli ulivi sono secchi, e le statue di cartapesta camminano. Sei l'ultimo brigante rimasto sveglio.</p><div class="row"><button class="go" id="bNew" disabled>Carico la Puglia…</button><button class="go s" id="bCont" hidden>Continua</button><button class="go s" id="bHow">Comandi</button><button class="go s" data-go="opt">Opzioni</button><button class="go s" data-esci hidden>Esci</button></div></div>
 <div class="scr pan" id="pick" hidden><h2>Scegli la lama</h2><p>Potrai cambiarla a ogni focara.</p><div class="st4" id="pk"></div></div>
-<div class="scr pan" id="fire" hidden><h2>Focara</h2><p id="fi"></p><h3>Offri lacrime al fuoco</h3><div class="st4" id="lv"></div><h3>Lama</h3><div class="st4" id="wp"></div><div class="row" style="margin-top:22px"><button class="go" id="bLeave">Torna in cammino</button></div></div>
+<div class="scr pan" id="fire" hidden><h2>Focara</h2><p id="fi"></p><h3>Offri lacrime al fuoco</h3><div id="lac"></div><div class="st4" id="lv"></div><h3>Lama</h3><div class="st4" id="wp"></div><div class="row" style="margin-top:22px"><button class="go" id="bLeave">Torna in cammino</button><button class="go s" data-go="tac">Taccuino</button></div></div>
 <style>
 #pz{justify-content:center}#pz .row{flex-direction:column;max-width:340px;margin-inline:0 auto}#pz h2{font-size:64px;margin-bottom:22px}#pz .go{text-align:left}
 .op{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px 20px;align-items:center;min-height:50px;border-bottom:1px solid #4a3236}
@@ -119,7 +127,8 @@ label{display:flex;gap:14px;align-items:center;margin:10px auto}input[type=range
 #fps{position:fixed;left:50%;top:6px;transform:translateX(-50%);font-size:14px;text-shadow:0 1px 3px #000;pointer-events:none}
 .gioca.pad canvas{cursor:none}
 </style>
-<div class="scr pan" id="pz" hidden><h2>Pausa</h2><div class="row"><button class="go" id="bRes">Riprendi</button><button class="go s" data-go="how">Comandi e regole</button><button class="go s" data-go="opt">Opzioni</button><button class="go s" id="bTit">Torna al titolo</button><button class="go s" data-esci hidden>Esci dal gioco</button></div></div>
+<div class="scr pan" id="pz" hidden><h2>Pausa</h2><div class="row"><button class="go" id="bRes">Riprendi</button><button class="go s" data-go="tac">Taccuino dei luoghi</button><button class="go s" data-go="how">Comandi e regole</button><button class="go s" data-go="opt">Opzioni</button><button class="go s" id="bTit">Torna al titolo</button><button class="go s" data-esci hidden>Esci dal gioco</button></div></div>
+<div class="scr pan" id="tac" hidden><h2>Taccuino</h2><p id="tn" style="margin-top:0"></p><div id="tl2"></div><div class="row" style="margin-top:14px"><button class="go" data-back>Indietro</button></div></div>
 <div class="scr pan" id="how" hidden><h2>Comandi</h2>
 <dl style="margin-top:10px"><dt>Parata perfetta</dt><dd>Premi Guardia un attimo prima del colpo: nessun danno, e il nemico si sbilancia.</dd><dt>Guardia</dt><dd>Tenuta, trasforma parte del danno in vita chiara: la riprendi colpendo subito.</dd><dt>Bagliore rosso</dt><dd>Attacco furioso. Si ferma solo con la parata perfetta, oppure esci dalla sua portata.</dd><dt>Barra che lampeggia</dt><dd>Il nemico sta per cedere: colpiscilo con un Forte caricato o un'Arte, poi avvicinati e premi Colpo per il colpo fatale.</dd><dt>Alle spalle</dt><dd>Colpo da dietro su chi non ti ha visto è fatale.</dd><dt>Olio</dt><dd>Cura. Finite le ampolle, colpendo i nemici ne riempi una.</dd><dt>Affila</dt><dd>Il filo si consuma: tieni fermo il passo e affila la lama.</dd><dt class="soloT">Telefono</dt><dd class="soloT">Levetta a sinistra (spingi al bordo per correre), trascina a destra per la visuale</dd></dl>
 <h3>Tasti</h3><p id="kh" style="margin-top:0">Scegli un tasto da cambiare, poi premi quello nuovo. Esc annulla.</p><div class="kt" id="kt"></div>
@@ -147,5 +156,6 @@ label{display:flex;gap:14px;align-items:center;margin:10px auto}input[type=range
 <script src="dettagli.js"></script>
 <script src="post.js"></script>
 <script src="menu.js"></script>
+<script src="taccuino.js"></script>
 <script src="game.js"></script>
 </body></html>
