@@ -49,6 +49,7 @@ Apri `index.html`, oppure servi la cartella con `python3 -m http.server 8000` e 
 | Olio (cura) | R | X |
 | Affila | G | Su |
 | Mira | Q | R3 |
+| Cambia bersaglio | Rotella, scatto del mouse o Tab | Levetta destra o croce destra |
 | Interagisci | E | A |
 | Pausa | Esc | Start |
 
@@ -73,7 +74,7 @@ I progressi sono salvati nel `localStorage`; nelle app stanno in `~/.config/Cont
 
 ## Luoghi
 
-Peschici è ricomposta per il gioco a partire da fotografie, usate solo come riferimento. Distanze e posizioni sono accorciate.
+Peschici è ricomposta per il gioco a partire da fotografie, usate solo come riferimento. Distanze e posizioni sono accorciate, l'ordine dei luoghi segue la mappa di © OpenStreetMap: Torre del Ponte, Largo Chiesa Madre, chiesa del Purgatorio, Via Castello, Recinto Baronale.
 
 - **Sant'Elia**: facciata grezza con due rosoni e campanile rimasto incompiuto ([peschici.com](https://www.peschici.com/peschici-centro-storico/peschici-storia-e-monumenti-chiese/)). La leggenda delle cavallette è raccontata da [turismopeschici.it](https://www.turismopeschici.it/peschici-3/) e [StatoQuotidiano](https://www.statoquotidiano.it/18/07/2010/le-origini-arcaiche-del-culto-di-santelia-a-peschici/31917/).
 - **Castello**: palazzo sullo sperone, Rocca Imperiale, Recinto Baronale con l'epigrafe del 1735, resto di torre semicircolare e granaio ipogeo ([Puglia Planet](https://www.pugliaplanet.com/2025/05/22/fortezza-di-puglia-il-castello-di-peschici/)). La disposizione del cortile è immaginata.

@@ -146,7 +146,7 @@ const ET={
 const SPAWN=[['contadino',3,14,PI],['contadino',-5,25,0],['contadino',4,34,2.4],['fantoccio',0,46,PI],['contadino',11,43,PI],
  ['contadino',4,76,PI],['fantoccio',-6,86,2],['contadino',5,92,PI],['bandista',-3,97,PI],['fantoccio',5,108,PI],['contadino',-4,114,0],
  ['contadino',-4,203,PI],['fantoccio',4,209,PI],['bandista',-4,215,PI],
- ['pescatore',-40,-617,-2.6],['pescatore',-30,-598,3],['contadino',-33,-588,2.4],['pescatore',-22,-571,-2.4],['fantoccio',-11,-552,-2.2],['pescatore',7,-543,-1.7],['contadino',20,-536,-2.4],['pescatore',22.5,-540.5,-1.6],['fantoccio',26.5,-520,-2.9],['contadino',19.7,-504.5,2.4],
- ['bandista',17.4,-472,2.7],['pescatore',7,-461.5,2.2],['contadino',5,-459.7,2.2],['fantoccio',7.8,-446,-2.9],['dama',0,-400,PI],
+ ['pescatore',40,-617,2.6],['pescatore',30,-598,-3],['contadino',33,-588,-2.4],['pescatore',22,-571,2.4],['fantoccio',11,-552,2.2],['pescatore',-7,-543,1.7],['contadino',-20,-536,2.4],['pescatore',-22.5,-540.5,1.6],['fantoccio',-26.5,-520,2.9],['bandista',-20.2,-505.6,-2.75],
+ ['contadino',-18,-472.5,-2.7],['pescatore',-7,-461.5,-2.2],['contadino',-5,-459.7,-2.2],['fantoccio',-7.8,-446,2.9],['dama',0,-400,PI],
  ['cavaliere',0,150,PI],['tarantata',0,256,PI]];
-const ITEMS=[[-14,51,'oil'],[-6.5,102.5,'oil'],[12,20,'tears'],[-12,58.9+31,'tears'],[-8,223,'oil'],[5.8,188,'tears'],[-49,-645.5,'tears'],[-7.2,-549,'oil'],[29.5,-484,'tears'],[24,-541,'tears']];
+const ITEMS=[[-14,51,'oil'],[-6.5,102.5,'oil'],[12,20,'tears'],[-12,58.9+31,'tears'],[-8,223,'oil'],[5.8,188,'tears'],[49,-645.5,'tears'],[7.2,-549,'oil'],[-29.5,-484,'tears'],[-24,-541,'tears']];
