@@ -3,12 +3,16 @@
 <title>Controra</title>
 <meta name="claude:search" content="Gioco d'azione 3D in stile soulslike ambientato in una Puglia oscura: uliveti secchi, trulli, cattedrale romanica e scogliera sotto un sole eclissato. Si combatte con la spada: parata perfetta, recupero della vita in guardia, barra di stordimento, colpi fatali, arti dell'arma, due boss. Comandi touch, tastiera e gamepad.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(vendor/fonts/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:500;font-display:swap;src:url(vendor/fonts/alegreya-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(vendor/fonts/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Grenze Gotisch";font-weight:500;font-display:swap;src:url(vendor/fonts/grenze-gotisch-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Grenze Gotisch";font-weight:700;font-display:swap;src:url(vendor/fonts/grenze-gotisch-latin-700-normal.woff2) format("woff2")}
 :root{--bone:#f3e9d8;--red:#b3261e;--earth:#8a3b22;--dark:#17111a;--gold:#e0b25c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background:var(--dark);color:var(--bone);color-scheme:dark;font:500 16px/1.4 "Alegreya Sans",Candara,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
+body{margin:0;background:var(--dark);color:var(--bone);color-scheme:dark;font:500 16px/1.4 "Alegreya Sans",Candara,sans-serif;font-variant-numeric:lining-nums;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 h1,h2,.gt{font-family:"Grenze Gotisch","Old English Text MT",serif;font-weight:700;line-height:1;margin:0}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:none}
@@ -44,7 +48,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .eb{position:absolute;width:84px;margin-left:-42px;left:0;top:0}
 .eb .bar{height:7px;margin:0}.eb i{background:#c23126}.eb span{display:block;text-align:center;font-weight:700;font-size:17px;text-shadow:0 1px 3px #000}
 #lk{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px rgba(255,255,255,.7)}
-#msg{position:absolute;left:50%;top:24%;transform:translateX(-50%);width:min(88vw,520px);text-align:center;font-size:18px;text-shadow:0 1px 4px #000,0 0 14px #000;transition:opacity .4s;opacity:0}
+#msg{position:absolute;left:50%;top:24%;transform:translateX(-50%);width:min(88vw,680px);text-align:center;font-size:18px;text-shadow:0 1px 4px #000,0 0 14px #000;transition:opacity .4s;opacity:0}
 .touch #msg{top:172px;font-size:17px}
 #ban{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .8s;text-align:center}
 #ban .gt{width:100%;padding:22px 10px;font-size:clamp(34px,8vw,76px);background:linear-gradient(transparent,rgba(12,5,10,.82) 25%,rgba(12,5,10,.82) 75%,transparent)}
@@ -100,19 +104,46 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 auto 14px}dt{font-weight:700;color:var(--gold)}dd{margin:0}
 label{display:flex;gap:14px;align-items:center;margin:10px auto}input[type=range]{flex:1;min-height:44px;accent-color:var(--red);touch-action:pan-y}
 </style>
-<div class="scr" id="title"><h1>Controra</h1><p>In Puglia la campana ha suonato l'una e non ha più suonato le due. Il sole è nero, gli ulivi sono secchi, e le statue di cartapesta camminano. Sei l'ultimo brigante rimasto sveglio.</p><div class="row"><button class="go" id="bNew" disabled>Carico la Puglia…</button><button class="go s" id="bCont" hidden>Continua</button><button class="go s" id="bHow">Comandi</button></div></div>
+<div class="scr" id="title"><h1>Controra</h1><p>In Puglia la campana ha suonato l'una e non ha più suonato le due. Il sole è nero, gli ulivi sono secchi, e le statue di cartapesta camminano. Sei l'ultimo brigante rimasto sveglio.</p><div class="row"><button class="go" id="bNew" disabled>Carico la Puglia…</button><button class="go s" id="bCont" hidden>Continua</button><button class="go s" id="bHow">Comandi</button><button class="go s" data-go="opt">Opzioni</button><button class="go s" data-esci hidden>Esci</button></div></div>
 <div class="scr pan" id="pick" hidden><h2>Scegli la lama</h2><p>Potrai cambiarla a ogni focara.</p><div class="st4" id="pk"></div></div>
 <div class="scr pan" id="fire" hidden><h2>Focara</h2><p id="fi"></p><h3>Offri lacrime al fuoco</h3><div class="st4" id="lv"></div><h3>Lama</h3><div class="st4" id="wp"></div><div class="row" style="margin-top:22px"><button class="go" id="bLeave">Torna in cammino</button></div></div>
-<div class="scr pan" id="how" hidden><h2>Pausa</h2><h3>Come si combatte</h3>
-<dl><dt>Parata perfetta</dt><dd>Premi Guardia un attimo prima del colpo: nessun danno, e il nemico si sbilancia.</dd><dt>Guardia</dt><dd>Tenuta, trasforma parte del danno in vita chiara: la riprendi colpendo subito.</dd><dt>Bagliore rosso</dt><dd>Attacco furioso. Si ferma solo con la parata perfetta, oppure esci dalla sua portata.</dd><dt>Barra che lampeggia</dt><dd>Il nemico sta per cedere: colpiscilo con un Forte caricato o un'Arte, poi avvicinati e premi Colpo per il colpo fatale.</dd><dt>Alle spalle</dt><dd>Colpo da dietro su chi non ti ha visto è fatale.</dd><dt>Olio</dt><dd>Cura. Finite le ampolle, colpendo i nemici ne riempi una.</dd><dt>Affila</dt><dd>Il filo si consuma: tieni fermo il passo e affila la lama.</dd></dl>
-<h3>Tasti</h3><dl><dt>Telefono</dt><dd>Levetta a sinistra (spingi al bordo per correre), trascina a destra per la visuale</dd><dt>Tastiera</dt><dd>WASD muovi · clic sinistro Colpo · clic destro Forte · Maiusc Guardia · Spazio Schiva (tieni per correre) · F Arte · R Olio · G Affila · Q Mira · E interagisci · Esc pausa</dd><dt>Gamepad</dt><dd>RB Colpo · RT Forte · LB Guardia · B Schiva/corsa · Y Arte · X Olio · su Affila · R3 Mira · A interagisci</dd></dl>
-<label for="vol">Volume <input type="range" id="vol" min="0" max="1" step=".05" value=".7"></label>
-<label for="sens">Visuale <input type="range" id="sens" min=".4" max="2" step=".1" value="1"></label>
-<div class="row"><button class="go" id="bRes">Riprendi</button><button class="go s" id="bFull">Schermo intero</button></div></div>
+<style>
+#pz{justify-content:center}#pz .row{flex-direction:column;max-width:340px;margin-inline:0 auto}#pz h2{font-size:64px;margin-bottom:22px}#pz .go{text-align:left}
+.op{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px 20px;align-items:center;min-height:50px;border-bottom:1px solid #4a3236}
+.op label{display:contents}.op input[type=range]{width:100%}
+.op button,.kt button{min-height:44px;background:#33202a;border:1px solid #6b4a4c;border-radius:3px;padding:4px 12px}
+.sg{display:flex;flex-wrap:wrap;gap:6px}.sg button.sel{background:var(--earth);border-color:var(--gold)}
+.kt{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:6px 10px;align-items:center}.kt b{color:var(--gold)}.kt button.cap{background:var(--red)}
+.nav button:focus,.nav input:focus{outline:3px solid var(--gold);outline-offset:2px}
+.st4 button:disabled:focus{outline-color:#8d7a6a}
+#fps{position:fixed;left:50%;top:6px;transform:translateX(-50%);font-size:14px;text-shadow:0 1px 3px #000;pointer-events:none}
+.gioca.pad canvas{cursor:none}
+</style>
+<div class="scr pan" id="pz" hidden><h2>Pausa</h2><div class="row"><button class="go" id="bRes">Riprendi</button><button class="go s" data-go="how">Comandi e regole</button><button class="go s" data-go="opt">Opzioni</button><button class="go s" id="bTit">Torna al titolo</button><button class="go s" data-esci hidden>Esci dal gioco</button></div></div>
+<div class="scr pan" id="how" hidden><h2>Comandi</h2>
+<dl style="margin-top:10px"><dt>Parata perfetta</dt><dd>Premi Guardia un attimo prima del colpo: nessun danno, e il nemico si sbilancia.</dd><dt>Guardia</dt><dd>Tenuta, trasforma parte del danno in vita chiara: la riprendi colpendo subito.</dd><dt>Bagliore rosso</dt><dd>Attacco furioso. Si ferma solo con la parata perfetta, oppure esci dalla sua portata.</dd><dt>Barra che lampeggia</dt><dd>Il nemico sta per cedere: colpiscilo con un Forte caricato o un'Arte, poi avvicinati e premi Colpo per il colpo fatale.</dd><dt>Alle spalle</dt><dd>Colpo da dietro su chi non ti ha visto è fatale.</dd><dt>Olio</dt><dd>Cura. Finite le ampolle, colpendo i nemici ne riempi una.</dd><dt>Affila</dt><dd>Il filo si consuma: tieni fermo il passo e affila la lama.</dd><dt class="soloT">Telefono</dt><dd class="soloT">Levetta a sinistra (spingi al bordo per correre), trascina a destra per la visuale</dd></dl>
+<h3>Tasti</h3><p id="kh" style="margin-top:0">Scegli un tasto da cambiare, poi premi quello nuovo. Esc annulla.</p><div class="kt" id="kt"></div>
+<div class="row" style="margin-top:20px"><button class="go" data-back>Indietro</button><button class="go s" id="bKr">Ripristina tasti</button></div></div>
+<div class="scr pan" id="opt" hidden><h2>Opzioni</h2><div>
+<div class="op"><span>Qualità grafica</span><div class="sg" id="oq"></div></div>
+<div class="op"><label for="scala"><span>Risoluzione interna <span id="scv"></span></span><input type="range" id="scala" min=".5" max="1.5" step=".1"></label></div>
+<div class="op"><label for="vol"><span>Volume</span><input type="range" id="vol" min="0" max="1" step=".05"></label></div>
+<div class="op"><label for="sens"><span>Velocità visuale</span><input type="range" id="sens" min=".4" max="2" step=".1"></label></div>
+<div class="op"><span>Visuale verticale invertita</span><div class="sg" data-o="invY"></div></div>
+<div class="op"><span>Vibrazione del gamepad</span><div class="sg" data-o="vib"></div></div>
+<div class="op"><span>Mostra i fotogrammi al secondo</span><div class="sg" data-o="fps"></div></div>
+<div class="op"><span>Schermo intero</span><div><button id="bFull">Attiva o disattiva</button></div></div></div>
+<p id="on" style="margin-top:14px"></p>
+<div class="row"><button class="go" data-back>Indietro</button></div></div>
+<div id="fps" hidden></div>
 <div class="scr pan" id="end" hidden style="background:rgba(40,20,20,.55);justify-content:flex-end"><h2 style="font-size:clamp(50px,12vw,100px)">Sono le due</h2><p id="ei" style="font-size:19px;text-shadow:0 1px 4px #000"></p><div class="row"><button class="go" id="bNG">Ricomincia, più dura</button></div></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="opzioni.js"></script>
 <script src="world.js"></script>
 <script src="actors.js"></script>
+<script src="dettagli.js"></script>
+<script src="post.js"></script>
+<script src="menu.js"></script>
 <script src="game.js"></script>
 </body></html>
