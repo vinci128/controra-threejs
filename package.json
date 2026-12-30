@@ -1,0 +1,52 @@
+{
+  "name": "controra",
+  "productName": "Controra",
+  "version": "1.0.0",
+  "description": "Soulslike 3D ambientato in una Puglia oscura",
+  "author": "Vincenzo Afferrante",
+  "license": "GPL-3.0-only",
+  "homepage": "https://github.com/vinci128/controra",
+  "private": true,
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "npm run build:linux && npm run build:win",
+    "build:linux": "electron-builder --linux AppImage --publish never",
+    "build:win": "electron-builder --win portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "org.vinci128.controra",
+    "files": [
+      "index.html",
+      "*.js",
+      "vendor/**",
+      "desktop/**",
+      "LICENSE",
+      "package.json"
+    ],
+    "electronLanguages": [
+      "it",
+      "en-US"
+    ],
+    "toolsets": {
+      "appimage": "1.0.2"
+    },
+    "linux": {
+      "category": "Game",
+      "icon": "desktop/icona.png",
+      "synopsis": "Soulslike in una Puglia oscura",
+      "artifactName": "Controra-${version}-x86_64.${ext}",
+      "syncDesktopName": true
+    },
+    "win": {
+      "icon": "desktop/icona.png",
+      "target": "portable",
+      "artifactName": "Controra-${version}-windows-x64.${ext}"
+    }
+  },
+  "desktopName": "controra.desktop"
+}
