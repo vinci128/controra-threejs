@@ -15,12 +15,19 @@ chmod +x Controra-1.0.0-x86_64.AppImage
 
 `F11` o `Alt+Invio` passa da schermo intero a finestra, `--finestra` la apre già in finestra.
 
-Per compilarla serve Node.js:
+## App per Windows
+
+`Controra-1.0.0-windows-x64.exe` è portabile: si avvia con un doppio clic, senza installazione. Non è firmato, quindi al primo avvio SmartScreen può avvisare.
+
+## Compilare le app
+
+Serve Node.js:
 
 ```sh
 npm install
 npm start        # prova senza creare il pacchetto
-npm run build    # crea dist/Controra-<versione>-x86_64.AppImage
+npm run build    # crea in dist/ l'AppImage e l'exe per Windows
+                 # oppure solo uno: build:linux, build:win
 ```
 
 ## Nel browser
@@ -58,7 +65,7 @@ Tasti e pulsanti si cambiano in Comandi. Con un pad PlayStation i nomi si adatta
 - `desktop/`: finestra dell'app e icona
 - `vendor/`: Three.js r128 e font
 
-I progressi sono salvati nel `localStorage`; nell'app stanno in `~/.config/Controra`.
+I progressi sono salvati nel `localStorage`; nelle app stanno in `~/.config/Controra` (Linux) o `%APPDATA%\Controra` (Windows).
 
 ## Licenza
 

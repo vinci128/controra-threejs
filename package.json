@@ -10,7 +10,9 @@
   "main": "desktop/main.js",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --linux AppImage --publish never"
+    "build": "npm run build:linux && npm run build:win",
+    "build:linux": "electron-builder --linux AppImage --publish never",
+    "build:win": "electron-builder --win portable --x64 --publish never"
   },
   "devDependencies": {
     "electron": "45.8.3",
@@ -39,6 +41,11 @@
       "synopsis": "Soulslike in una Puglia oscura",
       "artifactName": "Controra-${version}-x86_64.${ext}",
       "syncDesktopName": true
+    },
+    "win": {
+      "icon": "desktop/icona.png",
+      "target": "portable",
+      "artifactName": "Controra-${version}-windows-x64.${ext}"
     }
   },
   "desktopName": "controra.desktop"
