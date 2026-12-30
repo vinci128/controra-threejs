@@ -40,3 +40,11 @@ Su telefono compaiono levetta e pulsanti touch.
 - `game.js`: regole di combattimento, IA, audio, comandi, salvataggi
 
 I progressi sono salvati nel `localStorage` del browser.
+
+## Licenza
+
+Copyright (C) 2026 Vincenzo Afferrante
+
+Controra è software libero, distribuito secondo i termini della [GNU General Public License versione 3](LICENSE) (GPL-3.0). È fornito senza alcuna garanzia.
+
+Three.js, caricato da CDN, ha licenza MIT.
