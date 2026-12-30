@@ -1,9 +1,20 @@
-Prima versione pubblica di Controra, soulslike 3D in una Puglia oscura.
+Controra arriva a **Peschici**, e sotto il suo castello.
 
-**Windows:** scarica `Controra-1.0.0-windows-x64.exe` e aprilo con un doppio clic, non si installa nulla. L'app non è firmata: se compare "PC protetto da Windows", scegli *Ulteriori informazioni* e poi *Esegui comunque*. Il primo avvio può richiedere qualche secondo.
+**Novità**
+- **Peschici**, nuova zona iniziale: il trabucco di Monte Pucci, la baia, le scalette di Via Marina, la chiesa del Purgatorio, Sant'Elia, la Torre del Ponte e il castello sulla rupe.
+- **Le segrete del castello**, nuovo livello: cannoniere, granaio, prigioni, la galleria dove galoppa la cavalcata di demoni e la cripta di Kàlena.
+- **La Figlia del Barbarossa**, nuovo boss dalla leggenda dell'abbazia di Kàlena, col suo tema musicale.
+- Tre nuovi nemici: Pescatore annegato, Galeotto, Frate di Kàlena.
+
+**Combattimento**
+- **Cambio di bersaglio** con un nemico agganciato: rotella, scatto del mouse o Tab; levetta destra o croce destra sul gamepad.
+- **Schivata più pronta**: parte appena premi il tasto e può interrompere un colpo appena iniziato o appena finito. Tieni premuto per correre.
+- Il combattimento va uguale a qualsiasi frequenza dello schermo.
+
+**I salvataggi della 1.0 restano validi.** Se hai già una partita, a Peschici arrivi dal cunicolo all'inizio dell'uliveto.
+
+**Windows:** scarica `Controra-1.1.0-windows-x64.exe` e aprilo con un doppio clic, non si installa nulla. L'app non è firmata: se compare "PC protetto da Windows", scegli *Ulteriori informazioni* e poi *Esegui comunque*. Il primo avvio può richiedere qualche secondo.
 
 **Linux:** scarica l'AppImage, rendila eseguibile con `chmod +x` e avviala.
 
-Il gioco parte a schermo intero: `F11` passa alla finestra. Si gioca con mouse e tastiera o gamepad; i tasti si vedono e si cambiano in *Comandi*. Se va a scatti, abbassa la qualità grafica in *Opzioni*.
-
-I temi musicali rielaborano le musiche del tarantismo pugliese stampate da Athanasius Kircher nel 1641.
+`F11` passa dallo schermo intero alla finestra. Se va a scatti, abbassa la qualità grafica in *Opzioni*. Luoghi, fonti e parti inventate sono spiegati nel README.

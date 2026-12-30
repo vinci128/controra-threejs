@@ -81,9 +81,10 @@ const gates={fog1:true,door:false,fog2:true,fog3:true};
 const R=(x0,x1,z0,z1,on)=>({x0,x1,z0,z1,on}),C=(x,z,r)=>({x,z,r});
 const walks=[R(-16,16,-10,54),R(-3,3,53,59),R(-13,13,58,118),R(-3.2,3.2,117,127,()=>gates.fog1),C(0,142,18),R(-2.4,2.4,157,166,()=>gates.door),R(-6.6,6.6,165,189.5),R(-2.6,2.6,188,197),R(-9.5,9.5,196,227),R(-3.4,3.4,226,235,()=>gates.fog2),C(0,250,18)];
 // La zona di Peschici (z<-200) ha terreno e percorsi suoi, vedi peschici.js; il resto del mondo e' a quota 0
-const inP=z=>z<-200;
-const quota=(x,z)=>inP(z)?PES.quota(x,z):0;
-const inWalk=(x,z)=>inP(z)?PES.dentro(x,z):walks.some(w=>(!w.on||w.on())&&(w.r?(x-w.x)**2+(z-w.z)**2<w.r*w.r:x>w.x0&&x<w.x1&&z>w.z0&&z<w.z1));
+const inP=z=>z<-200&&z>-800;
+const inS=z=>z<-800;
+const quota=(x,z)=>inP(z)?PES.quota(x,z):inS(z)?SEG.quota(x,z):0;
+const inWalk=(x,z)=>inP(z)?PES.dentro(x,z):inS(z)?SEG.dentro(x,z):walks.some(w=>(!w.on||w.on())&&(w.r?(x-w.x)**2+(z-w.z)**2<w.r*w.r:x>w.x0&&x<w.x1&&z>w.z0&&z<w.z1));
 function moveBody(p,dx,dz,rad){
  const st=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.3));dx/=st;dz/=st;
  for(let i=0;i<st;i++){
@@ -189,5 +190,6 @@ for(const k in chunks)scene.add(chunks[k].mesh(SM));
 const lumM=[0,1].map(i=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(lum[i],3));g.setAttribute('color',new THREE.Float32BufferAttribute(lumC[i],3));const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),q=x.createRadialGradient(16,16,0,16,16,16);q.addColorStop(0,'#fff');q.addColorStop(.35,'#ffffffcc');q.addColorStop(1,'#fff0');x.fillStyle=q;x.fillRect(0,0,32,32);
  const m=new THREE.PointsMaterial({size:.42,map:new THREE.CanvasTexture(c),vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false});const p=new THREE.Points(g,m);scene.add(p);if(i)m.color.setScalar(.22);return m});
 const fireL=new THREE.PointLight(0xff8a3c,1.8*LUX,13,1);scene.add(fireL);
+const lume=new THREE.PointLight(0xffb27a,0,12,1.1);scene.add(lume); // accompagna il brigante nelle segrete
 // Nebbie dei boss
 const fogs=[[0,122.5,6.6],[0,230.5,7]].map(([x,z,w])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,5),new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{t:skyU.t,o:{value:1}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec2 u;uniform float t,o;float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}void main(){float a=n(u*vec2(4,6)+vec2(0,-t*.5))*.6+n(u*vec2(9,12)+vec2(t*.2,-t))*.4;gl_FragColor=vec4(vec3(1.,.95,.88),o*(.35+a*.6)*smoothstep(1.,.6,u.y)*smoothstep(0.,.08,u.x)*smoothstep(1.,.92,u.x));}`}));m.position.set(x,2.5,z);scene.add(m);return m});

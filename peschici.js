@@ -1,11 +1,8 @@
 // Peschici: dal trabucco di Monte Pucci alla baia, su per le scalinate del borgo fino al castello sulla rupe.
 // Luoghi ridotti e ricomposti per il gioco, a partire da foto, fonti e mappa OpenStreetMap; z cresce verso nord, il mare e' a quota 0.
 // Qui dentro x cresce verso est; il gioco ha est verso -x, quindi gruppo e funzioni si specchiano alla fine
-const gB=new THREE.Group();scene.add(gB);
-const PES=(()=>{
- // Percorso: nodi [x,z,quota,raggio] e tratti [da,a,mezza larghezza,tipo]
- const N=[[-64,-660,3.4,5.5],[-50,-640,1.7,4],[-37,-612,1.3,8],[-25,-577,1.3,8],[-10,-552,2,5],[7,-543,5.8,2.6],[21,-538,10,4.6],[27,-521,13.4,2.6],[20,-505,16.6,2.6],[24,-489,18,8.5],[18,-473,20,3],[6,-461,22,3],[8,-446,24.6,3],[1,-431,26.6,3.4],[0,-418,27,3.4],[0,-402,27,13.6]];
- const T=[[0,1,3,'r'],[1,2,6.5,'s'],[2,3,8,'s'],[3,4,5,'s'],[4,5,2.5,'g'],[5,6,2.5,'g'],[6,7,2.4,'g'],[7,8,2.4,'g'],[8,9,2.6,'g'],[9,10,2.7,'g'],[10,11,2.6,'g'],[11,12,2.6,'g'],[12,13,2.7,'g'],[13,14,3.2,'g',()=>gates.fog3],[14,15,3.2,'g',()=>gates.fog3]];
+// Rete di sentieri: da nodi [x,z,quota,raggio,aperto?] e tratti [da,a,mezza larghezza,tipo,aperto?] ricava quota e bordi percorribili
+function rete(N,T){
  const pian=i=>N[i][3]>4?N[i][3]:1.7; // pianerottolo piano attorno a ogni nodo
  const seg=T.map(([a,b,w,tipo,on])=>{const[A,Bb]=[N[a],N[b]],L=Math.hypot(Bb[0]-A[0],Bb[1]-A[1]);return{A,B:Bb,L,ux:(Bb[0]-A[0])/L,uz:(Bb[1]-A[1])/L,w,tipo,on,s0:Math.min(pian(a),L*.45),s1:L-Math.min(pian(b),L*.45)}});
  const quotaS=(s,u)=>lerp(s.A[2],s.B[2],clamp((u-s.s0)/(s.s1-s.s0),0,1));
@@ -14,7 +11,15 @@ const PES=(()=>{
   for(const s of seg){const px=x-s.A[0],pz=z-s.A[1],u=clamp(px*s.ux+pz*s.uz,0,s.L);m(Math.hypot(px-s.ux*u,pz-s.uz*u),s.w,quotaS(s,u))}
   for(const n of N)m(Math.hypot(x-n[0],z-n[1]),n[3],n[2]);return{d:best,q:W?Q/W:bq}}
  const dentro=(x,z)=>{for(const s of seg){if(s.on&&!s.on())continue;const px=x-s.A[0],pz=z-s.A[1],u=clamp(px*s.ux+pz*s.uz,0,s.L);if(Math.hypot(px-s.ux*u,pz-s.uz*u)<s.w-.3)return true}
-  return N.some((n,i)=>(i!=14||gates.fog3)&&Math.hypot(x-n[0],z-n[1])<n[3]-.3)};
+  return N.some(n=>(!n[4]||n[4]())&&Math.hypot(x-n[0],z-n[1])<n[3]-.3)};
+ return{seg,via,dentro,quotaS}}
+const gB=new THREE.Group();scene.add(gB);
+const PES=(()=>{
+ // Percorso: nodi [x,z,quota,raggio] e tratti [da,a,mezza larghezza,tipo]
+ // Dal porto si sale per le scalette di Via Marina e si sbuca al Purgatorio: a destra Largo Chiesa Madre e la Torre del Ponte, a sinistra Via Castello
+ const N=[[-64,-660,3.4,5.5],[-50,-640,1.7,4],[-37,-612,1.3,8],[-25,-577,1.3,8],[-10,-552,2,5],[6,-540,5.4,2.9],[-4,-524,8.2,3],[8,-510,11.2,3],[-2,-495,14,3],[8,-480.5,17,2.8],[24,-489,18,8.5],[19.3,-503.4,16.6,2.5],[18,-473,20,3],[6,-461,22,3],[8,-446,24.6,3],[1,-431,26.6,3.4],[0,-418,27,3.4,()=>gates.fog3],[0,-402,27,13.6]];
+ const T=[[0,1,3,'r'],[1,2,6.5,'s'],[2,3,8,'s'],[3,4,5,'s'],[4,5,2.2,'g'],[5,6,2.1,'g'],[6,7,2.1,'g'],[7,8,2.1,'g'],[8,9,2.1,'g'],[9,12,2.2,'g'],[12,10,2.7,'g'],[10,11,2.4,'g'],[12,13,2.6,'g'],[13,14,2.6,'g'],[14,15,2.7,'g'],[15,16,3.2,'g',()=>gates.fog3],[16,17,3.2,'g',()=>gates.fog3]];
+ const{seg,via,dentro,quotaS}=rete(N,T);
  // Rilievo: piede e ciglio del versante ovest, falesie a est e a nord, riva
  const tab=(t,z)=>{if(z<=t[0][0])return t[0][1];for(let i=1;i<t.length;i++)if(z<=t[i][0])return lerp(t[i-1][1],t[i][1],(z-t[i-1][0])/(t[i][0]-t[i-1][0]));return t[t.length-1][1]};
  const PIEDE=[[-700,-34],[-600,-14],[-540,-13],[-490,-14],[-462,-17],[-446,-19],[-432,-28.5],[-380,-28.5]],CIGLIO=[[-700,110],[-600,105],[-540,83],[-506,44],[-490,44],[-474,32],[-462,12],[-446,1],[-432,-25],[-380,-26.5]],
@@ -51,7 +56,7 @@ const PES=(()=>{
   if(s.tipo=='r'){for(let i=0;i<26;i++){const u=rr(1,s.L),o=rr(-s.w,s.w),x=s.A[0]+s.ux*u+s.uz*o,z=s.A[1]+s.uz*u-s.ux*o;K(x,z).add(box(rr(.7,1.5),.3,rr(.6,1.2)),0xd6c6a6,[x,quota(x,z)-.09,z],[0,rnd()*3,0])}continue}
   for(let i=0;i<n;i++){const u=s.s0+(i+.5)*l/n,y=lerp(s.A[2],s.B[2],(i+.5)/n),q=3;for(let k=0;k<q;k++){const o=(k-(q-1)/2)*s.w*2/q,x=s.A[0]+s.ux*u+s.uz*o,z=s.A[1]+s.uz*u-s.ux*o;K(x,z).add(box(s.w*2/q-.03,1.2,l/n+.04),LAS[rnd()*4|0],[x,y-.6,z],[0,r,0],[1,1,1],.03)}
    if(i%2==0&&Math.abs(dy)/n>.12)for(const e of[-1,1]){const x=s.A[0]+s.ux*u+s.uz*e*s.w,z=s.A[1]+s.uz*u-s.ux*e*s.w;K(x,z).add(box(.3,1.6,l/n*2),0xf0e8da,[x,y-.35,z],[0,r,0],[1,1,1],.03)}}}
- N.forEach((n,i)=>{if(i<4)return;const g=K(n[0],n[1]);if(i==15)return;g.add(cyl(n[3]+.12,n[3]+.12,1.2,22),0xd3c5b0,[n[0],n[2]-.61,n[1]],[0,0,0],[1,1,1],.02);
+ N.forEach((n,i)=>{if(i<4)return;const g=K(n[0],n[1]);if(i==N.length-1)return;g.add(cyl(n[3]+.12,n[3]+.12,1.2,22),0xd3c5b0,[n[0],n[2]-.61,n[1]],[0,0,0],[1,1,1],.02);
   for(let r=.7;r<n[3];r+=1.25){const q=Math.max(5,r*5|0);for(let k=0;k<q;k++){const a=k/q*2*PI+r;g.add(box(1.15,.05,1.1),LAS[rnd()*4|0],[n[0]+Math.sin(a)*r,n[2]-.012,n[1]+Math.cos(a)*r],[0,a,0],[1,1,1],.03)}}});
  // case: cubi bianchi con volte, terrazze, comignoli, portoni ad arco
  const BIA=[0xf6f1e7,0xefe8da,0xfaf7f0,0xe9e0cf,0xf3ead6],POR=[0x1f62b5,0x1f62b5,0x2a6b48,0x7a4527,0x2b7fb8],IMP=[0x2c5d43,0x6b3a22,0x2463a8];
@@ -74,7 +79,7 @@ const PES=(()=>{
  const liberi=(x,z,r)=>{for(let k=0;k<8;k++){const a=k*PI/4;if(via(x+Math.cos(a)*r,z+Math.sin(a)*r).d<.15)return false}return via(x,z).d>.4};
  // posti riservati: Sant'Elia, Torre del Ponte, castello
  const case_=[[38.6,-489,7.5],[46,-489,7.5],[41,-481,4.5],[33,-480.5,3.6],[28.1,-503,5.2],[28,-471.5,4.6],[-20,-418,9],[-20,-400,10]],lontane=(x,z,r)=>case_.every(c=>Math.hypot(c[0]-x,c[1]-z)>c[2]+r);
- for(const s of seg.slice(4,13)){const r=Math.atan2(s.ux,s.uz);for(const e of[-1,1]){let u=.6;while(u<s.L-.4){const w=rr(4.4,5.8),d=rr(4,5),mu=u+w/2,o=e*(s.w+.35+d/2),x=s.A[0]+s.ux*mu+s.uz*o,z=s.A[1]+s.uz*mu-s.ux*o,y=quotaS(s,clamp(mu,0,s.L)),sotto=base(x,z)<y-1.2;
+ for(const s of seg.slice(4,15)){const r=Math.atan2(s.ux,s.uz);for(const e of[-1,1]){let u=.6;while(u<s.L-.4){const w=rr(4.4,5.8),d=rr(4,5),mu=u+w/2,o=e*(s.w+.35+d/2),x=s.A[0]+s.ux*mu+s.uz*o,z=s.A[1]+s.uz*mu-s.ux*o,y=quotaS(s,clamp(mu,0,s.L)),sotto=base(x,z)<y-1.2;
    if(liberi(x,z,d/2-.05)&&lontane(x,z,2.4)&&(!sotto||rnd()<.42)&&Math.hypot(x-20,z+506)>5.2&&z<-436){casa(x,y,z,r+(e>0?-PI/2:PI/2),w,d,rr(4.2,7.6),true,y);case_.push([x,z,2.6])}u+=w+rr(.1,.5)}}}
  // piazzetta: facciate attorno, chiesa a est
  for(let k=0;k<11;k++){const a=k/11*2*PI+.2,R0=11.6,x=24+Math.sin(a)*R0,z=-489+Math.cos(a)*R0;if(Math.abs(angd(a,PI/2))<.5||!liberi(x,z,2.3)||!lontane(x,z,2))continue;if(Math.abs(angd(a,-PI/2))<.75){continue}casa(x,18,z,a+PI,5.2,4.4,rr(5,7.5));case_.push([x,z,2.8])}
@@ -105,13 +110,15 @@ const PES=(()=>{
  for(let t=0,n=0;t<1500&&n<120;t++){const z=rr(-606,-428),a=tab(PIEDE,z),b=tab(EST,z)-8,x=rr(a+5,Math.min(b,86)),R0=3.1;if(!liberi(x,z,4)||!lontane(x,z,2.9)||Math.hypot(x,z+402)<21||z>-436&&Math.abs(x)<17)continue;
   if(z<-575&&rnd()<.5)continue;const y=base(x,z);casa(x,y,z,-PI/2+rr(-.25,.25)+(rnd()<.2?PI/2:0),rr(4.6,6.6),rr(4.4,6),rr(3.6,7),false);case_.push([x,z,R0]);n++}
  // Torre del Ponte: arco d'ingresso al borgo e torrione tondo
- {const s=seg[7],r=Math.atan2(s.ux,s.uz),x=20-s.ux*1.5,z=-505-s.uz*1.5,g=K(x,z),P=(a,y,f=0)=>[x+a*Math.cos(r)+f*Math.sin(r),y,z-a*Math.sin(r)+f*Math.cos(r)],S=0xa99b87;
+ {const s={ux:-.4,uz:.9165},r=Math.atan2(s.ux,s.uz),x=20-s.ux*1.5,z=-505-s.uz*1.5,g=K(x,z),P=(a,y,f=0)=>[x+a*Math.cos(r)+f*Math.sin(r),y,z-a*Math.sin(r)+f*Math.cos(r)],S=0xa99b87;
   for(const e of[-1,1]){g.add(box(1.8,7,1.8),S,P(e*3.4,18.6,0),[0,r,0],[1,1,1],.08);const p=P(e*3.4,0);ing(p[0],p[2],1.8,1.8,r,11,22)}
   for(let k=0;k<9;k++){const a=(k+.5)/9*PI;g.add(box(1.02,.8,1.7),k%2?S:0xb9ab95,P(Math.cos(a)*2.9,19.2+Math.sin(a)*2.5,0),[0,r,a+PI/2,'YXZ'],[1,1,1],.06)}
   g.add(box(9.2,1.6,1.5),S,P(0,22.8,0),[0,r,0],[1,1,1],.08);
+  // il ponte e' alzato: portone chiuso
+  g.add(box(5.1,4.4,.35),0x5a3a24,P(0,18.2,0),[0,r,0],[1,1,1],.05).add(cyl(2.5,2.5,.35,18),0x5a3a24,P(0,19.9,0),[PI/2,r,0,'YXZ']);for(let k=0;k<5;k++)g.add(box(.08,5,.42),0x3a2416,P(-2+k,18.6,0),[0,r,0]);for(const h of[17.2,19.2])g.add(box(5,.2,.46),0x38383a,P(0,h,0),[0,r,0]);
   const tx=x+Math.cos(r)*8.3,tz=z-Math.sin(r)*8.3;{const T=[0xb8ac98,0xa99c86,0xc7bca8];for(let k=0;k<11;k++){const u=Math.max(0,6.5-k)/6.5,v=Math.max(0,5.5-k)/6.5,g1=4.15+u*1.1,g2=4.15+v*1.1;for(let q=0;q<18;q++){const a=q/18*2*PI+k*.17,m=(g1+g2)/2;g.add(box(1.62*m/4.4,1.3,.7),T[rnd()*3|0],[tx+Math.sin(a)*(m-.3),14.2+k*1.3,tz+Math.cos(a)*(m-.3)],[-Math.atan2(g1-g2,1.3),a,0,'YXZ'],[1,1,1],.09)}}
    g.add(cyl(4.1,4.1,14.4,18),T[1],[tx,20.6,tz]).add(cyl(4.42,4.42,.32,22),0xd6ccb8,[tx,23.2,tz]);for(let k=0;k<16;k++)if(rnd()<.75){const a=k/16*2*PI;g.add(box(1.3,rr(.5,1.3),.7),T[k%3],[tx+Math.sin(a)*3.75,28.6,tz+Math.cos(a)*3.75],[0,a,0],[1,1,1],.1)}
-   const q=Math.atan2(25-tx,-523-tz),F=(h,d,o=0)=>[tx+Math.sin(q)*d+Math.cos(q)*o,h,tz+Math.cos(q)*d-Math.sin(q)*o],Q=[0,q,0];
+   const q=Math.atan2(22-tx,-491-tz),F=(h,d,o=0)=>[tx+Math.sin(q)*d+Math.cos(q)*o,h,tz+Math.cos(q)*d-Math.sin(q)*o],Q=[0,q,0];
    g.add(box(1.2,.9,.2),0xf0ebdf,F(26.8,4.2),Q).add(box(1.8,1.7,.3),0xe6dfd0,F(21.7,4.35),Q).add(box(1.3,1.3,.3),0x5a4535,F(21.7,4.42),Q).add(box(3.4,1,.9),0xc7bca8,F(20.2,4.75),Q,[1,1,1],.06);for(let k=0;k<14;k++){const o=rr(-3,3);g.add(ico(rr(.2,.4)),[0x4e6136,0x5d6f3c][k%2],F(rr(15.5,19.5),Math.sqrt(27-o*o)-.35,o))}
   for(const[w,d]of[[10.6,5],[5,10.6],[8.2,8.2]])ing(tx,tz,w,d,0,8,29);case_.push([tx,tz,4.5])}}
  // castello: palazzo ocra a due piani a picco sullo sperone, cortile nel Recinto Baronale, Rocca Imperiale, resto di torre tonda
@@ -170,6 +177,7 @@ const PES=(()=>{
  // focare
  for(const f of[{x:-64,z:-658,yaw:.62,n:'Trabucco di Monte Pucci'},{x:24,z:-486.5,n:'Largo Chiesa Madre'}]){f.y=quota(f.x,f.z);focare.push(f);const g=K(f.x,f.z);for(let i=0;i<16;i++){const a=i*.79,r=.5-(i>>3)*.16;g.add(cyl(.06,.09,1.1,5),0x4a332a,[f.x+Math.cos(a)*r,f.y+.38+(i>>3)*.3,f.z+Math.sin(a)*r],[Math.sin(a)*.55,0,Math.cos(a)*.55])}for(let i=0;i<9;i++){const a=i*.7;g.add(ico(.24),ROCK,[f.x+Math.cos(a)*.95,f.y+.1,f.z+Math.sin(a)*.95])}cc(-f.x,f.z,.75);
   f.fl=[];for(let i=0;i<3;i++){const m=new THREE.Mesh(new THREE.ConeGeometry(.4-i*.1,1.5-i*.3,6),new THREE.MeshBasicMaterial({color:[0xd1431f,0xf08a33,0xffe0a0][i],transparent:true,opacity:.85,fog:false}));m.position.set(f.x,f.y+1-i*.08,f.z);gB.add(m);f.fl.push(m)}f.x*=-1;f.yaw=-(f.yaw||0)}
+ {const x=15.7,z=-474.6,g=K(x,z);g.add(cyl(.06,.08,2.2,6),0x5b4030,[x,21,z]);for(const[h,e]of[[21.9,1],[21.5,-1]])g.add(box(1,.26,.06),0xe6d9bd,[x+e*.28,h,z],[0,e*.5+.5,0]).add(new THREE.ConeGeometry(.18,.25,3),0xe6d9bd,[x+e*.86,h,z-e*.1],[0,0,-e*PI/2])}
  for(const k in celle)gB.add(celle[k].mesh(mat));for(const k in celleC)gB.add(celleC[k].mesh(calce));
  // lanterne e funi
  {const p=[];for(const l of luci)p.push(...l);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));gB.add(new THREE.Points(g,new THREE.PointsMaterial({size:1.5,map:lumM[0].map,color:0xb0662a,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false})));
@@ -179,10 +187,11 @@ const PES=(()=>{
  {const g=new Geo();arco(g,0,0,-10.1,0);const x=2.6,z=-9.3;g.add(cyl(.2,.3,.85,8),0xc9bca4,[x,.42,z]).add(cyl(.55,.28,.32,10),0xdcd0b8,[x,1,z]).add(cyl(.46,.46,.04,10),0x24465a,[x,1.15,z]);cc(x,z,.5);scene.add(g.mesh(SM))}
  // cose da leggere: storia e leggende raccolte dalle fonti elencate nel README
  const leggi=[[31.2,-489,'Guarda la chiesa','Sant\'Elia. Si racconta che un vento di libeccio spazzò via le cavallette: al mattino la baia ne era coperta, e sotto ogni ala due lettere. I.D., Ira Dei.'],
-  [25.4,-518.2,'Guarda la torre','La Torre del Ponte. A ogni calar del sole il ponte levatoio si alzava e il borgo restava chiuso.'],
+  [19.6,-502.6,'Guarda la torre','La Torre del Ponte. A ogni calar del sole il ponte levatoio si alzava e il borgo restava chiuso. Il sole non è più tornato su.'],
+  [16.6,-473.8,'Leggi il cartello','A destra Largo Chiesa Madre e la focara. A sinistra Via Castello.'],
   [19.6,-472.6,'Guarda la chiesa','Il Purgatorio. Teschi sull\'architrave e sulla porta: qui i monaci di Kàlena avevano il loro ossario.'],
   [1.9,-420.6,'Leggi l\'epigrafe','1735. Il principe Pinto restaura il castello. Sotto restano le segrete, e una porta che nessuno ha murato.'],
   [-7.6,-395.6,'Guarda nel pozzo','Il granaio scavato nella roccia. Dal fondo non sale odore di grano, ma di cavalli.'],
   [2.6,-8.4,'Ascolta l\'acquasantiera','Viene da Kàlena. Accosti l\'orecchio: dentro si sente la risacca.']].map(([x,z,t,m])=>({x:z<-200?-x:x,z,t,m}));
  gB.scale.x=-1;
- return{leggi,quota:(x,z)=>quota(-x,z),dentro:(x,z)=>dentro(-x,z),ostacolo:(x,y,z)=>ostacolo(-x,y,z),terra:(x,z)=>terra(-x,z),via:(x,z)=>via(-x,z),cunicolo:[-Math.sin(1.9)*12.2,-402+Math.cos(1.9)*12.2]}})();
+ return{leggi,arco,quota:(x,z)=>quota(-x,z),dentro:(x,z)=>dentro(-x,z),ostacolo:(x,y,z)=>ostacolo(-x,y,z),terra:(x,z)=>terra(-x,z),via:(x,z)=>via(-x,z),cunicolo:[-Math.sin(1.9)*12.2,-402+Math.cos(1.9)*12.2]}})();

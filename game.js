@@ -1,7 +1,7 @@
 // Regole, comandi, IA, audio, interfaccia
 const lsGet=()=>{try{return JSON.parse(localStorage.getItem('controra1'))}catch(e){return null}};
 let S=null; // salvataggio
-const newSave=()=>({w:'normanna',lv:{v:0,r:0,f:0,t:0},tears:0,fire:4,seen:[false,false,false,false,true,false],boss:{},items:[],oil:3,deaths:0,time:0,ng:0,lost:null});
+const newSave=()=>({w:'normanna',lv:{v:0,r:0,f:0,t:0},tears:0,fire:4,seen:[false,false,false,false,true,false,false],boss:{},items:[],oil:3,deaths:0,time:0,ng:0,lost:null});
 const save=()=>{try{localStorage.setItem('controra1',JSON.stringify(S))}catch(e){}};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let mode='title',now=0,hitstop=0,slow=1,slowT=0,shake=0,cy=0,cp=.16,lock=null,boss=null,day=0;
@@ -33,7 +33,8 @@ const RUM={perfect:[90,.9,.5],hit:[55,.15,.4],block:[90,.4,.3],hurt:[220,.8,.8],
 const sfx=(n,...a)=>{if(RUM[n])rumble(...RUM[n]);if(AC&&AC.state=='running')SFX[n](...a)};
 // Temi da Athanasius Kircher, Magnes sive De arte magnetica (Roma 1641): le musiche suonate in Puglia contro il morso
 // della tarantola. Portati dal tempo binario alle terzine della pizzica: 3 passi per battito, un basso per battito
-const Z=n=>Array(n).fill(0),hz=m=>440*2**((m-69)/12),
+let trasp=0; // nelle segrete l'esplorazione scende di una quarta
+const Z=n=>Array(n).fill(0),hz=m=>440*2**((m-69+trasp)/12),
  ANT1=[64,0,0,0,0,64,62,0,0,67,0,65,64,0,60,65,0,64,62,0,0,59,0,64,65,0,62,57,0,60,59,0,57,56,0,59,57,...Z(11)], // Antidotum Tarantulae, prima parte
  ANT2=[69,0,0,62,0,69,67,0,0,69,0,67,65,0,62,67,0,65,64,0,0,55,0,64,65,0,64,62,0,60,59,0,0,56,0,0,57,...Z(11)], // seconda parte
  PRIMO=[57,0,0,0,64,65,67,69,67,62,67,65,64,0,0,0,62,60,62,0,60,59,57,56], // Primus modus: "si replica piu volte"
@@ -47,7 +48,7 @@ function esplora(t,i,st){const z=(i/48|0)%4,a=i%6,r=GIRO[z][(i/6|0)%8],arp=[12,0
  if(arp)tn(t,1.1,a?.052:.07,hz(r+arp),'triangle');
  const n=z==1||z==2?(z==1?ANT1:ANT2)[i%48]+12:0;if(n>12){tn(t,1.9,.15,hz(n),'triangle',0,.012);tn(t,.5,.036,hz(n+12),'sine');tn(t+st*1.5,1.3,.04,hz(n),'triangle',0,.02)}
  if(z&&(a==0||a==4))nz(t,.09,a?.012:.022,6500,1.2,'highpass')}
-function music(){if(!AC||AC.state!='running')return;const m=mus.on||(!boss&&mode!='title'?4:0);cic.gain.setTargetAtTime(mus.on?.006:mode=='end'?.04:.018,AC.currentTime,.6);if(!m){mus.next=0;return}
+function music(){if(!AC||AC.state!='running')return;const m=mus.on||(!boss&&mode!='title'?4:0);trasp=mode!='title'&&inS(P.p.z)?-5:0;cic.gain.setTargetAtTime(trasp?0:mus.on?.006:mode=='end'?.04:.018,AC.currentTime,.6);if(!m){mus.next=0;return}
  if(mus.m!=m){mus.m=m;mus.next=0}
  const st=m==4?.3:m==1?.2:m==2?.152:m==5?.17:.135;if(!mus.next||mus.next<AC.currentTime-.3){mus.next=AC.currentTime+.05;mus.i=0}
  while(mus.next<AC.currentTime+.2){const t=mus.next,i=mus.i++,a=i%3;if(m==4){esplora(t,i,st);mus.next+=st;continue}
@@ -244,12 +245,13 @@ function upEnemy(e,dt){if(e.st=='dead'){e.t+=dt;if(e.t<4){e.sp=0;e.pose(dt);if(e
  e.sp+=(v-e.sp)*(1-Math.exp(-dt*10));e.suolo(dt);e.pose(dt)}
 function upShots(dt){for(const s of shots){
   if(s.cav){if(s.e.st=='dead')s.dead=true;s.r.material.opacity=s.w>0?.25+.2*Math.sin(s.w*22):Math.min(.3,s.l*.3);
-   if(s.w>0){s.w-=dt;if(s.w<=0){s.m.visible=true;sfx('boom')}}else{s.l-=dt;s.m.position.addScaledVector(s.v,dt);s.m.position.y=27+Math.abs(Math.sin(s.l*13))*.3;s.m.rotation.x=Math.sin(s.l*13)*.09;if(rnd()<.3)burst(s.m.position,1,0x8fe6ff,1.5,.4,0);
-    if(!s.hit&&Math.hypot(s.m.position.x-P.p.x,s.m.position.z-P.p.z)<1.25){const inv=P.inv>0||P.st=='dodge';takeHit(s.e,s.dm,{src:{x:s.m.position.x-s.v.x*.1,z:s.m.position.z-s.v.z*.1}});if(!inv)s.hit=true}}
+   if(s.w>0){s.w-=dt;if(s.w<=0){s.m.visible=true;sfx('boom')}}else{s.l-=dt;s.m.position.addScaledVector(s.v,dt);s.m.position.y=(s.y0??27)+Math.abs(Math.sin(s.l*13))*.3;s.m.rotation.x=Math.sin(s.l*13)*.09;if(rnd()<.3)burst(s.m.position,1,0x8fe6ff,1.5,.4,0);
+    if(!s.hit&&Math.hypot(s.m.position.x-P.p.x,s.m.position.z-P.p.z)<(s.rg||1.25)){const inv=P.inv>0||P.st=='dodge';takeHit(s.e,s.dm,{src:{x:s.m.position.x-s.v.x*.1,z:s.m.position.z-s.v.z*.1}});if(!inv)s.hit=true}}
    if(s.l<=0||s.dead){togli(s);s.r.material.dispose()}continue}
   s.l-=dt;s.m.position.addScaledVector(s.v,dt);if(rnd()<.4)burst(s.m.position,1,s.own?0x9fe6ff:0xffd0c0,1,.3,0);
   if(s.own){if(s.m.position.distanceTo(s.e.mid(1.3))<1.3){s.dead=true;hurt(s.e,14*mx.dm(),20)}}
   else if(s.m.position.distanceTo(P.mid(1.1))<.75){const r=takeHit(s.e,s.dm,{src:{x:s.m.position.x-s.v.x*.2,z:s.m.position.z-s.v.z*.2},shot:s});if(r!='p'&&!(P.st=='dodge'))s.dead=true}
+  if(inS(s.m.position.z)&&SEG.via(s.m.position.x,s.m.position.z).d>-.1)s.dead=true;
   if(s.l<=0||s.dead)togli(s)}shots=shots.filter(s=>s.l>0&&!s.dead)}
 
 // ---------- mondo vivo: oggetti, focare, boss ----------
@@ -259,16 +261,23 @@ const updLost=()=>{lost.visible=!!(S&&S.lost);if(S&&S.lost)lost.position.set(S.l
 let actNow=null;const D2=(x,z)=>Math.hypot(P.p.x-x,P.p.z-z);
 const TIPS=[[-662,()=>isT()?'Levetta per muoverti, trascina a destra per guardare. Colpo e Forte per attaccare.':`${lab('light')}: Colpo. ${lab('heavy')}: Forte, tieni premuto per caricarlo. ${lab('dodge')}: Schiva.`],[-647,()=>isT()?'Premi Guardia un attimo prima del colpo nemico: è la parata perfetta.':`Premi ${lab('guard')} un attimo prima del colpo nemico: è la parata perfetta.`],[-622,()=>'Se pari in ritardo perdi vita chiara: colpisci subito per riprenderla.'],[-604,()=>(isT()?'Mira':lab('lock'))+` blocca lo sguardo sul nemico, ${isT()?'uno scatto col dito':dev=='pad'?'la levetta destra':'la rotella o uno scatto del mouse'} passa a un altro. Da dietro, Colpo è fatale su chi non ti ha visto.`]];let tipI=0;
 function world(){let a=null;if(P.st!='dead'&&P.st!='rest'){
-  if(!boss)for(const l of PES.leggi)if(D2(l.x,l.z)<1.9)a={t:l.t,f:()=>msg(l.m,8)};
+  if(!boss)for(const l of inS(P.p.z)?SEG.leggi:PES.leggi)if(D2(l.x,l.z)<1.9)a={t:l.t,f:()=>msg(l.m,8)};
   focare.forEach((f,i)=>{if(D2(f.x,f.z)<2.3&&!boss)a={t:S.seen[i]?'Riposa alla focara':'Accendi la focara',f:()=>rest(i)}});
-  if(!boss)for(const c of CUNICOLI)if(D2(c.x,c.z)<2.4&&(!c.boss||S.boss[c.boss]))a={t:c.boss?'Scendi nelle segrete':'Entra nel cunicolo di Kàlena',f:()=>viaggia(c)};
+  if(!boss)for(const c of CUNICOLI)if(D2(c.x,c.z)<2.4&&(!c.boss||S.boss[c.boss]))a={t:c.t,f:()=>viaggia(c)};
   for(const q of items)if(q.m.visible&&D2(q.x,q.z)<1.7)a={t:q.k=='oil'?'Prendi l\'ampolla':'Raccogli le lacrime',f:()=>{S.items.push(q.i);q.m.visible=false;sfx('pick');if(q.k=='oil'){S.oil++;P.oil++;msg('Un\'ampolla d\'olio in più.')}else{S.tears+=220;msg('220 lacrime d\'ulivo.')}save()}};
   if(S.lost&&D2(S.lost.x,S.lost.z)<1.6){S.tears+=S.lost.n;msg('Hai ripreso '+S.lost.n+' lacrime.');S.lost=null;updLost();sfx('pick')}
   if(tipI<TIPS.length&&inP(P.p.z)&&P.p.z>TIPS[tipI][0])msg(TIPS[tipI++][1](),5.5);
   if(!boss){if(!S.boss.cavaliere&&P.p.z>127.4&&P.p.z<160)startBoss('cavaliere');if(!S.boss.tarantata&&P.p.z>235.6)startBoss('tarantata');if(!S.boss.dama&&inP(P.p.z)&&P.p.z>-415.5)startBoss('dama')}}
  actNow=a;const b=$('act');b.hidden=!a;if(a)b.textContent=a.t+(isT()?'':` (${lab('act')})`)}
 // Il cunicolo unisce il castello di Peschici e l'uliveto; finche' la Dama e' viva, dall'uliveto si esce al trabucco
-const CUNICOLI=[{x:PES.cunicolo[0],z:PES.cunicolo[1],boss:'dama',a:()=>[0,-7,0,focare[0].n]},{x:0,z:-9,a:()=>S.boss.dama?[PES.cunicolo[0]+2,PES.cunicolo[1],PI/2,'Castello di Peschici']:[focare[4].x,focare[4].z-1.8,focare[4].yaw,focare[4].n]}];
+const CUNICOLI=[{x:PES.cunicolo[0],z:PES.cunicolo[1],boss:'dama',t:'Scendi nelle segrete',a:()=>[SEG.su[0],SEG.su[1]+1.6,0,'Segrete del castello']},
+ {x:SEG.su[0],z:SEG.su[1],t:'Risali nel cortile',a:()=>[PES.cunicolo[0]+2,PES.cunicolo[1],PI/2,'Castello di Peschici']},
+ {x:SEG.giu[0],z:SEG.giu[1],t:'Esci nell\'uliveto',a:()=>[0,-7,0,focare[0].n]},
+ {x:0,z:-9,t:'Entra nel cunicolo di Kàlena',a:()=>S.boss.dama?[SEG.giu[0],SEG.giu[1]-1.6,PI,'Cripta di Kàlena']:[focare[4].x,focare[4].z-1.8,focare[4].yaw,focare[4].n]}];
+// Nella galleria la cavalcata passa a intervalli: il centro e' suo, nelle nicchie si e' al sicuro
+const OMBRA={p:new V3(),d:{stag:1e9},st:'move',sg:0,rdy:0,scale:1,a:null};let galT=1.2,galM=0;
+function galleria(dt){const[z0,z1]=SEG.gal;if(!inS(P.p.z)||P.st=='dead'||P.st=='rest'||P.p.z<z0||P.p.z>z1){galT=1.2;return}galT-=dt;if(galT>0)return;galT=8.6;if(!galM){galM=1;msg('La terra trema: riparati in una nicchia!',4)}
+ for(let k=0;k<2;k++){const m=CAV.m.clone();m.visible=false;m.rotation.y=PI;m.position.set(0,SEG.Y,z1+2+k*3.6);scene.add(m);const s={cav:1,m,y0:SEG.Y,rg:1.9,v:new V3(0,0,-17),w:2.3,l:(z1+2+k*3.6-z0)/17,dm:34,e:OMBRA};s.r=new THREE.Mesh(CAV.r,new THREE.MeshBasicMaterial({color:0x58c8ff,transparent:true,opacity:0,depthWrite:false,fog:false}));s.r.position.set(0,SEG.Y+.05,(z0+z1)/2);s.r.scale.set(1.7,1,k?.001:z1-z0);scene.add(s.r);shots.push(s)}sfx('charge');sfx('boom');shake=Math.max(shake,.45)}
 function viaggia(c){const[x,z,y,n]=c.a();lock=null;shots.forEach(s=>togli(s));shots=[];place(x,z,y);banner(n);sfx('bell');save()}
 function interact(){if(actNow&&(P.st=='move'||P.st=='guard')){const f=actNow.f;actNow=null;f()}}
 function startBoss(t){boss=E.find(e=>e.type==t);if(!boss)return;gates[VARCO[t][0]]=false;boss.ai='chase';boss.cd=1.3;lock=boss;mus.on={cavaliere:1,tarantata:2,dama:5}[t];$('boss').hidden=false;$('boss').firstElementChild.textContent=boss.d.n;sfx('bell');if(t=='dama')msg('«Padre, è ancora lontana la Grotta dell\'Angelo?»',5)}
@@ -304,7 +313,7 @@ function cam(dt){if(mode=='title'){const t=now*.05;const w=innerHeight>innerWidt
  const f=1-Math.exp(-dt*11);cf.x+=(P.p.x-cf.x)*f;cf.z+=(P.p.z-cf.z)*f;cf.y+=(P.p.y+(lock&&lock.scale>1.3?1.9:1.5)-cf.y)*f;
  let want=(por?6.4:5.1)+(lock&&lock.scale>1.3?1.3:0);if(P.st=='exec')want*=.72;if(P.st=='rest')want=4;
  const dx=-Math.sin(cy)*Math.cos(cp),dy=Math.sin(cp),dz=-Math.cos(cy)*Math.cos(cp);let ok=want;
- for(let r=.8;r<want;r+=.25){const x=cf.x+dx*r,z=cf.z+dz*r,y=cf.y+dy*r;let b=inP(z)&&PES.ostacolo(x,y,z);if(!inP(z))for(const c of cols)if(c.r>.8&&y<c.r*2&&(x-c.x)**2+(z-c.z)**2<(c.r*(y>c.r*.62+.7?.75:1)+.25)**2){b=true;break}
+ for(let r=.8;r<want;r+=.25){const x=cf.x+dx*r,z=cf.z+dz*r,y=cf.y+dy*r;let b=inP(z)?PES.ostacolo(x,y,z):inS(z)&&SEG.ostacolo(x,y,z);if(!inP(z)&&!inS(z))for(const c of cols)if(c.r>.8&&y<c.r*2&&(x-c.x)**2+(z-c.z)**2<(c.r*(y>c.r*.62+.7?.75:1)+.25)**2){b=true;break}
   if(z>160.6&&z<164.6&&(Math.abs(x)>2.4||y>4.4))b=true;if(z>=164&&z<192&&Math.abs(x)>6.7)b=true;if(z<120&&z>117&&Math.abs(x)>3.2&&y<3)b=true;if(b){ok=Math.max(.9,r-.35);break}}
  cd+=(ok-cd)*(1-Math.exp(-dt*(ok<cd?20:5)));const s=calm?0:shake*.13;
  camera.position.set(cf.x+dx*cd+rr(-s,s),Math.max(quota(cf.x+dx*cd,cf.z+dz*cd)+.3,cf.y+dy*cd+rr(-s,s)),cf.z+dz*cd);camera.lookAt(cf.x,cf.y+.1,cf.z)}
@@ -376,7 +385,7 @@ let last=0,ft=16,fn=0;
 // Le regole avanzano sempre a passi di 1/120 di secondo, cosi' il combattimento e' uguale a ogni frequenza dello schermo;
 // le posizioni si interpolano fra due passi solo per disegnare, poi ripristina() rimette quelle vere
 const PASSO=1/120;let acc=0;const finte=[];
-function regole(dt){S.time+=dt;let g=dt;if(slowT>0){slowT-=dt;g*=slow}if(hitstop>0){hitstop-=dt;g*=.04}now+=g;if(kd.dodge&&now-spT>.22)I.run=true;upPlayer(g);for(const e of E)upEnemy(e,g);upShots(g);world()}
+function regole(dt){S.time+=dt;let g=dt;if(slowT>0){slowT-=dt;g*=slow}if(hitstop>0){hitstop-=dt;g*=.04}now+=g;if(kd.dodge&&now-spT>.22)I.run=true;upPlayer(g);for(const e of E)upEnemy(e,g);upShots(g);galleria(g);world()}
 const mobili=f=>{f(P.p);for(const e of E)f(e.p);for(const s of shots)f(s.m.position)};
 function interpola(k){mobili(v=>{const p=v.pr;if(!p)return;finte.push([v,v.x,v.y,v.z]);v.set(lerp(p.x,v.x,k),lerp(p.y,v.y,k),lerp(p.z,v.z,k))})}
 function ripristina(){for(const[v,x,y,z]of finte)v.set(x,y,z);finte.length=0}
@@ -385,8 +394,8 @@ function step(dt){skyU.t.value+=dt;gamepad(dt);
  else if(mode=='fire'){now+=dt;P.pose(dt)}else if(mode!='pause'){now+=dt;if(mode=='end'){P.st=='exec'&&P.set('move');P.sp=0;P.pose(dt);E.forEach(e=>e.st=='dead'&&upEnemy(e,dt))}}
  shake=Math.max(0,shake-dt*1.8);stepP(dt);if(ringT>0){ringT-=dt;const u=1-ringT/.45;ring.scale.setScalar(.5+u*ringR);ring.material.opacity=1-u;ring.visible=ringT>0}
  cam(dt);music();for(const f of viva)f(dt,mode=='title'?{x:0,z:138}:P.p);if(mode=='play')hud(dt);
- const D=mode=='end'?1:0;day+=(D-day)*(1-Math.exp(-dt*(D?.7:9)));skyU.day.value=day;scene.fog.color.copy(FOG0).lerp(FOG1,day);scene.fog.density=lerp(mode!='title'&&inP(P.p.z)?.0042:.0125,.005,day);hemi.intensity=LUX*lerp(.8,.95,day);sun.intensity=LUX*lerp(.85,1.05,day);hemi.color.setHex(0x9aa3cc).lerp(new THREE.Color(0xdcecff),day);
- const c=mode=='title'?{x:0,z:138}:P.p;const cy0=c.y||0,pes=inP(c.z);gA.visible=!pes;gB.visible=pes;sun.target.position.set(c.x,cy0,c.z+3);sun.position.set(c.x+(pes?19:-19),cy0+33,c.z+20);sky.position.copy(camera.position);dust.position.set(c.x,cy0+Math.sin(now*.3)*.4,c.z);dust.rotation.y=now*.03;
+ const D=mode=='end'?1:0;day+=(D-day)*(1-Math.exp(-dt*(D?.7:9)));skyU.day.value=day;scene.fog.color.copy(FOG0).lerp(FOG1,day);const seg=mode!='title'&&inS(P.p.z);if(seg)scene.fog.color.setHex(0x0c0910);scene.fog.density=seg?.02:lerp(mode!='title'&&inP(P.p.z)?.0042:.0125,.005,day);hemi.intensity=LUX*(seg?.95:lerp(.8,.95,day));sun.intensity=seg?0:LUX*lerp(.85,1.05,day);lume.intensity=seg?LUX*.75:0;lume.position.set(P.p.x+Math.sin(cy)*.8,P.p.y+2.1,P.p.z+Math.cos(cy)*.8);sky.visible=!seg;hemi.color.setHex(seg?0xb8b2c0:0x9aa3cc).lerp(new THREE.Color(0xdcecff),day);
+ const c=mode=='title'?{x:0,z:138}:P.p;const cy0=c.y||0,pes=inP(c.z);gA.visible=!pes&&!seg;gB.visible=pes;gC.visible=seg;sun.target.position.set(c.x,cy0,c.z+3);sun.position.set(c.x+(pes?19:-19),cy0+33,c.z+20);sky.position.copy(camera.position);dust.position.set(c.x,cy0+Math.sin(now*.3)*.4,c.z);dust.rotation.y=now*.03;
  let nf=null,nd=1e9;focare.forEach((f,i)=>{const lit=mode=='title'||(S&&S.seen[i]);f.fl.forEach((m,k)=>{m.visible=!!lit;m.scale.set(1+Math.sin(now*9+k*2)*.12,1+Math.sin(now*13+k)*.16,1);m.rotation.y=now*(2+k)});const d=(f.x-c.x)**2+(f.z-c.z)**2;if(lit&&d<nd){nd=d;nf=f}});if(nf){fireL.position.set(nf.x,nf.y+1.6,nf.z);fireL.intensity=LUX*(1.8+Math.sin(now*17)*.25);if(nd<900&&rnd()<dt*9)burst({x:nf.x,y:nf.y+1.4,z:nf.z},1,0xffa040,1.6,1.3,-1.5,1)}
  items.forEach(q=>{q.m.rotation.y=now*1.6;q.m.position.y=q.y+Math.sin(now*2+q.i)*.1});lost.rotation.y=now*2;sky.position.y=0}
 let fpT=0,fpN=0;

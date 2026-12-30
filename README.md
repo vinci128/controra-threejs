@@ -61,6 +61,7 @@ Tasti e pulsanti si cambiano in Comandi. Con un pad PlayStation i nomi si adatta
 - `opzioni.js`: opzioni salvate e tasti predefiniti
 - `world.js`: cielo, mare, livello, collisioni
 - `peschici.js`: Peschici, con rilievo, percorso, case, castello e trabucco
+- `segrete.js`: segrete del castello, galleria della cavalcata e cripta
 - `actors.js`: modelli, pose, attacchi, armi, nemici
 - `dettagli.js`: superfici, erba, lanterne, bucato, rondini, ombre
 - `post.js`: occlusione ambientale, raggi, alone, colore, antialias
@@ -74,13 +75,13 @@ I progressi sono salvati nel `localStorage`; nelle app stanno in `~/.config/Cont
 
 ## Luoghi
 
-Peschici è ricomposta per il gioco a partire da fotografie, usate solo come riferimento. Distanze e posizioni sono accorciate, l'ordine dei luoghi segue la mappa di © OpenStreetMap: Torre del Ponte, Largo Chiesa Madre, chiesa del Purgatorio, Via Castello, Recinto Baronale.
+Peschici è ricomposta per il gioco a partire da fotografie, usate solo come riferimento. Distanze e posizioni sono accorciate, l'ordine dei luoghi segue la mappa di © OpenStreetMap: dal porto si sale per le scalette di Via Marina, poi chiesa del Purgatorio, Largo Chiesa Madre e Torre del Ponte da una parte, Via Castello e Recinto Baronale dall'altra. Dove sbucano le scalette è semplificato.
 
 - **Sant'Elia**: facciata grezza con due rosoni e campanile rimasto incompiuto ([peschici.com](https://www.peschici.com/peschici-centro-storico/peschici-storia-e-monumenti-chiese/)). La leggenda delle cavallette è raccontata da [turismopeschici.it](https://www.turismopeschici.it/peschici-3/) e [StatoQuotidiano](https://www.statoquotidiano.it/18/07/2010/le-origini-arcaiche-del-culto-di-santelia-a-peschici/31917/).
-- **Castello**: palazzo sullo sperone, Rocca Imperiale, Recinto Baronale con l'epigrafe del 1735, resto di torre semicircolare e granaio ipogeo ([Puglia Planet](https://www.pugliaplanet.com/2025/05/22/fortezza-di-puglia-il-castello-di-peschici/)). La disposizione del cortile è immaginata.
+- **Castello**: palazzo sullo sperone, Rocca Imperiale, Recinto Baronale con l'epigrafe del 1735, resto di torre semicircolare e granaio ipogeo ([Puglia Planet](https://www.pugliaplanet.com/2025/05/22/fortezza-di-puglia-il-castello-di-peschici/)). Granaio, cannoniere e prigioni nei sotterranei sono ricordati da [turismopeschici.it](https://www.turismopeschici.it/peschici-3/). La disposizione del cortile e delle segrete è immaginata.
 - **Kàlena**: Federico Barbarossa, in cammino verso la Grotta dell'Angelo, avrebbe sepolto nella cripta la figlia prediletta con un vitello d'oro per cuscino; da un'acquasantiera si sentirebbe la risacca (Teresa Maria Rauzino su [Meraviglia Italiana](https://www.meravigliaitaliana.it/meraviglie/abbazia-di-kalena/)). Nel passaggio verso il mare galopperebbe una cavalcata di demoni ([peschicidoc.it](https://www.peschicidoc.it/chiese/)). Altre versioni parlano dell'ammiraglio ottomano Barbarossa.
 
-Sono invenzioni del gioco: la figlia come avversaria, le sue parole, il cunicolo che parte dal castello e arriva all'uliveto, l'acquasantiera nell'uliveto.
+Sono invenzioni del gioco: la figlia come avversaria, le sue parole, la galleria che parte dalle segrete, passa sotto la cripta di Kàlena e arriva all'uliveto, l'acquasantiera nell'uliveto.
 
 ## Musica
 
