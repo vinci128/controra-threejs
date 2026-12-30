@@ -1,0 +1,129 @@
+// Personaggi: scheletri, pose, attacchi
+const B={tw:0,pit:0,y:0,hy:0,hp:0,sy:0,sp:.06,sr:0,hd:0,hdy:0,rx:-.45,ry:-.2,re:-.95,rw:.55,lx:-.25,ly:.25,le:-.75,rl:.1,rk:.15,ll:-.18,lk:.12};
+const KEYS=Object.keys(B);
+const stance={rl:.35,rk:.45,ll:-.45,lk:.35,y:-.1},lunge={rl:.75,rk:.2,ll:-.85,lk:.75,y:-.2};
+// W = caricamento, E = fine del colpo
+const TT={
+ diag:[{...stance,sy:-.55,hy:-.25,rx:-2.6,ry:-.8,re:-.7,rw:.3,lx:-.8,ly:.2},{...lunge,sy:.6,hy:.2,sp:.3,rx:-.75,ry:.95,re:-.05,rw:1.2,lx:.4,ly:.5}],
+ hback:[{...stance,sy:.65,hy:.3,rx:-1.3,ry:1.35,re:-.7,rw:1.2,lx:-.4},{...lunge,sy:-.6,hy:-.2,sp:.15,rx:-1.4,ry:-1.15,re:-.05,rw:1.5,lx:.5,ly:.7}],
+ horiz:[{...stance,sy:-.75,hy:-.35,rx:-1.35,ry:-1.45,re:-.3,rw:1.4,lx:-1,ly:-.2},{...lunge,sy:.75,hy:.3,sp:.15,rx:-1.35,ry:1.05,re:-.1,rw:1.45,lx:.5,ly:.7}],
+ rise:[{...stance,y:-.25,sy:.55,hy:.2,sp:.4,rx:-.35,ry:1.1,re:-.4,rw:1.2},{...lunge,sy:-.5,sp:-.15,rx:-2.3,ry:-.75,re:-.05,rw:1,lx:.3,ly:.6}],
+ over:[{...stance,sy:-.1,sp:-.3,rx:-3,ry:0,re:-.75,rw:.1,lx:-2.9,ly:-.25,le:-.8},{...lunge,sp:.6,hp:.1,rx:-.75,ry:.12,re:0,rw:1.15,lx:-.75,ly:-.35,le:-.15}],
+ thrust:[{...stance,sy:-.7,hy:-.35,rx:.35,ry:.1,re:-1.9,rw:1.75,lx:-1.2,ly:-.1,le:-.2},{...lunge,sy:.5,hy:.2,sp:.25,rx:-1.55,ry:-.25,re:0,rw:1.5,lx:.5,ly:.5}],
+ spin:[{...stance,tw:-.7,sy:-.6,rx:-1.4,ry:-1.2,re:-.1,rw:1.45,lx:-1.3,ly:1.1,le:-.1},{...stance,tw:2*PI,sy:.2,rx:-1.4,ry:-.9,re:0,rw:1.5,lx:-1.3,ly:1.1,le:-.1}],
+ leap:[{y:.2,sp:-.35,rx:-3,ry:0,re:-.7,rw:.1,lx:-2.9,ly:-.2,le:-.7,rl:.5,rk:1.2,ll:-.9,lk:1.3},{...lunge,y:-.35,sp:.75,rx:-.7,ry:.1,re:0,rw:1.1,lx:-.7,ly:-.3,le:0}],
+ cast:[{...stance,sp:-.25,rx:-2.4,ry:-.6,re:-.6,lx:-2.4,ly:.6,le:-.6},{...stance,sp:.3,rx:-1.5,ry:-.1,re:-.1,rw:.3,lx:-1.5,ly:.1,le:-.1}]};
+const POSE={
+ guard:{...stance,sy:-.15,rx:-1.25,ry:.55,re:-1.15,rw:1.3,lx:-1.35,ly:-.35,le:-.9,sp:.12},
+ hit:{y:-.1,sp:-.4,sy:.4,hd:-.3,rx:.2,ry:-.7,re:-.5,lx:.3,ly:.8,rl:.4,rk:.3,ll:-.3},
+ groggy:{y:-.42,sp:.6,hd:.45,rx:-.3,ry:-.2,re:-.2,rw:1,lx:-.3,ly:.2,le:-.2,rl:.25,rk:1.55,ll:-1.15,lk:1.2},
+ dead:{y:-.72,pit:-1.45,sp:-.05,hd:-.2,rx:-.5,ry:-1.2,re:-.2,lx:-.5,ly:1.2,le:-.2,rl:.1,rk:.2,ll:-.2,lk:.3},
+ heal:{sp:-.15,hd:-.4,lx:-2.2,ly:-.35,le:-1.75},
+ grind:{y:-.15,sp:.25,hd:.35,rx:-.9,ry:.5,re:-.9,rw:1.1,lx:-1.1,ly:-.45,le:-.9},
+ rest:{y:-.45,sp:.3,hd:.25,rx:-.6,ry:.1,re:-.7,rw:1.2,rl:.25,rk:1.55,ll:-1.15,lk:1.2}};
+// Costruisce i fotogrammi chiave dai tempi dei colpi: carica, trattieni, scatta
+function mk(o){let last=0;const kf=[[0,B]];let base=0;
+ for(const h of o.hits){const[W,E]=TT[h.k];const t1=h.t-.11,tW=last+(t1-last)*.62;const w={...B,...W,tw:(W.tw||0)+base},e={...B,...E,tw:(E.tw||0)+base};kf.push([tW,w],[t1,w],[h.t+.03,e,1]);last=h.t+.12;kf.push([last,e]);if(h.k=='spin')base+=2*PI}
+ kf.push([o.dur,{...B,tw:base}]);o.kf=kf;return o}
+function sample(kf,t,out){let i=1;while(i<kf.length-1&&t>kf[i][0])i++;const a=kf[i-1],b=kf[i];let u=clamp((t-a[0])/(b[0]-a[0]||1),0,1);u=b[2]?u*u*(2-u):u*u*(3-2*u);for(const k of KEYS)out[k]=lerp(a[1][k],b[1][k],u);return out}
+
+const SKIN={player:{},contadino:{},fantoccio:{},bandista:{},cavaliere:{},tarantata:{}};
+function rig(type,scale=1){
+ const root=new THREE.Group(),mat=new THREE.MeshLambertMaterial({vertexColors:true}),J={},g={};
+ const j=(n,par,x,y,z)=>{const o=new THREE.Group();o.position.set(x,y,z);o.rotation.order='YXZ';(J[par]||root).add(o);J[n]=o;g[n]=new Geo()};
+ j('spin','',0,.9,0);j('hips','spin',0,0,0);j('spine','hips',0,.08,0);j('head','spine',0,.56,0);
+ j('rs','spine',-.25,.46,0);j('rf','rs',0,-.31,0);j('rh','rf',0,-.29,0);j('ls','spine',.25,.46,0);j('lf','ls',0,-.31,0);j('lh','lf',0,-.29,0);
+ j('rt','hips',-.11,0,0);j('rc','rt',0,-.43,0);j('lt','hips',.11,0,0);j('lc','lt',0,-.43,0);
+ const eyes=(c,y=.14,z=.125,d=.048,r=.02)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,6,5),new THREE.MeshBasicMaterial({color:c,fog:false})),n=m.clone();m.position.set(-d,y,z);n.position.set(d,y,z);J.head.add(m,n)};
+ const limbs=(up,lo,hand,th,sh,boot,k=1)=>{for(const s of['r','l']){
+  g[s+'s'].add(sph(.095*k,8),up).add(cyl(.082*k,.062*k,.32,8),up,[0,-.15,0]);g[s+'f'].add(cyl(.064*k,.05*k,.27,8),lo,[0,-.13,0]);g[s+'h'].add(box(.075*k,.1*k,.09*k),hand,[0,-.02,.01]);
+  g[s+'t'].add(cyl(.115*k,.08*k,.45,8),th,[0,-.2,0]);g[s+'c'].add(cyl(.082*k,.055*k,.42,8),sh,[0,-.2,0]).add(box(.11*k,.09,.26),boot,[0,-.43,.05])}};
+ const head=(skin)=>g.head.add(cyl(.05,.06,.12,7),skin,[0,.02,0]).add(sph(.125,10),skin,[0,.15,.01],[0,0,0],[.9,1.15,1],.03).add(new THREE.ConeGeometry(.022,.06,4),skin,[0,.14,.14],[1.2,0,0]);
+ const weapon=new THREE.Group();J.rh.add(weapon);weapon.position.set(0,-.05,.02);
+ if(type=='player'){const V=0x26382f,S=0xe8dcc6,L=0x3a2620,K=0xb98260,RD=0xb3261e;
+  limbs(S,S,K,0x4a3a35,L,0x231715);head(K);
+  g.hips.add(cyl(.17,.19,.2,10),0x4a3a35,[0,0,0],[0,0,0],[1,1,.75]).add(cyl(.185,.18,.13,10),RD,[0,.1,0],[0,0,0],[1,1,.78]).add(box(.08,.34,.03),RD,[.16,-.1,.08],[0,0,.15]);
+  g.spine.add(cyl(.215,.165,.46,10),V,[0,.27,0],[0,0,0],[1,1,.68]).add(cyl(.13,.21,.09,10),S,[0,.51,0],[0,0,0],[1,1,.7]).add(box(.055,.62,.02),L,[0,.27,.15],[0,0,.62]).add(box(.055,.62,.02),L,[0,.27,.152],[0,0,-.62]);
+  for(let i=0;i<4;i++)g.spine.add(sph(.018,5),0xe0b25c,[0,.12+i*.09,.165]);
+  g.head.add(box(.15,.09,.05),0x231713,[0,.07,.1]).add(cyl(.31,.33,.025,18),0x1f1618,[0,.25,0],[-.08,0,.05]).add(cyl(.115,.15,.17,12),0x1f1618,[0,.33,0],[-.08,0,.05]).add(cyl(.153,.156,.035,12),RD,[0,.275,0],[-.08,0,.05]).add(new THREE.ConeGeometry(.035,.34,4),0xf0e8dc,[-.17,.4,-.09],[-.7,0,.5]);
+  // mantello a tre falde
+  J.cape=[];let par=J.spine,py=.49,pz=-.13;for(let i=0;i<3;i++){const o=new THREE.Group();o.position.set(0,py,pz);par.add(o);const q=new Geo();q.add(cyl(.24+i*.05,.3+i*.05,.36,10,true),0x5a1a1c,[0,-.17,.1],[0,0,0],[1,1,.55],.05);const m=q.mesh(new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}));const gg=m.geometry,pos=gg.attributes.position,ke=[],kc=[];for(let v=0;v<pos.count;v+=3){let zz=0;for(let w=0;w<3;w++)zz+=pos.getZ(v+w);if(zz/3<.06)for(let w=0;w<3;w++){ke.push(pos.getX(v+w),pos.getY(v+w),pos.getZ(v+w));kc.push(gg.attributes.color.getX(v+w),gg.attributes.color.getY(v+w),gg.attributes.color.getZ(v+w))}}const h=new THREE.BufferGeometry();h.setAttribute('position',new THREE.Float32BufferAttribute(ke,3));h.setAttribute('color',new THREE.Float32BufferAttribute(kc,3));h.computeVertexNormals();m.geometry=h;o.add(m);J.cape.push(o);par=o;py=-.32;pz=0}
+ }
+ if(type=='contadino'){const W=0x5a463c,S=0xa58c6a;limbs(S,W,W,0x5d5348,W,W,.88);head(W);
+  g.hips.add(cyl(.15,.18,.22,8),0x5d5348);g.spine.add(cyl(.2,.14,.48,8),S,[0,.27,0],[0,0,0],[1,1,.65],.12).add(box(.05,.5,.02),0x4a3428,[-.09,.27,.13]).add(box(.05,.5,.02),0x4a3428,[.09,.27,.13]);
+  for(let i=0;i<6;i++)g.spine.add(cyl(.008,.03,rr(.25,.5),4),W,[rr(-.18,.18),.5,-.08],[rr(-.9,-.2),0,rr(-.8,.8)]);
+  for(let i=0;i<4;i++)g.spine.add(ico(.05),0x8d9a80,[rr(-.25,.25),rr(.6,.8),-.25]);
+  g.head.add(cyl(.29,.33,.03,14),0xc9a85e,[0,.22,0],[.12,0,.08],[1,1,1],.14).add(cyl(.1,.15,.13,10),0xc9a85e,[0,.28,0],[.12,0,.08]);eyes(0xffc07a);
+  const q=new Geo();q.add(cyl(.022,.022,.5,6),0x4a3428,[0,0,.12],[PI/2,0,0]).add(new THREE.TorusGeometry(.3,.022,4,12,PI*1.05),0x9a9088,[0,.02,.62],[0,PI/2,PI*.9],[1,1,1.8]);weapon.add(q.mesh(mat));weapon.len=.95}
+ if(type=='fantoccio'){const W=0xe9dcc8,BL=0x54708a,GO=0xc99a45;limbs(BL,W,W,BL,BL,W,.95);head(W);
+  g.hips.add(cyl(.17,.36,.82,12,true),BL,[0,-.36,0],[0,0,0],[1,1,.85],.1).add(cyl(.18,.18,.06,12),GO,[0,.05,0]);
+  g.spine.add(cyl(.2,.16,.48,10),W,[0,.27,0],[0,0,0],[1,1,.68]).add(box(.34,.1,.26),GO,[0,.48,0]).add(box(.012,.4,.02),0x4a2f2a,[.06,.25,.14],[0,0,.3]).add(box(.012,.25,.02),0x4a2f2a,[-.04,.32,.14],[0,0,-.6]);
+  g.head.add(cyl(.27,.27,.02,20),GO,[0,.18,-.13],[PI/2,0,0]);for(let i=0;i<12;i++){const a=i*PI/6;g.head.add(new THREE.ConeGeometry(.03,.13,3),GO,[Math.sin(a)*.31,.18+Math.cos(a)*.31,-.13],[0,0,-a])}
+  g.head.add(box(.01,.2,.01),0x4a2f2a,[.05,.18,.12],[0,0,.25]);eyes(0xd42a1c);
+  const q=new Geo();q.add(cyl(.022,.022,2,6),0x6a4a35,[0,0,.45],[PI/2,0,0]).add(new THREE.ConeGeometry(.075,.46,4),0xd8d2c8,[0,0,1.66],[PI/2,0,0],[1,1,.35]).add(box(.03,.3,.05),GO,[0,0,1.42]);weapon.add(q.mesh(mat));weapon.len=1.85}
+ if(type=='bandista'){const N=0x27304d,GO=0xd0a24a,W=0xe0cfba;limbs(N,N,W,N,N,0x17131a,1.35);head(W);
+  g.hips.add(cyl(.25,.24,.24,10),N);g.spine.add(cyl(.32,.25,.52,10),N,[0,.27,0],[0,0,0],[1,1,.8]);for(const s of[-1,1]){g.spine.add(cyl(.13,.15,.05,10),GO,[s*.29,.53,0]);for(let i=0;i<4;i++)g.spine.add(sph(.025,5),GO,[s*.09,.14+i*.1,.25])}
+  g.spine.add(cyl(.42,.42,.36,18),0xb3261e,[0,.02,.47],[0,0,PI/2],[1,1,1],.03).add(cyl(.44,.44,.05,18),0xf0e4cc,[.18,.02,.47],[0,0,PI/2]).add(cyl(.44,.44,.05,18),0xf0e4cc,[-.18,.02,.47],[0,0,PI/2]);
+  g.head.add(cyl(.17,.15,.12,12),N,[0,.28,0]).add(box(.22,.02,.12),0x17131a,[0,.23,.13],[.2,0,0]).add(cyl(.17,.17,.03,12),GO,[0,.245,0]).add(new THREE.ConeGeometry(.06,.3,6),0xb3261e,[0,.46,.06]);eyes(0xffd166);
+  const q=new Geo();q.add(cyl(.035,.035,1.1,7),0x5a3d2a,[0,0,.4],[PI/2,0,0]).add(sph(.21,9),0xe8d8bd,[0,0,1.05]).add(cyl(.215,.215,.05,10),0x8a2f22,[0,0,1.05],[PI/2,0,0]);weapon.add(q.mesh(mat));weapon.len=1.25}
+ if(type=='cavaliere'){const S=0xe6d6c0,D=0xb8a28a,GO=0xc99a45,K=0x4a2f2a;limbs(S,D,D,D,S,D,1.2);
+  g.hips.add(cyl(.2,.32,.4,10),D,[0,-.1,0]).add(cyl(.22,.22,.07,12),GO,[0,.08,0]).add(box(.24,.6,.03),0x8a2f22,[0,-.3,.24]);
+  g.spine.add(cyl(.3,.21,.5,10),S,[0,.27,0],[0,0,0],[1,1,.75]);for(const s of[-1,1])g.spine.add(sph(.18,9),D,[s*.31,.5,0],[0,0,0],[1,.8,1]).add(new THREE.ConeGeometry(.05,.22,5),GO,[s*.38,.66,0],[0,0,-s*.4]);
+  g.spine.add(new THREE.TorusGeometry(.62,.055,5,22),S,[0,.5,-.32]).add(new THREE.TorusGeometry(.36,.035,5,18),GO,[0,.5,-.32]).add(new THREE.TorusGeometry(.12,.04,5,12),S,[0,.5,-.32]);for(let i=0;i<12;i++){const a=i*PI/6;g.spine.add(box(.04,.5,.04),S,[Math.sin(a)*.37,.5+Math.cos(a)*.37,-.32],[0,0,-a])}
+  g.head.add(cyl(.05,.08,.12,7),D).add(cyl(.13,.15,.32,8),S,[0,.16,0]).add(new THREE.ConeGeometry(.14,.16,8),S,[0,.4,0]).add(box(.2,.028,.05),K,[0,.17,.125]).add(box(.025,.2,.05),K,[0,.12,.13]);eyes(0xff7a3a,.17,.15,.05,.016);
+  g.spine.add(box(.015,.45,.02),K,[.08,.28,.23],[0,0,.5]).add(box(.012,.3,.02),K,[-.1,.3,.22],[0,0,-.4]);
+  const q=new Geo();q.add(cyl(.028,.028,.46,7),K,[0,0,-.02],[PI/2,0,0]).add(box(.07,.5,.08),GO,[0,0,.24]).add(box(.035,.2,1.45),0xd4cec6,[0,0,.98],[0,0,0],[1,1,1],.03).add(new THREE.ConeGeometry(.1,.3,4),0xd4cec6,[0,0,1.85],[PI/2,0,0],[.25,1,1]).add(box(.045,.05,1.2),0x8b817a,[0,0,.92]);weapon.add(q.mesh(mat));weapon.len=1.95}
+ if(type=='tarantata'){const W=0xf1ebe0,K=0xc9a58c,H=0x120c12,RD=0xb3261e;limbs(K,K,K,W,K,K,.82);head(0xd9bda6);
+  g.hips.add(cyl(.14,.52,.84,16,true),W,[0,-.4,0],[0,0,0],[1,1,1],.05).add(cyl(.5,.54,.07,16,true),RD,[0,-.8,0]).add(cyl(.15,.16,.1,12),RD,[0,.05,0]).add(box(.07,.6,.02),RD,[.15,-.22,.17],[-.3,0,.15]);
+  g.spine.add(cyl(.17,.125,.46,10),W,[0,.27,0],[0,0,0],[1,1,.7]).add(cyl(.12,.25,.13,10),RD,[0,.48,0],[0,0,0],[1,1,.75]);
+  g.head.add(sph(.145,10),H,[0,.18,-.025],[0,0,0],[1,1.1,1]).add(cyl(.12,.2,.75,9),H,[0,-.12,-.13],[.12,0,0],[1,1,.5]).add(box(.05,.4,.05),H,[-.12,.02,.07]).add(box(.05,.4,.05),H,[.12,.02,.07]);eyes(0xff2d1a,.15,.13,.045,.022);
+  const q=new Geo();q.add(cyl(.02,.02,.2,6),0x3a2220,[0,0,0],[PI/2,0,0]).add(box(.03,.2,.03),0xe0b25c,[0,0,.12]);for(let i=0;i<9;i++)q.add(box(.016,.075-i*.004,.18),0xd9dde0,[0,.004*i*i,.22+i*.15],[-.055*i,0,0],[1,1,1],.02);weapon.add(q.mesh(mat));weapon.len=1.6;
+  J.legs=[];for(let i=0;i<6;i++){const s=i%2?1:-1,o=new THREE.Group();o.rotation.order='YXZ';o.position.set(s*.08,.36,-.12);J.spine.add(o);const a=new Geo().add(cyl(.05,.035,1.1,6),0x2a1518,[0,.55,0]).add(sph(.07,6),0x7d1a17).mesh(mat),k=new THREE.Group();k.position.y=1.08;const b=new Geo().add(new THREE.ConeGeometry(.05,1.5,6),0x3a1a1c,[0,.72,0]).add(sph(.055,6),0x7d1a17).mesh(mat);k.add(b);o.add(a,k);o.k=k;o.s=s;o.i=i>>1;o.visible=false;J.legs.push(o)}}
+ for(const n in g)if(g[n].p.length)J[n].add(g[n].mesh(mat));
+ root.scale.setScalar(scale);scene.add(root);
+ return{root,J,mat,weapon}}
+
+// Le tre lame del brigante
+const WEAPONS={
+ normanna:{n:'Spada normanna',d:'Equilibrata. Arte Maestrale: affondo in corsa e colpo a salire.',dmg:18,sp:1,reach:2.6,stag:1,len:1.25},
+ saracena:{n:'Scimitarra saracena',d:'Veloce, corta. Arte Pizzica: danza di cinque giri di lama.',dmg:14,sp:1.22,reach:2.45,stag:.8,len:1.1},
+ murgia:{n:'Spadone della Murgia',d:'Lento, spezza la guardia. Arte Spaccapietre: schianto che fa tremare il suolo.',dmg:28,sp:.79,reach:3.1,stag:1.45,len:1.65}};
+function setBlade(a,id){const w=a.weapon,q=new Geo(),S=0xcfd6da;w.clear();const m=a.bladeMat||(a.bladeMat=new THREE.MeshLambertMaterial({vertexColors:true}));
+ if(id=='normanna')q.add(cyl(.02,.02,.2,6),0x3a2220,[0,0,0],[PI/2,0,0]).add(sph(.035,6),0xe0b25c,[0,0,-.12]).add(box(.035,.27,.04),0xe0b25c,[0,0,.11]).add(box(.022,.075,.95),S,[0,0,.6],[0,0,0],[1,1,1],.02).add(new THREE.ConeGeometry(.038,.2,4),S,[0,0,1.17],[PI/2,0,0],[.35,1,1.3]).add(box(.028,.02,.8),0x8d979c,[0,0,.55]);
+ if(id=='saracena'){q.add(cyl(.02,.02,.17,6),0x3a2220,[0,0,0],[PI/2,0,0]).add(box(.03,.17,.03),0xe0b25c,[0,0,.1]);for(let i=0;i<8;i++)q.add(box(.018,.085+(i>4?(i-4)*.012:0),.15),S,[0,.006*i*i,.17+i*.125],[-.09*i,0,0],[1,1,1],.02)}
+ if(id=='murgia')q.add(cyl(.026,.026,.38,6),0x3a2220,[0,0,-.03],[PI/2,0,0]).add(sph(.05,6),0x9a8f86,[0,0,-.24]).add(box(.05,.4,.06),0x9a8f86,[0,0,.18]).add(box(.034,.19,1.25),0xb8bcbd,[0,0,.83],[0,0,0],[1,1,1],.05).add(new THREE.ConeGeometry(.095,.24,4),0xb8bcbd,[0,0,1.57],[PI/2,0,0],[.25,1,1.4]).add(box(.04,.05,1.1),0x7f8688,[0,0,.75]);
+ w.add(q.mesh(m));w.len=WEAPONS[id].len}
+const PA={
+ l:[mk({hits:[{t:.25,k:'diag',m:1,s:1,adv:.8}],dur:.78,can:.4}),mk({hits:[{t:.24,k:'hback',m:1,s:1,adv:.8}],dur:.76,can:.39}),mk({hits:[{t:.32,k:'thrust',m:1.35,s:1.4,adv:1.3}],dur:.95,can:.54})],
+ h:mk({hits:[{t:.5,k:'over',m:1.9,s:2.8,adv:1.1}],dur:1.1,can:.72,charge:.36}),
+ normanna:mk({hits:[{t:.35,k:'thrust',m:2.4,s:4,adv:5},{t:.75,k:'rise',m:2.6,s:4,adv:.6}],dur:1.25,can:.95,art:1}),
+ saracena:mk({hits:[.34,.56,.78,1,1.3].map((t,i)=>({t,k:'spin',m:i==4?2.2:1.2,s:1.8,adv:.7,arc:4,rm:1.15})),dur:1.75,can:1.5,art:1}),
+ murgia:mk({hits:[{t:.7,k:'leap',m:3.6,s:9,adv:2,arc:4,rm:1.25,aoe:1}],dur:1.4,can:1.1,art:1})};
+
+// Nemici. min/max = distanza, m = moltiplicatore danno, fury = solo parata perfetta
+const ET={
+ contadino:{n:'Contadino secco',hp:62,dmg:15,scale:1,reach:2.2,spd:3.1,stag:55,tears:28,cd:[.8,1.8],pref:2.1,atk:[
+  mk({min:0,max:2.7,hits:[{t:.68,k:'diag',adv:.6}],dur:1.35}),mk({min:0,max:2.7,hits:[{t:.62,k:'diag',adv:.6},{t:1.12,k:'hback',adv:.6}],dur:1.8}),mk({min:2.6,max:5,hits:[{t:.92,k:'over',adv:3.2,m:1.3}],dur:1.7})]},
+ fantoccio:{n:'Fantoccio di cartapesta',hp:96,dmg:19,scale:1.12,reach:3.2,spd:2.6,stag:80,tears:46,cd:[.9,1.9],pref:3,atk:[
+  mk({min:0,max:3.6,hits:[{t:.72,k:'thrust',adv:.7}],dur:1.4}),mk({min:0,max:3.4,hits:[{t:.7,k:'thrust',adv:.5},{t:1.35,k:'horiz',adv:.4,arc:1.5}],dur:2.1}),mk({min:2,max:6,fury:1,hits:[{t:1.15,k:'thrust',adv:3.8,m:1.7}],dur:2.1})]},
+ bandista:{n:'Bandista della grancassa',hp:200,dmg:26,scale:1.28,reach:2.8,spd:2.1,stag:130,tears:95,cd:[.9,1.8],pref:2.5,heavy:1,atk:[
+  mk({min:0,max:3.2,hits:[{t:1.02,k:'over',adv:.8,m:1.2}],dur:1.9}),mk({min:0,max:3,hits:[{t:.88,k:'horiz',adv:.5,arc:1.6},{t:1.62,k:'hback',adv:.6,arc:1.6}],dur:2.4}),mk({min:0,max:5,fury:1,hits:[{t:1.4,k:'leap',adv:3.2,m:1.6,arc:4,aoe:1}],dur:2.5})]},
+ cavaliere:{n:'Il Cavaliere del Rosone',boss:1,hp:800,dmg:26,scale:1.62,reach:4.1,spd:2.7,stag:300,tears:800,cd:[.4,1],pref:3.6,heavy:1,atk:[
+  mk({min:0,max:4.6,hits:[{t:.82,k:'diag',adv:1.2},{t:1.5,k:'hback',adv:1,arc:1.6}],dur:2.3}),
+  mk({min:0,max:4.4,hits:[{t:.74,k:'diag',adv:1},{t:1.26,k:'rise',adv:1},{t:2.2,k:'over',adv:1.4,m:1.35}],dur:3.1}),
+  mk({min:4,max:11,hits:[{t:.98,k:'thrust',adv:7,m:1.15}],dur:1.9}),
+  mk({min:0,max:9,fury:1,hits:[{t:1.45,k:'leap',adv:6,m:1.55,aoe:1,arc:4}],dur:2.6}),
+  mk({min:0,max:4.5,p2:1,hits:[{t:.9,k:'spin',arc:4,adv:1.5},{t:1.4,k:'spin',arc:4,adv:1.5},{t:2.15,k:'over',adv:1.6,m:1.35}],dur:3})]},
+ tarantata:{n:'La Tarantata',boss:1,hp:640,hp2:820,dmg:23,scale:1.34,reach:3.2,spd:3.7,stag:290,tears:1500,cd:[.25,.8],pref:2.8,heavy:1,atk:[
+  mk({min:0,max:3.8,hits:[{t:.62,k:'diag',adv:.9},{t:.98,k:'hback',adv:.7},{t:1.34,k:'diag',adv:.7},{t:2.06,k:'thrust',adv:2,m:1.3}],dur:2.9}),
+  mk({min:0,max:4.4,hits:[{t:.74,k:'spin',arc:4,adv:1},{t:1.1,k:'spin',arc:4,adv:1},{t:1.46,k:'spin',arc:4,adv:1},{t:2.3,k:'over',adv:1.5,m:1.35}],dur:3.1}),
+  mk({min:3.5,max:11,hits:[{t:.82,k:'thrust',adv:7.5},{t:1.3,k:'rise',adv:.8}],dur:2.1}),
+  mk({min:0,max:8,fury:1,hits:[{t:1.2,k:'thrust',adv:5.5,m:1.6}],dur:2.2}),
+  mk({min:5,max:20,p2:1,hits:[{t:.7,k:'cast',proj:1},{t:1.06,k:'cast',proj:1},{t:1.42,k:'cast',proj:1}],dur:2.1}),
+  mk({min:0,max:7,p2:1,fury:1,legs:1,hits:[{t:1.25,k:'leap',adv:4,m:1.6,arc:4,aoe:1}],dur:2.3}),
+  mk({min:0,max:4.2,p2:1,legs:1,hits:[{t:.6,k:'horiz',adv:.7},{t:.96,k:'hback',adv:.7},{t:1.32,k:'horiz',adv:.7},{t:1.68,k:'hback',adv:.7},{t:2.4,k:'spin',arc:4,adv:1.2,m:1.2},{t:2.76,k:'spin',arc:4,adv:1.2,m:1.2}],dur:3.6})]}};
+const SPAWN=[['contadino',3,14,PI],['contadino',-5,25,0],['contadino',4,34,2.4],['fantoccio',0,46,PI],['contadino',11,43,PI],
+ ['contadino',4,76,PI],['fantoccio',-6,86,2],['contadino',5,92,PI],['bandista',-3,97,PI],['fantoccio',5,108,PI],['contadino',-4,114,0],
+ ['contadino',-4,203,PI],['fantoccio',4,209,PI],['bandista',-4,215,PI],
+ ['cavaliere',0,150,PI],['tarantata',0,256,PI]];
+const ITEMS=[[-14,51,'oil'],[-6.5,102.5,'oil'],[12,20,'tears'],[-12,58.9+31,'tears'],[-8,223,'oil'],[5.8,188,'tears']];
