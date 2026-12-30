@@ -73,7 +73,13 @@ I progressi sono salvati nel `localStorage`; nelle app stanno in `~/.config/Cont
 
 ## Luoghi
 
-Peschici è ricomposta per il gioco a partire da foto di Wikimedia Commons, usate solo come riferimento. Distanze e posizioni sono accorciate. Il cunicolo riprende le voci su un passaggio segreto dell'[abbazia di Kàlena](https://www.italyformovies.com/location/detail/17467/abbey-of-calena) e sulla figlia del Barbarossa sepolta con un tesoro; la Dama e il collegamento con l'uliveto sono invenzioni.
+Peschici è ricomposta per il gioco a partire da fotografie, usate solo come riferimento. Distanze e posizioni sono accorciate.
+
+- **Sant'Elia**: facciata grezza con due rosoni e campanile rimasto incompiuto ([peschici.com](https://www.peschici.com/peschici-centro-storico/peschici-storia-e-monumenti-chiese/)). La leggenda delle cavallette è raccontata da [turismopeschici.it](https://www.turismopeschici.it/peschici-3/) e [StatoQuotidiano](https://www.statoquotidiano.it/18/07/2010/le-origini-arcaiche-del-culto-di-santelia-a-peschici/31917/).
+- **Castello**: palazzo sullo sperone, Rocca Imperiale, Recinto Baronale con l'epigrafe del 1735, resto di torre semicircolare e granaio ipogeo ([Puglia Planet](https://www.pugliaplanet.com/2025/05/22/fortezza-di-puglia-il-castello-di-peschici/)). La disposizione del cortile è immaginata.
+- **Kàlena**: Federico Barbarossa, in cammino verso la Grotta dell'Angelo, avrebbe sepolto nella cripta la figlia prediletta con un vitello d'oro per cuscino; da un'acquasantiera si sentirebbe la risacca (Teresa Maria Rauzino su [Meraviglia Italiana](https://www.meravigliaitaliana.it/meraviglie/abbazia-di-kalena/)). Nel passaggio verso il mare galopperebbe una cavalcata di demoni ([peschicidoc.it](https://www.peschicidoc.it/chiese/)). Altre versioni parlano dell'ammiraglio ottomano Barbarossa.
+
+Sono invenzioni del gioco: la figlia come avversaria, le sue parole, il cunicolo che parte dal castello e arriva all'uliveto, l'acquasantiera nell'uliveto.
 
 ## Musica
 

@@ -114,7 +114,14 @@ const mx={hp:()=>100+S.lv.v*14,st:()=>100+S.lv.r*9,dm:()=>1+S.lv.f*.11,rg:()=>.3
 const total=()=>S.lv.v+S.lv.r+S.lv.f+S.lv.t,cost=()=>Math.round(70*1.17**total());
 Object.assign(P,{hp:100,reg:0,stm:100,stD:0,fab:0,dur:100,oil:3,oilC:0,inv:0,combo:0,comboT:0});
 class Enemy extends Actor{constructor(t,x,z,y){const d=ET[t];super(t,d.scale,x,z,y);this.d=d;const k=1+(S?S.ng*.6:0);this.max=this.hp=d.hp*k;this.dk=1+(S?S.ng*.35:0);this.hx=x;this.hz=z;this.hy=y;this.ai='idle';this.cd=.5;this.sg=0;this.sgT=0;this.rdy=0;this.side=rnd()<.5?1:-1;this.show=0;this.num=0;this.sc=0}}
-function spawn(){E.forEach(e=>e.gone());E=[];shots.forEach(s=>scene.remove(s.m));shots=[];for(const[t,x,z,y]of SPAWN){if(ET[t].boss&&S.boss[t])continue;E.push(new Enemy(t,x,z,y))}
+const togli=s=>{scene.remove(s.m);if(s.r)scene.remove(s.r)};
+// La cavalcata di demoni che galoppa nel cunicolo di Kàlena: tre corsie annunciate a terra, poi i cavalieri
+const CAV=(()=>{const g=new Geo(),N=0x120e18,M=0x1d1724,B=0x8fe6ff;g.add(box(.55,.7,1.7),N,[0,1.35,0],[0,0,0],[1,1,1],.1).add(box(.34,.95,.45),N,[0,1.9,.95],[.6,0,0]).add(box(.27,.32,.75),N,[0,2.3,1.35],[.35,0,0]).add(box(.1,.8,.5),B,[0,2.15,.68],[.6,0,0]).add(box(.14,.16,.9),B,[0,1.4,-1.2],[-.5,0,0]);for(const e of[-1,1]){g.add(sph(.05,6),0xffffff,[e*.14,2.36,1.45]);for(const[z,r]of[[.75,-.8],[-.7,.8]])g.add(box(.15,1.1,.17),N,[e*.2,.75,z+(r<0?.35:-.35)],[r,0,0]).add(sph(.11,5),B,[e*.2,.36,z+(r<0?.72:-.72)])}
+ g.add(new THREE.ConeGeometry(.5,1.4,8),M,[0,2.3,-.15],[-.1,0,0],[1,1,1],.1).add(sph(.24,7),M,[0,2.95,-.1]).add(sph(.13,6),0x07050a,[0,2.93,.08]).add(cyl(.03,.03,2.6,5),0x6b5745,[.5,2.2,.7],[PI/2-.15,0,0]).add(new THREE.ConeGeometry(.08,.4,4),B,[.5,2.02,2.15],[PI/2-.15,0,0]);
+ return{m:g.mesh(new THREE.MeshLambertMaterial({vertexColors:true,emissive:0x0b1420})),r:new THREE.PlaneGeometry(1.9,1).rotateX(-PI/2)}})();
+function cavalcata(e,dm){const a=rnd()*2*PI,ux=Math.sin(a),uz=Math.cos(a),cx=0,cz=-402;for(const k of[-1,0,1]){const ox=P.p.x+uz*k*4.6-cx,oz=P.p.z-ux*k*4.6-cz,lat=ox*uz-oz*ux;if(Math.abs(lat)>12)continue;const l=Math.sqrt(182-lat*lat),x=cx+uz*lat,z=cz-ux*lat,m=CAV.m.clone(),r=new THREE.Mesh(CAV.r,new THREE.MeshBasicMaterial({color:0x58c8ff,transparent:true,opacity:0,depthWrite:false,fog:false}));
+  m.visible=false;m.position.set(x-ux*(l+2),27,z-uz*(l+2));m.rotation.y=a;r.position.set(x,27.06,z);r.rotation.y=a;r.scale.z=l*2;scene.add(m,r);shots.push({cav:1,m,r,v:new V3(ux*19,0,uz*19),w:.95+Math.abs(k)*.22,l:(l*2+4)/19,dm,e})}sfx('charge');shake=Math.max(shake,.25)}
+function spawn(){E.forEach(e=>e.gone());E=[];shots.forEach(s=>togli(s));shots=[];for(const[t,x,z,y]of SPAWN){if(ET[t].boss&&S.boss[t])continue;E.push(new Enemy(t,x,z,y))}
  boss=null;lock=null;mus.on=null;$('boss').hidden=true;for(const b in VARCO){gates[VARCO[b][0]]=true;fogs[VARCO[b][1]].visible=!S.boss[b]}gates.door=!!S.boss.cavaliere;lumM[1].color.setScalar(.22)}
 const dist=(a,b)=>Math.hypot(a.p.x-b.p.x,a.p.z-b.p.z),dir=(a,b)=>Math.atan2(b.p.x-a.p.x,b.p.z-a.p.z);
 const isT=()=>document.body.classList.contains('touch');
@@ -145,7 +152,7 @@ function strike(h){const W=WEAPONS[S.w];const r=W.reach*(h.rm||1);let any=false;
  for(const e of E){if(e.st=='dead'||e.exec||e.inv>0)continue;const d=dist(P,e)-e.scale*.35;if(d>r||Math.abs(angd(P.yaw,dir(P,e)))>(h.arc||1.15)&&d>.6)continue;
   any=true;const dm=W.dmg*mx.dm()*h.m*ch*(P.dur>0?1:.65)*(e.st=='groggy'?1.35:1);hurt(e,dm,7*h.s*W.stag*ch*(ch>1?1.3:1),ch>1||P.a.art,h.s>2)}
  if(any){hitstop=Math.max(hitstop,h.s>2?.085:.05);if(h.s>2)shake=Math.max(shake,.25);sfx('hit');if(!P.a.art)P.dur=Math.max(0,P.dur-1.1*h.s**.4)}
- else for(const s of shots)if(!s.own&&s.m.position.distanceTo(P.mid())<r+.4){s.dead=true;burst(s.m.position,8,0xffffff,3)}}
+ else for(const s of shots)if(!s.own&&!s.cav&&s.m.position.distanceTo(P.mid())<r+.4){s.dead=true;burst(s.m.position,8,0xffffff,3)}}
 function hurt(e,dm,sg,big,hv){e.hp-=dm;e.num=(e.show>0?e.num:0)+dm;e.show=3;e.flash(0xffe8d0,.5);if(e.ai=='idle')alert1(e);
  const m=e.mid(1.15);m.x+=(P.p.x-e.p.x)*.2;m.z+=(P.p.z-e.p.z)*.2;burst(m,hv?16:9,e.type=='tarantata'?0xc8322a:0xffd9a0,hv?6:4.5);
  if(P.reg>0){const g=Math.min(P.reg,dm*mx.rg());P.hp+=g;P.reg-=g}
@@ -162,7 +169,7 @@ function die(e){if(e.type=='tarantata'&&!e.ph2){e.ph2=true;e.hp=1;e.max=e.hp=e.d
  e.hp=0;e.set('dead');e.exec=false;S.tears+=Math.round(e.d.tears*(1+S.ng*.8));burst(e.mid(),24,0xffe2b8,4,1,1,.6);if(e.el)e.el.remove(),e.el=null;
  if(lock==e){lock=near(12);if(lock&&lock.ai=='idle')lock=null}
  if(e.d.boss){S.boss[e.type]=true;boss=null;mus.on=null;$('boss').hidden=true;slow=.25;slowT=1.1;gates[VARCO[e.type][0]]=true;fogs[VARCO[e.type][1]].visible=false;save();
-  if(e.type=='cavaliere'){gates.door=true;setTimeout(()=>{banner('Statua infranta');sfx('bell')},900)}else if(e.type=='dama'){setTimeout(()=>{banner('La Dama riposa');sfx('bell');msg('Nel cortile si è aperto il cunicolo di Kàlena.',6)},900)}else{P.inv=99;setTimeout(()=>{sfx('bell',2);ending()},2200)}}}
+  if(e.type=='cavaliere'){gates.door=true;setTimeout(()=>{banner('Statua infranta');sfx('bell')},900)}else if(e.type=='dama'){setTimeout(()=>{banner('La prediletta riposa');sfx('bell');msg('Nel cortile si è aperta la discesa alle segrete, e al cunicolo di Kàlena.',6)},900)}else{P.inv=99;setTimeout(()=>{sfx('bell',2);ending()},2200)}}}
 function takeHit(e,dm,o={}){ // o: fury, src(posizione), aoe
  if(P.st=='dead'||P.st=='exec'||P.st=='rest'||mode!='play')return;
  const sx=o.src?o.src.x:e.p.x,sz=o.src?o.src.z:e.p.z,a=Math.atan2(sx-P.p.x,sz-P.p.z);
@@ -206,13 +213,14 @@ function upEnemy(e,dt){if(e.st=='dead'){e.t+=dt;if(e.t<4){e.sp=0;e.pose(dt);if(e
  const d=dist(e,P);const vis=d<60;e.rg.root.visible=vis;if(!vis)return;
  e.show-=dt;e.inv=Math.max(0,(e.inv||0)-dt);e.sgT-=dt;if(e.sgT<0&&!e.rdy)e.sg=Math.max(0,e.sg-dt*e.d.stag*.09);if(e.rdy>0){e.rdy-=dt;if(e.rdy<=0){e.rdy=0;e.sg=e.d.stag*.55}}
  const a=dir(e,P),fast=(e.ph2?1.1:1)*(e.lit?1.12:1);e.t+=dt*(e.st=='atk'?e.asp:1);let v=0,mvA=a;e.back=1;
- if(e.d.boss&&!e.lit&&(e.type=='cavaliere'||e.type=='dama')&&e.hp<e.max*.5&&e.st=='move'&&boss==e){e.lit=true;e.set('phase');e.inv=1.4;shock(e.p,5,e.type=='dama'?0x7fe0ff:0xff8a3c);e.flash(e.type=='dama'?0x2090c0:0xff6020,1.5)}
+ if(e.d.boss&&!e.lit&&(e.type=='cavaliere'||e.type=='dama')&&e.hp<e.max*.5&&e.st=='move'&&boss==e){e.lit=true;e.set('phase');e.inv=1.4;shock(e.p,5,e.type=='dama'?0x7fe0ff:0xff8a3c);e.flash(e.type=='dama'?0x2090c0:0xff6020,1.5);if(e.type=='dama'){e.gal=1;msg('Dalle segrete sale un galoppo.',4)}}
  if(e.exec){}
  else if(e.st=='phase'){if(e.t>(e.ph2?2.8:1.1)){e.set('move');e.cd=.2}}
  else if(e.st=='groggy'){if(e.t>4.6)e.set('move')}
  else if(e.st=='hit'){if(e.t>.5)e.set('move')}
  else if(e.st=='atk'){const A=e.a,h=A.hits[e.hi];if(h&&e.t<h.t-.16)e.yaw+=clamp(angd(e.yaw,a),-dt*(e.hi?4.2:5.5),dt*(e.hi?4.2:5.5));e.adv(dt,d-(.9+e.scale*.55));
   while(e.hi<A.hits.length&&e.t>=A.hits[e.hi].t){const h=A.hits[e.hi++];const dm=e.d.dmg*(h.m||1)*e.dk*(e.ph2?1.1:1);
+   if(h.cav){cavalcata(e,dm);continue}
    if(h.proj){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.27,1),new THREE.MeshBasicMaterial({color:0xfff2ea,fog:false}));m.position.copy(e.mid(1.5));scene.add(m);const q=P.mid(1.1).sub(m.position).normalize();shots.push({m,v:q.multiplyScalar(13),l:3,dm:dm*.8,e});sfx('swing',1.8);continue}
    sfx('swing',e.scale>1.25?.55:.85);const r=e.d.reach*(h.aoe?1.3:1);if(h.aoe)shock(e.p,r,A.fury?0xff4a32:0xffc890);
    if(d-.3<r&&Math.abs(angd(e.yaw,a))<(h.arc||1))takeHit(e,dm,{fury:A.fury,aoe:h.aoe});if(e.st!='atk')break}
@@ -223,16 +231,21 @@ function upEnemy(e,dt){if(e.st=='dead'){e.t+=dt;if(e.t<4){e.sp=0;e.pose(dt);if(e
   else if(P.st=='dead'){e.cd=1}
   else{if(!e.d.boss&&Math.hypot(P.p.x-e.hx,P.p.z-e.hz)>32)e.ai='home';
    e.yaw+=clamp(angd(e.yaw,a),-dt*6,dt*6);const busy=E.filter(o=>o!=e&&o.st=='atk').length;
-   if(e.cd<=0&&(e.d.boss||busy<2)&&Math.abs(angd(e.yaw,a))<.7){const c=e.d.atk.filter(A=>d>=A.min&&d<=A.max&&(!A.p2||e.ph2||e.lit)&&A!=e.la);if(c.length){const A=c[rnd()*c.length|0];e.la=A;e.atk(A,fast);if(A.fury){sfx('fury');if(!S.tipF){S.tipF=1;msg('Bagliore rosso: solo la parata perfetta lo ferma. Oppure allontanati.',5)}}}else if(c.length==0)e.la=null}
+   if(e.cd<=0&&(e.d.boss||busy<2)&&Math.abs(angd(e.yaw,a))<.7){const c=e.d.atk.filter(A=>d>=A.min&&d<=A.max&&(!A.p2||e.ph2||e.lit)&&A!=e.la);if(c.length){const A=e.gal&&c.find(A=>A.hits[0].cav)||c[rnd()*c.length|0];if(A.hits[0].cav)e.gal=0;e.la=A;e.atk(A,fast);if(A.fury){sfx('fury');if(!S.tipF){S.tipF=1;msg('Bagliore rosso: solo la parata perfetta lo ferma. Oppure allontanati.',5)}}}else if(c.length==0)e.la=null}
    if(e.st=='move'){const pr=e.d.pref;if(d>pr+.3||e.cd<=0&&d>pr-.6){v=e.d.spd*(e.d.boss&&d>7?1.7:d>7?1.25:1)*fast;}else if(d<pr*.6){v=e.d.spd*.6;mvA=a+PI;e.back=-1}else{v=e.d.spd*.38;mvA=a+e.side*PI/2}}}}
  if(v){let ax=Math.sin(mvA)*v*dt,az=Math.cos(mvA)*v*dt;const ox=e.p.x,oz=e.p.z;moveBody(e.p,ax,az,.35*e.scale);if(Math.hypot(e.p.x-ox,e.p.z-oz)<v*dt*.35){e.sc+=dt;const s=mvA+e.side*1.5;moveBody(e.p,Math.sin(s)*v*dt,Math.cos(s)*v*dt,.35*e.scale);if(e.sc>1){e.side*=-1;e.sc=0}}}
  for(const o of E)if(o!=e&&o.st!='dead'){const q=dist(o,e),mn=.5*(o.scale+e.scale);if(q<mn&&q>.01){const k=(mn-q)*.5;moveBody(e.p,(e.p.x-o.p.x)/q*k,(e.p.z-o.p.z)/q*k,.35)}}
  const mn=.4+.42*e.scale;if(d<mn&&P.st!='dodge'&&d>.01){const k=mn-d;moveBody(P.p,(P.p.x-e.p.x)/d*k,(P.p.z-e.p.z)/d*k,.35)}
  e.sp+=(v-e.sp)*(1-Math.exp(-dt*10));e.suolo(dt);e.pose(dt)}
-function upShots(dt){for(const s of shots){s.l-=dt;s.m.position.addScaledVector(s.v,dt);if(rnd()<.4)burst(s.m.position,1,s.own?0x9fe6ff:0xffd0c0,1,.3,0);
+function upShots(dt){for(const s of shots){
+  if(s.cav){if(s.e.st=='dead')s.dead=true;s.r.material.opacity=s.w>0?.25+.2*Math.sin(s.w*22):Math.min(.3,s.l*.3);
+   if(s.w>0){s.w-=dt;if(s.w<=0){s.m.visible=true;sfx('boom')}}else{s.l-=dt;s.m.position.addScaledVector(s.v,dt);s.m.position.y=27+Math.abs(Math.sin(s.l*13))*.3;s.m.rotation.x=Math.sin(s.l*13)*.09;if(rnd()<.3)burst(s.m.position,1,0x8fe6ff,1.5,.4,0);
+    if(!s.hit&&Math.hypot(s.m.position.x-P.p.x,s.m.position.z-P.p.z)<1.25){const inv=P.inv>0||P.st=='dodge';takeHit(s.e,s.dm,{src:{x:s.m.position.x-s.v.x*.1,z:s.m.position.z-s.v.z*.1}});if(!inv)s.hit=true}}
+   if(s.l<=0||s.dead){togli(s);s.r.material.dispose()}continue}
+  s.l-=dt;s.m.position.addScaledVector(s.v,dt);if(rnd()<.4)burst(s.m.position,1,s.own?0x9fe6ff:0xffd0c0,1,.3,0);
   if(s.own){if(s.m.position.distanceTo(s.e.mid(1.3))<1.3){s.dead=true;hurt(s.e,14*mx.dm(),20)}}
   else if(s.m.position.distanceTo(P.mid(1.1))<.75){const r=takeHit(s.e,s.dm,{src:{x:s.m.position.x-s.v.x*.2,z:s.m.position.z-s.v.z*.2},shot:s});if(r!='p'&&!(P.st=='dodge'))s.dead=true}
-  if(s.l<=0||s.dead)scene.remove(s.m)}shots=shots.filter(s=>s.l>0&&!s.dead)}
+  if(s.l<=0||s.dead)togli(s)}shots=shots.filter(s=>s.l>0&&!s.dead)}
 
 // ---------- mondo vivo: oggetti, focare, boss ----------
 const items=ITEMS.map(([x,z,k],i)=>{const m=new THREE.Mesh(new THREE.OctahedronGeometry(.17),new THREE.MeshBasicMaterial({color:k=='oil'?0xe9d25a:0x9fe6ff,fog:false}));const y=quota(x,z)+.8;m.position.set(x,y,z);scene.add(m);return{m,x,y,z,k,i}});
@@ -241,8 +254,9 @@ const updLost=()=>{lost.visible=!!(S&&S.lost);if(S&&S.lost)lost.position.set(S.l
 let actNow=null;const D2=(x,z)=>Math.hypot(P.p.x-x,P.p.z-z);
 const TIPS=[[-662,()=>isT()?'Levetta per muoverti, trascina a destra per guardare. Colpo e Forte per attaccare.':`${lab('light')}: Colpo. ${lab('heavy')}: Forte, tieni premuto per caricarlo. ${lab('dodge')}: Schiva.`],[-647,()=>isT()?'Premi Guardia un attimo prima del colpo nemico: è la parata perfetta.':`Premi ${lab('guard')} un attimo prima del colpo nemico: è la parata perfetta.`],[-622,()=>'Se pari in ritardo perdi vita chiara: colpisci subito per riprenderla.'],[-604,()=>(isT()?'Mira':lab('lock'))+' blocca lo sguardo sul nemico. Da dietro, Colpo è fatale su chi non ti ha visto.']];let tipI=0;
 function world(){let a=null;if(P.st!='dead'&&P.st!='rest'){
+  if(!boss)for(const l of PES.leggi)if(D2(l.x,l.z)<1.9)a={t:l.t,f:()=>msg(l.m,8)};
   focare.forEach((f,i)=>{if(D2(f.x,f.z)<2.3&&!boss)a={t:S.seen[i]?'Riposa alla focara':'Accendi la focara',f:()=>rest(i)}});
-  if(!boss)for(const c of CUNICOLI)if(D2(c.x,c.z)<2.4&&(!c.boss||S.boss[c.boss]))a={t:'Entra nel cunicolo di Kàlena',f:()=>viaggia(c)};
+  if(!boss)for(const c of CUNICOLI)if(D2(c.x,c.z)<2.4&&(!c.boss||S.boss[c.boss]))a={t:c.boss?'Scendi nelle segrete':'Entra nel cunicolo di Kàlena',f:()=>viaggia(c)};
   for(const q of items)if(q.m.visible&&D2(q.x,q.z)<1.7)a={t:q.k=='oil'?'Prendi l\'ampolla':'Raccogli le lacrime',f:()=>{S.items.push(q.i);q.m.visible=false;sfx('pick');if(q.k=='oil'){S.oil++;P.oil++;msg('Un\'ampolla d\'olio in più.')}else{S.tears+=220;msg('220 lacrime d\'ulivo.')}save()}};
   if(S.lost&&D2(S.lost.x,S.lost.z)<1.6){S.tears+=S.lost.n;msg('Hai ripreso '+S.lost.n+' lacrime.');S.lost=null;updLost();sfx('pick')}
   if(tipI<TIPS.length&&inP(P.p.z)&&P.p.z>TIPS[tipI][0])msg(TIPS[tipI++][1](),5.5);
@@ -250,9 +264,9 @@ function world(){let a=null;if(P.st!='dead'&&P.st!='rest'){
  actNow=a;const b=$('act');b.hidden=!a;if(a)b.textContent=a.t+(isT()?'':` (${lab('act')})`)}
 // Il cunicolo unisce il castello di Peschici e l'uliveto; finche' la Dama e' viva, dall'uliveto si esce al trabucco
 const CUNICOLI=[{x:PES.cunicolo[0],z:PES.cunicolo[1],boss:'dama',a:()=>[0,-7,0,focare[0].n]},{x:0,z:-9,a:()=>S.boss.dama?[PES.cunicolo[0]-2,PES.cunicolo[1],-PI/2,'Castello di Peschici']:[focare[4].x,focare[4].z-1.8,focare[4].yaw,focare[4].n]}];
-function viaggia(c){const[x,z,y,n]=c.a();lock=null;shots.forEach(s=>scene.remove(s.m));shots=[];place(x,z,y);banner(n);sfx('bell');save()}
+function viaggia(c){const[x,z,y,n]=c.a();lock=null;shots.forEach(s=>togli(s));shots=[];place(x,z,y);banner(n);sfx('bell');save()}
 function interact(){if(actNow&&(P.st=='move'||P.st=='guard')){const f=actNow.f;actNow=null;f()}}
-function startBoss(t){boss=E.find(e=>e.type==t);if(!boss)return;gates[VARCO[t][0]]=false;boss.ai='chase';boss.cd=1.3;lock=boss;mus.on={cavaliere:1,tarantata:2,dama:5}[t];$('boss').hidden=false;$('boss').firstElementChild.textContent=boss.d.n;sfx('bell')}
+function startBoss(t){boss=E.find(e=>e.type==t);if(!boss)return;gates[VARCO[t][0]]=false;boss.ai='chase';boss.cd=1.3;lock=boss;mus.on={cavaliere:1,tarantata:2,dama:5}[t];$('boss').hidden=false;$('boss').firstElementChild.textContent=boss.d.n;sfx('bell');if(t=='dama')msg('«Padre, è ancora lontana la Grotta dell\'Angelo?»',5)}
 function rest(i){S.seen[i]=true;S.fire=i;P.set('rest');lock=null;refill();spawn();save();sfx('heal');mode='fire';drawFire();show('fire');liberaMouse()}
 const LV={v:['Vita','Più salute'],r:['Fiato','Più stamina'],f:['Forza','Più danno'],t:['Mestiere','Recuperi più vita in guardia, parata perfetta più ampia']};
 function weaponBtns(el,cb){el.innerHTML=Object.entries(WEAPONS).map(([k,w])=>`<button data-w="${k}" class="${S&&S.w==k?'sel':''}"><b>${w.n}</b><span>${w.d}</span></button>`).join('');el.onclick=e=>{const b=e.target.closest('[data-w]');if(b)cb(b.dataset.w)}}

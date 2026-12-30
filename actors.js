@@ -59,11 +59,14 @@ function rig(type,scale=1){
   g.hips.add(cyl(.16,.18,.22,8),0x3d4a5c).add(cyl(.185,.185,.1,10),0xb3261e,[0,.1,0],[0,0,0],[1,1,.8]);g.spine.add(cyl(.205,.155,.48,10),S,[0,.27,0],[0,0,0],[1,1,.67]);for(let i=0;i<4;i++)g.spine.add(cyl(.2-i*.008,.196-i*.008,.045,10),B1,[0,.43-i*.1,0],[0,0,0],[1.02,1,.7]);
   g.head.add(sph(.135,9),0xb3261e,[0,.2,-.01],[0,0,0],[1,.8,1]).add(new THREE.ConeGeometry(.09,.26,7),0xb3261e,[-.09,.28,-.06],[-.5,0,1.1]).add(box(.15,.1,.06),0xcfc6b8,[0,.06,.1]);eyes(0x8fe0ff);for(let i=0;i<5;i++)g.spine.add(ico(.045),0x6f8a6a,[rr(-.24,.24),rr(.3,.52),rr(-.2,-.12)]);
   const q=new Geo();q.add(cyl(.022,.022,1.7,6),0x7d6750,[0,0,.35],[PI/2,0,0]).add(box(.26,.03,.03),0x8f8a86,[0,0,1.2]);for(const e of[-1,0,1])q.add(new THREE.ConeGeometry(.022,.34,4),0xb9b4ae,[e*.115,0,1.37],[PI/2,0,0]);weapon.add(q.mesh(mat));weapon.len=1.5}
- if(type=='dama'){const K1=0xd7dcd6,A=0x2f6f76,A2=0x24545c,GO=0xd0a24a,RO=0xa83e1c;limbs(A,K1,K1,A2,K1,A2,.95);head(K1);
-  g.hips.add(cyl(.16,.5,.86,14,true),A,[0,-.4,0],[0,0,0],[1,1,1],.09).add(cyl(.48,.53,.1,14,true),GO,[0,-.8,0]).add(cyl(.17,.17,.07,12),GO,[0,.05,0]);for(let i=0;i<9;i++){const a=i*.7;g.hips.add(box(.05,rr(.3,.6),.02),[0x3f5a35,0x557044][i%2],[Math.sin(a)*.36,-.5,Math.cos(a)*.36],[-.35*Math.cos(a),0,.35*Math.sin(a)])}
-  g.spine.add(cyl(.19,.145,.48,10),A,[0,.27,0],[0,0,0],[1,1,.7]).add(cyl(.14,.27,.12,10),A2,[0,.49,0],[0,0,0],[1,1,.75]);for(const s of[-1,1])g.spine.add(sph(.1,7),GO,[s*.27,.5,0],[0,0,0],[1.2,.6,1]);for(let i=0;i<5;i++)g.spine.add(sph(.022,5),0xf0ece0,[(i-2)*.05,.42-Math.abs(i-2)*-.02,.155]);
-  g.head.add(sph(.145,10),RO,[0,.18,-.03],[0,0,0],[1,1.1,1]).add(cyl(.12,.24,.95,9),RO,[0,-.22,-.14],[.14,0,0],[1,1,.45],.14).add(cyl(.15,.135,.08,10,true),GO,[0,.29,0]);for(let i=0;i<8;i++){const a=i*PI/4;g.head.add(new THREE.ConeGeometry(.03,.13,4),GO,[Math.sin(a)*.145,.38,Math.cos(a)*.145])}eyes(0x7fe8ff,.15,.13,.045,.022);
-  const q=new Geo();q.add(cyl(.03,.03,1.9,7),0x5b4a40,[0,0,.5],[PI/2,0,0]).add(new THREE.TorusGeometry(.1,.025,5,12),GO,[0,0,-.52],[0,PI/2,0]).add(box(.5,.06,.06),0x7b7f80,[0,0,.95]).add(new THREE.TorusGeometry(.42,.05,5,14,PI),0x7b7f80,[0,0,1.25],[-PI/2,0,0]);q.add(new THREE.ConeGeometry(.09,.24,4),0x9a9ea0,[.42,0,1.2],[-PI/2,0,0]).add(new THREE.ConeGeometry(.09,.24,4),0x9a9ea0,[-.42,0,1.2],[-PI/2,0,0]).add(new THREE.ConeGeometry(.07,.26,4),0x9a9ea0,[0,0,1.78],[PI/2,0,0]);weapon.add(q.mesh(mat));weapon.len=1.9}
+ // La figlia del Barbarossa: sudario chiaro, manto da viaggio, e in mano il vitello d'oro che le fece da cuscino
+ if(type=='dama'){const K1=0xd9d6cf,A=0xe6ddca,A2=0xc9bda6,M=0x7a1a28,M2=0x5a1220,GO=0xe0a83a,RO=0xa83e1c;limbs(A,K1,K1,A2,K1,A2,.95);head(K1);
+  g.hips.add(cyl(.16,.5,.86,14,true),A,[0,-.4,0],[0,0,0],[1,1,1],.07).add(cyl(.48,.53,.1,14,true),GO,[0,-.8,0]).add(cyl(.17,.17,.07,12),GO,[0,.05,0]).add(box(.09,.7,.03),GO,[0,-.34,.36],[-.38,0,0]);for(let i=0;i<7;i++){const a=PI+(i-3)*.36;g.hips.add(box(.24,.95,.04),i%2?M:M2,[Math.sin(a)*.42,-.38,Math.cos(a)*.42],[.3,a,0,'YXZ'],[1,1,1],.05)}
+  g.spine.add(cyl(.19,.145,.48,10),A,[0,.27,0],[0,0,0],[1,1,.7]).add(cyl(.15,.29,.13,10),M,[0,.49,0],[0,0,0],[1,1,.78]).add(box(.5,.62,.05),M,[0,.2,-.19],[.08,0,0]).add(sph(.045,7),GO,[0,.47,.19]);for(let i=0;i<4;i++)g.spine.add(box(.34,.035,.02),A2,[0,.14+i*.08,.135-i*-.006],[0,0,i%2?.3:-.3]);
+  g.head.add(sph(.145,10),RO,[0,.18,-.03],[0,0,0],[1,1.1,1]).add(cyl(.12,.24,.95,9),RO,[0,-.22,-.14],[.14,0,0],[1,1,.45],.14).add(cyl(.17,.34,1.05,10,true),0xf1ece0,[0,-.24,-.2],[.16,0,0],[1,1,.35],.04).add(cyl(.15,.135,.08,10,true),GO,[0,.29,0]);for(let i=0;i<8;i++){const a=i*PI/4;g.head.add(new THREE.ConeGeometry(.03,.13,4),GO,[Math.sin(a)*.145,.38,Math.cos(a)*.145])}eyes(0x7fe8ff,.15,.13,.045,.022);
+  const q=new Geo(),V=(w,h,l,x,y,z,r=[0,0,0],c=GO)=>q.add(box(w,h,l),c,[x,y,z],r,[1,1,1],.04);q.add(cyl(.03,.035,1.9,7),0x5b4030,[0,0,.45],[PI/2,0,0]).add(sph(.06,7),GO,[0,0,-.5]).add(cyl(.09,.05,.12,8),GO,[0,0,1.38],[PI/2,0,0]);
+  V(.3,.72,.05,0,0,1.4);V(.24,.56,.27,0,-.02,1.78);for(const e of[-1,1])for(const f of[-1,1])V(.08,.09,.26,e*.075,f*.2-.02,1.53);V(.17,.2,.3,0,.27,1.95,[-.5,0,0]);V(.17,.27,.17,0,.42,2.08,[-.3,0,0]);V(.11,.1,.11,0,.56,2.03,[-.3,0,0],0xb87f22);for(const e of[-1,1]){V(.13,.05,.06,e*.14,.33,2.13);q.add(new THREE.ConeGeometry(.028,.17,5),0xf7e7b0,[e*.08,.36,2.24],[PI/2,0,-e*.3])}V(.03,.03,.32,0,-.33,1.72,[.15,0,0]);
+  weapon.add(q.mesh(mat));weapon.len=2}
  if(type=='fantoccio'){const W=0xe9dcc8,BL=0x54708a,GO=0xc99a45;limbs(BL,W,W,BL,BL,W,.95);head(W);
   g.hips.add(cyl(.17,.36,.82,12,true),BL,[0,-.36,0],[0,0,0],[1,1,.85],.1).add(cyl(.18,.18,.06,12),GO,[0,.05,0]);
   g.spine.add(cyl(.2,.16,.48,10),W,[0,.27,0],[0,0,0],[1,1,.68]).add(box(.34,.1,.26),GO,[0,.48,0]).add(box(.012,.4,.02),0x4a2f2a,[.06,.25,.14],[0,0,.3]).add(box(.012,.25,.02),0x4a2f2a,[-.04,.32,.14],[0,0,-.6]);
@@ -119,12 +122,12 @@ const ET={
   mk({min:0,max:3.2,hits:[{t:1.02,k:'over',adv:.8,m:1.2}],dur:1.9}),mk({min:0,max:3,hits:[{t:.88,k:'horiz',adv:.5,arc:1.6},{t:1.62,k:'hback',adv:.6,arc:1.6}],dur:2.4}),mk({min:0,max:5,fury:1,hits:[{t:1.4,k:'leap',adv:3.2,m:1.6,arc:4,aoe:1}],dur:2.5})]},
  pescatore:{n:'Pescatore annegato',hp:52,dmg:13,scale:1,reach:2.7,spd:2.7,stag:50,tears:24,cd:[1,2],pref:2.6,atk:[
   mk({min:0,max:3.1,hits:[{t:.78,k:'thrust',adv:.7}],dur:1.5}),mk({min:0,max:3,hits:[{t:.7,k:'thrust',adv:.5},{t:1.3,k:'horiz',adv:.5,arc:1.4}],dur:2}),mk({min:3,max:6,hits:[{t:1.05,k:'thrust',adv:3.4,m:1.2}],dur:1.9})]},
- dama:{n:'La Dama di Kàlena',boss:1,hp:560,dmg:21,scale:1.45,reach:3.7,spd:2.8,stag:250,tears:520,cd:[.6,1.3],pref:3.2,heavy:1,atk:[
+ dama:{n:'La Figlia del Barbarossa',boss:1,hp:560,dmg:21,scale:1.45,reach:3.7,spd:2.8,stag:250,tears:520,cd:[.6,1.3],pref:3.2,heavy:1,atk:[
   mk({min:0,max:4.2,hits:[{t:.86,k:'horiz',adv:1,arc:1.6},{t:1.6,k:'hback',adv:.9,arc:1.6}],dur:2.5}),
   mk({min:0,max:4,hits:[{t:.8,k:'diag',adv:1},{t:1.7,k:'over',adv:1.2,m:1.3}],dur:2.7}),
   mk({min:4,max:11,hits:[{t:1.05,k:'thrust',adv:6.5,m:1.1}],dur:2}),
   mk({min:0,max:8,fury:1,hits:[{t:1.45,k:'leap',adv:5,m:1.5,aoe:1,arc:4}],dur:2.7}),
-  mk({min:4,max:20,p2:1,hits:[{t:.8,k:'cast',proj:1},{t:1.3,k:'cast',proj:1}],dur:2.1}),
+  mk({min:0,max:24,p2:1,hits:[{t:.9,k:'cast',cav:1}],dur:2.4}),mk({min:4,max:20,p2:1,hits:[{t:.8,k:'cast',proj:1},{t:1.3,k:'cast',proj:1}],dur:2.1}),
   mk({min:0,max:4.4,p2:1,hits:[{t:.85,k:'spin',arc:4,adv:1.2},{t:1.4,k:'spin',arc:4,adv:1.2},{t:2.2,k:'over',adv:1.4,m:1.3}],dur:3.1})]},
  cavaliere:{n:'Il Cavaliere del Rosone',boss:1,hp:800,dmg:26,scale:1.62,reach:4.1,spd:2.7,stag:300,tears:800,cd:[.4,1],pref:3.6,heavy:1,atk:[
   mk({min:0,max:4.6,hits:[{t:.82,k:'diag',adv:1.2},{t:1.5,k:'hback',adv:1,arc:1.6}],dur:2.3}),
