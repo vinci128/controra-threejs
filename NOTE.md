@@ -13,6 +13,8 @@ Controra diventa un viaggio **dal Gargano al Salento**.
 
 **Correzioni**
 - Le pagine da leggere sono libri aperti e l'olio è un'ampolla: non si confondono più.
+- Se un programma manda lo stesso tasto del controller anche come tastiera o mouse, il gioco ne conta uno solo.
+- Nei menu la levetta non salta più due voci se trema.
 - Una sfera riflessa sulla Tarantata già morta non raddoppia più le lacrime.
 
 **I salvataggi restano validi.** Se avevi già finito il gioco, premi *Continua*: la strada per il Salento è aperta oltre l'arena della Tarantata, e gli oggetti dei boss già battuti sono nel taccuino.

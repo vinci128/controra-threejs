@@ -376,9 +376,9 @@ function rumble(ms,s,w){if(!OPT.vib||dev!='pad'||!gp||!gp.vibrationActuator)retu
 function gamepad(dt){const g=(navigator.getGamepads?[...navigator.getGamepads()]:[]).find(p=>p&&p.connected&&p.buttons.length>5);gp=g;if(!g)return;padPS=/054c|dualsense|dualshock|playstation|sony/i.test(g.id);
  const ax=g.axes,dz=v=>{v=v||0;const a=Math.abs(v);return a<.16?0:Math.sign(v)*(a-.16)/.84},x=dz(ax[0]),y=-dz(ax[1]),P2=PAD(),ed=[],eu=[];
  g.buttons.forEach((b,i)=>{const p=b.pressed||b.value>.4;if(p&&!gb[i])ed.push(i);if(!p&&gb[i])eu.push(i);gb[i]=p});
- if(ed.length||x||y||dz(ax[2])||dz(ax[3]))usa('pad');
+ if(ed.length||x||y||dz(ax[2])||dz(ax[3])){padVivo();if(dev!='pad'){for(const a in kd)if(kd[a]){kd[a]=0;'su giu sx dx'.includes(a)?axes():a=='dodge'?I.run=false:release(a)}usa('pad')}}
  if(ed.length&&cattura(ed[0],'pad'))return;
- if(mode!='play'){const d=gb[12]||y>.5?'su':gb[13]||y<-.5?'giu':gb[14]||x<-.5?'sx':gb[15]||x>.5?'dx':'';if(d&&(d!=navD||now2()>navT)){navT=now2()+(d!=navD?.38:.13);naviga(d)}navD=d;if(ed.includes(0))conferma();else if(ed.includes(1))indietro();else if(ed.includes(9)&&mode=='pause')resume();return}
+ if(mode!='play'){const q=k=>navD==k?.3:.55,d=gb[12]||y>q('su')?'su':gb[13]||y<-q('giu')?'giu':gb[14]||x<-q('sx')?'sx':gb[15]||x>q('dx')?'dx':'';if(d&&(d!=navD||now2()>navT)){navT=now2()+(d!=navD?.38:.13);naviga(d)}navD=d;if(ed.includes(0))conferma();else if(ed.includes(1))indietro();else if(ed.includes(9)&&mode=='pause')resume();return}
  if(x||y){I.x=x;I.y=y;gpOn=true}else if(gpOn){I.x=I.y=0;gpOn=false}
  const c=v=>v*Math.abs(v)**.4;{const v=dz(ax[2]);if(Math.abs(v)<.35)levD=0;else if(lock&&!levD&&Math.abs(v)>.7){levD=1;cambia(Math.sign(v))}if(!lock)levD=1}look(c(dz(ax[2]))*2.9*dt,c(dz(ax[3]))*1.9*dt,false);
  if(ed.includes(9))return pause();

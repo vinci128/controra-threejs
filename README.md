@@ -68,6 +68,7 @@ Tasti e pulsanti si cambiano in Comandi. Con un pad PlayStation i nomi si adatta
 - `dettagli.js`: superfici, erba, lanterne, bucato, rondini, ombre
 - `post.js`: occlusione ambientale, raggi, alone, colore, antialias
 - `menu.js`: opzioni, cambio tasti, navigazione con gamepad
+- `doppioni.js`: scarta i comandi doppi quando il controller arriva anche come tastiera o mouse
 - `reliquie.js`: oggetti chiave, con storia ed effetti
 - `taccuino.js`: pagine sui luoghi e sulle leggende
 - `intro.js`: la trama raccontata all'inizio
