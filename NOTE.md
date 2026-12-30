@@ -5,6 +5,8 @@ Il viaggio passa da **Vieste**, i nemici combattono in modo più vario e lungo l
 - **Mosse nuove per tutti i nemici e i boss**: serie con ritmi diversi, finte, spallate che rompono la guardia, cerchi e anelli a terra. Leucasia ha tre fasi e venti mosse.
 - **Persone con cui parlare**: Mena, Donato che baratta, Cristalda, il campanaro e Rocco. Alcune chiedono un oggetto, alcune si ritrovano più avanti.
 - **Oggetti a terra**: friselle, peperoncino e sale da raccogliere e usare. Ampolle e lacrime ora sono poggiate al suolo.
+- **Zaino**: oggetti e lame si scelgono nella schermata del taccuino, anche lontano dalle focare.
+- Le focare spente mandano un bagliore di braci. Quella delle segrete è stata spostata allo scoperto.
 - **Scene** tra un luogo e l'altro, e prima del finale. Si possono saltare.
 - **Viaggio tra le focare** già accese, da qualunque focara.
 

@@ -34,7 +34,7 @@ function aggiungi(p){if(!p.id||S.letti.includes(p.id))return;S.letti.push(p.id);
 function pagine(dt){if(pagT>0&&(pagT-=dt)<=0)$('pag').hidden=true}
 // partite di prima del taccuino: valgono le pagine attorno alle focare gia' accese
 function vecchioTac(){if(!S.letti)S.letti=PAG.filter(p=>p.id&&focare.some((f,i)=>S.seen[i]&&Math.hypot(f.x-p.x,f.z-p.z)<16)).map(p=>p.id)}
-function disegnaTac(){const h=p=>S.letti.includes(p.id);$('tn').textContent=`${S.letti.length} pagine su ${NPAG}. Le altre si aggiungono passando vicino ai libri aperti.`;
+function disegnaTac(){disegnaZaino();const h=p=>S.letti.includes(p.id);$('tn').textContent=`${S.letti.length} pagine su ${NPAG}. Le altre si aggiungono passando vicino ai libri aperti.`;
  $('rl').innerHTML=`<h3>Oggetti chiave <small>${S.rel.length} di ${REL.length}</small></h3>`+(REL.filter(r=>haRel(r.id)).map(r=>`<button class="rq${r.nuova?' nuova':''}">${scheda(r)}</button>`).join('')||'<p>Si trovano nelle colonne di luce azzurra e battendo i boss.</p>');for(const r of REL)r.nuova=false;
  $('tl2').innerHTML=AREE.map(a=>{const L=PAG.filter(p=>p.a==a),t=L.filter(h);return`<h3>${a} <small>${t.length} di ${L.length}</small></h3>`+t.map(p=>`<button data-p="${p.id}"${p.nuova?' class="nuova"':''}><b>${p.n}</b><span>${p.m}</span></button>`).join('')}).join('');
  const u=pagU&&$('tl2').querySelector(`[data-p="${pagU}"]`);if(u){u.scrollIntoView({block:'center'});u.focus({preventScroll:true})}for(const p of PAG)p.nuova=false;$('pag').hidden=true;pagT=0;pagU=null}

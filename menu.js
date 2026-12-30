@@ -17,7 +17,7 @@ function naviga(d){document.body.classList.add('nav');const L=voci(),a=document.
  if(b){b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'})}}
 function conferma(){const a=document.activeElement;if(voci().includes(a)){const id=a.id,k=a.dataset.k||a.dataset.w||a.dataset.v,p=a.closest('[id],[data-o]');a.click();
   if(!a.isConnected&&!cap){const n=voci().find(e=>id&&e.id==id||k&&(e.dataset.k||e.dataset.w||e.dataset.v)==k&&(!p||!p.isConnected||p.contains(e)))||voci()[0];n&&n.focus()}}else naviga('giu')}
-function menuKey(e){const D={ArrowUp:'su',ArrowDown:'giu',ArrowLeft:'sx',ArrowRight:'dx'}[e.code];if(scr=='tac'&&!e.repeat&&e.code==KB().diario){e.preventDefault();chiudi()}else if(D){e.preventDefault();dev='kb';naviga(D)}else if(e.code=='Escape'&&!e.repeat){e.preventDefault();indietro()}else if(e.code=='Tab')document.body.classList.add('nav')}
+function menuKey(e){const D={ArrowUp:'su',ArrowDown:'giu',ArrowLeft:'sx',ArrowRight:'dx'}[e.code];if(scr=='tac'&&!e.repeat&&(e.code==KB().diario||e.code=='KeyI')){e.preventDefault();chiudi()}else if(D){e.preventDefault();dev='kb';naviga(D)}else if(e.code=='Escape'&&!e.repeat){e.preventDefault();indietro()}else if(e.code=='Tab')document.body.classList.add('nav')}
 addEventListener('pointermove',e=>{if(e.pointerType=='mouse'&&Math.abs(e.movementX)+Math.abs(e.movementY)>2)document.body.classList.remove('nav')});
 // tasti
 function disegnaTasti(){const k=KB(),p=PAD(),q=(a,d,t)=>`<button data-k="${a}|${d}" class="${cap&&cap.a==a&&cap.d==d?'cap':''}" aria-label="${t}">${cap&&cap.a==a&&cap.d==d?'Premi…':t}</button>`;

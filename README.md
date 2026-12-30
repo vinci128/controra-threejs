@@ -53,7 +53,7 @@ Apri `index.html`, oppure servi la cartella con `python3 -m http.server 8000` e 
 | Mira | Q | R3 |
 | Cambia bersaglio | Rotella, scatto del mouse o Tab | Levetta destra o croce destra |
 | Interagisci | E | A |
-| Taccuino | T | View |
+| Zaino e taccuino | T o I | View |
 | Pausa | Esc | Start |
 
 Tasti e pulsanti si cambiano in Comandi. Con un pad PlayStation i nomi si adattano da soli.
