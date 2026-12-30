@@ -1,10 +1,13 @@
-# Controra
+# Controra (versione Three.js, archiviata)
+
+> Questo progetto è concluso. Controra continua, rifatto in Godot, in [vinci128/controra](https://github.com/vinci128/controra).
+> Qui restano il codice della versione Three.js e le app dalla 1.0.0 alla 1.1.2. La 1.3.0 è nel codice ma non è mai uscita come app.
 
 Gioco d'azione 3D in stile soulslike ambientato in una Puglia oscura, sotto un sole eclissato: un viaggio dal Gargano al Salento, da Peschici e il suo castello a Vieste e al Pizzomunno, agli uliveti secchi, ai trulli, a una cattedrale senza tetto, fino a Otranto e a Leuca, dove finisce la terra.
 
 Il combattimento ruota attorno alla parata perfetta: recupero della vita in guardia, barra di stordimento, colpi fatali, Arti dell'arma e filo della lama da affilare.
 
-Le app sono nella pagina delle [release](https://github.com/vinci128/controra/releases/latest).
+Le app sono nella pagina delle [release](https://github.com/vinci128/controra-threejs/releases/latest).
 
 ## App per Linux
 

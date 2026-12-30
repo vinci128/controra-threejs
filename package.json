@@ -5,7 +5,7 @@
   "description": "Soulslike 3D ambientato in una Puglia oscura",
   "author": "Vincenzo Afferrante",
   "license": "GPL-3.0-only",
-  "homepage": "https://github.com/vinci128/controra",
+  "homepage": "https://github.com/vinci128/controra-threejs",
   "private": true,
   "main": "desktop/main.js",
   "scripts": {
